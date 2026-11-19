@@ -28,7 +28,7 @@ export default function HomePage() {
       '#about': 'about',
       '#core-values': 'core-values',
       '#why': 'why',
-      '#locations': 'service-locations',
+      '#locations': 'locations',
       '#journal': 'architectural-journal',
     };
 

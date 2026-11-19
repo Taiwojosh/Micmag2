@@ -153,7 +153,7 @@ export default function Header() {
       const hashIdMap: Record<string, string> = {
         '#about': 'about',
         '#core-values': 'core-values',
-        '#locations': 'service-locations',
+        '#locations': 'locations',
         '#journal': 'architectural-journal',
       };
       const targetId = hashIdMap[targetHash];
@@ -334,7 +334,7 @@ export default function Header() {
               style={{ backgroundColor: '#d32f2f', color: '#ffffff', fontSize: '10px' }}
             >
               <ShoppingBag className="w-3.5 h-3.5" />
-              Order Now
+              Shop Collections
             </Link>
           </div>
 
@@ -451,7 +451,7 @@ export default function Header() {
                       className="w-full text-center py-3 rounded-xl text-xs font-black tracking-[0.14em] uppercase transition-all duration-300 shadow-md block hover:brightness-105 shrink-0"
                       style={{ backgroundColor: '#d32f2f', color: '#ffffff' }}
                     >
-                      Order Now
+                      Shop Collections
                     </Link>
                   </div>
                 </motion.div>

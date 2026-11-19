@@ -149,7 +149,7 @@ export default function ServiceLocations() {
   });
 
   return (
-    <section id="service-locations" className="py-24 px-5 md:px-[5%] text-white relative overflow-hidden border-b border-black bg-[#9f2a2a]">
+    <section id="locations" className="py-24 px-5 md:px-[5%] text-white relative overflow-hidden border-b border-black bg-[#9f2a2a]">
       {/* Decorative Matrix/Radar Background Ring */}
       <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-red/5 rounded-full filter blur-[100px] pointer-events-none" />
       <div className="absolute left-[10%] bottom-0 w-80 h-80 bg-[#FF6B00]/5 rounded-full filter blur-[120px] pointer-events-none" />

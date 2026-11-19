@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronRight, ArrowUpRight } from 'lucide-react';
+import { MessageCircle, MapPin, Download, ArrowUpRight } from 'lucide-react';
+import { track } from '@vercel/analytics';
+import { openWhatsApp } from '../utils/whatsapp';
 
 const FLAGSHIP_COLORS = [
   {
@@ -184,7 +186,7 @@ export default function Hero() {
           variants={staggerContainer}
           initial="initial"
           animate="animate"
-          className="lg:col-span-6 flex flex-col items-start text-left space-y-8"
+          className="lg:col-span-6 min-w-0 w-full flex flex-col items-start text-left space-y-8"
         >
           {/* Partner Badge */}
           <motion.div
@@ -204,43 +206,88 @@ export default function Hero() {
           {/* Headline */}
           <motion.h1
             variants={fadeUpVariant}
-            className="font-serif text-4xl sm:text-6xl lg:text-[72px] leading-[0.98] sm:leading-[0.95] font-black text-brand-charcoal tracking-tight drop-shadow-sm"
+            className="font-serif text-[2.15rem] sm:text-5xl lg:text-[64px] leading-[1.06] sm:leading-[1.02] font-black text-brand-charcoal tracking-tight drop-shadow-sm max-w-full break-words"
           >
-            Prestige <br />
-            <span className="text-micmag-red italic font-light tracking-normal">Interiors.</span><br />
-            Uncompromising <br />
-            Craft.
+            Prestige finishes.{' '}
+            <span className="text-micmag-red italic font-light tracking-normal">
+              Built for Nigeria&apos;s climate.
+            </span>
           </motion.h1>
 
           {/* Description with Vertical Line Accent */}
-          <motion.div variants={fadeUpVariant} className="flex gap-4 items-start max-w-xl">
+          <motion.div variants={fadeUpVariant} className="flex gap-4 items-start max-w-xl w-full min-w-0">
             <div className="w-1 h-full min-h-[60px] bg-amber-600 shrink-0 mt-1" />
-            <p className="text-sm sm:text-base leading-relaxed text-brand-charcoal/80 font-bold drop-shadow-sm">
-              Welcome to <strong>Micmag Homes & Fittings</strong>. We supply heavy-duty, climate-proof <strong>Sandtex paints</strong> and high-integrity <strong>Caplux primers</strong> engineered for Nigeria's tropical humidity and coastal salts.
+            <p className="min-w-0 text-sm sm:text-base leading-relaxed text-brand-charcoal/80 font-bold drop-shadow-sm">
+              Genuine <strong>Sandtex paints</strong> and <strong>Caplux primers</strong>, formulated for tropical humidity and coastal salt air. Colour consulting, custom tinting and delivery from 7 Lagos stores.
             </p>
           </motion.div>
 
           {/* Elegant CTAs */}
           <motion.div
             variants={fadeUpVariant}
-            className="flex flex-col sm:flex-row gap-4 sm:gap-5 w-full sm:w-auto pt-2 sm:pt-4"
+            className="flex flex-col items-start gap-3 w-full pt-2 sm:pt-4"
           >
-            <Link
-              to="/contact"
-              className="group relative h-12 inline-flex items-center justify-center gap-3 rounded-none bg-micmag-red text-white px-8 font-bold tracking-[0.15em] text-[11px] uppercase overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300"
-            >
-              <span className="relative z-10 flex items-center gap-2">
-                Book Consultation <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-              </span>
-              <div className="absolute inset-0 bg-[#a32222] scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-300 ease-out" />
-            </Link>
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto">
+              <button
+                type="button"
+                onClick={() => {
+                  track('hero_whatsapp_click');
+                  openWhatsApp(
+                    '2347052940445',
+                    "Hello Micmag Homes, I'd like help choosing Sandtex paint for my project. My location is: "
+                  );
+                }}
+                className="group relative h-12 w-full sm:w-auto inline-flex items-center justify-center gap-3 rounded-none bg-micmag-red text-white px-7 font-bold tracking-[0.14em] text-[11px] uppercase overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer"
+              >
+                <span className="relative z-10 flex items-center gap-2">
+                  <MessageCircle className="w-4 h-4" />
+                  Chat on WhatsApp
+                  <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </span>
+                <div className="absolute inset-0 bg-[#a32222] scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-300 ease-out" />
+              </button>
 
-            <Link
-              to="/collections"
-              className="group h-12 inline-flex items-center justify-center gap-2 px-6 font-bold tracking-[0.15em] text-[11px] uppercase text-brand-charcoal border-b-2 border-brand-charcoal hover:border-brand-charcoal transition-colors duration-300 bg-white/20 backdrop-blur-sm"
-            >
-              View Catalogue <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  track('hero_find_store_click');
+                  const el = document.getElementById('locations');
+                  if (el) {
+                    const offset = el.getBoundingClientRect().top + window.scrollY - 110;
+                    window.scrollTo({ top: offset, behavior: 'smooth' });
+                  }
+                }}
+                className="group h-12 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 font-bold tracking-[0.14em] text-[11px] uppercase text-brand-charcoal border border-brand-charcoal/30 hover:border-brand-charcoal transition-colors duration-300 bg-white/40 backdrop-blur-sm cursor-pointer"
+              >
+                <MapPin className="w-4 h-4 text-micmag-red" />
+                Find a Store
+              </button>
+            </div>
+
+            {/* Secondary Text Links */}
+            <p className="text-xs text-brand-charcoal/80 font-medium leading-relaxed flex flex-wrap items-center gap-x-2 gap-y-1">
+              <a
+                href="/Sandtex_Colour_Chart.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track('hero_color_chart_download')}
+                className="inline-flex items-center gap-1 underline underline-offset-4 decoration-brand-charcoal/40 hover:text-micmag-red hover:decoration-micmag-red transition-colors font-semibold"
+              >
+                <Download className="w-3.5 h-3.5" />
+                Download the 120-colour chart
+              </a>
+              <span className="text-brand-charcoal/40" aria-hidden="true">•</span>
+              <span>
+                Prefer a form?{' '}
+                <Link
+                  to="/contact"
+                  onClick={() => track('hero_book_consultation_click')}
+                  className="underline underline-offset-4 decoration-brand-charcoal/40 hover:text-micmag-red hover:decoration-micmag-red transition-colors font-semibold"
+                >
+                  Book a consultation
+                </Link>
+              </span>
+            </p>
           </motion.div>
         </motion.div>
 
@@ -251,7 +298,7 @@ export default function Hero() {
           transition={{ duration: 1, delay: 0.3, ease: "easeOut" }}
           onMouseEnter={() => setIsHoveringGrid(true)}
           onMouseLeave={() => setIsHoveringGrid(false)}
-          className="lg:col-span-6 relative h-[380px] sm:h-[500px] lg:h-[600px] w-full mt-6 lg:mt-0 cursor-default"
+          className="lg:col-span-6 min-w-0 relative h-[380px] sm:h-[500px] lg:h-[600px] w-full mt-6 lg:mt-0 cursor-default"
         >
           {/* Main Arched Image (Interior shot cycling) */}
           <div className="absolute right-0 top-0 w-[80%] h-[90%] rounded-t-[200px] rounded-b-[40px] overflow-hidden shadow-2xl border-4 border-white bg-neutral-100">
@@ -318,7 +365,7 @@ export default function Hero() {
           <div className="w-8 h-px bg-brand-charcoal/20" />
         </div>
 
-        <div className="flex gap-3 overflow-x-auto no-scrollbar max-w-full pb-2 md:pb-0">
+        <div className="flex gap-3 overflow-x-auto no-scrollbar w-full md:w-auto min-w-0 pb-2 md:pb-0">
           {FLAGSHIP_COLORS.map((color) => (
             <button
               key={color.name}

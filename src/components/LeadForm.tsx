@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { CheckCircle, AlertTriangle, Send } from 'lucide-react';
+import { track } from '@vercel/analytics';
 import TrustPill from './TrustPill';
 import { openWhatsApp } from '../utils/whatsapp';
 
@@ -163,6 +164,10 @@ export default function LeadForm() {
       }
 
       setSuccess(true);
+      track('contact_form_submitted', {
+        inquiryType: formData.inquiryType,
+        targetBranch: formData.targetBranch || 'Main HQ (Oworonshoki)',
+      });
       
       // 2. Format Whatsapp message and open standard chat redirect
       const text = `Hello Micmag!\n\nName: ${formData.customerName}\nEmail: ${formData.customerEmail}\nPhone: ${formData.contactNumber}\nNearest Branch: ${formData.targetBranch || 'GeneralHQ'}\nInterested in: ${formData.inquiryType}\n\nMessage: ${formData.message || 'No message'}`;

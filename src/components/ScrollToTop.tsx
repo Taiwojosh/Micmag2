@@ -9,7 +9,7 @@ export default function ScrollToTop() {
       '/about': 'about',
       '/core-values': 'core-values',
       '/why': 'why',
-      '/locations': 'service-locations',
+      '/locations': 'locations',
     };
 
     const targetId = pathIdMap[pathname];
