@@ -48,7 +48,7 @@ export default function Collections() {
   });
 
   const handleSelectProductForQuote = (productName: string, brand: 'sandtex' | 'micmag' | 'caplux') => {
-    const inquiryType = brand === 'sandtex' ? 'SANDTEX Paints' : brand === 'caplux' ? 'Caplux Surface Prep' : 'CAPLUX Paints & Primers';
+    const inquiryType = brand === 'sandtex' ? 'SANDTEX Paints' : brand === 'caplux' ? 'Caplux Surface Prep' : 'Roca Sanitary Ware & Fittings';
     const customMessage = brand === 'caplux'
       ? `Hello! I would like to receive pricing and detailed specifications representing "${productName}" from your Caplux Surface Prep catalog. Please consult with me on availability and schedules.`
       : `Hello! I would like to receive pricing and detailed specifications representing "${productName}". Please consult with me on availability and schedules.`;
@@ -199,7 +199,7 @@ export default function Collections() {
               <div className="space-y-1">
                 <h4 className="text-xs font-bold text-amber-950 flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-amber-600 inline-block animate-pulse" />
-                  Currently Viewing: Premium Sanitary & Fittings Collection (Luxury European Brands)
+                  Currently Viewing: Roca Sanitary Ware & Fittings Collection (Quality Bathroom Solutions)
                 </h4>
 
               </div>
@@ -298,7 +298,7 @@ export default function Collections() {
           <div>
             <div className="flex items-center justify-between mb-8 pb-3 border-b border-neutral-200">
               <h3 className="font-serif text-2xl font-extrabold text-brand-charcoal flex items-center gap-2">
-                🎨 Specialty & Prep Coatings
+                🚿 Roca Sanitary Ware & Fittings
               </h3>
 
             </div>

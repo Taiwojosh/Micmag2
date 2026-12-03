@@ -21,7 +21,7 @@ export default function BlogPage() {
 
   usePageMeta({
     title: 'Architectural Journal & Guides',
-    description: 'Expert guides on Sandtex paint coverage, genuine CAP Plc verification, Ideal Standard sanitary ware, and building cost estimation in Nigeria.',
+    description: 'Expert guides on Sandtex paint coverage, genuine CAP Plc verification, Roca sanitary ware & fittings, and building cost estimation in Nigeria.',
     ogTitle: 'Micmag Architectural Journal — Paint & Sanitary Ware Guides Nigeria',
   });
 
@@ -274,7 +274,7 @@ export default function BlogPage() {
             <div className="lg:col-span-8">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold uppercase tracking-wider mb-4 border border-amber-400/30">
                 <ShieldCheck size={14} />
-                <span>Authorized CAP Plc & Ideal Standard Partner</span>
+                <span>Authorized CAP Plc & Roca Sanitary Ware Partner</span>
               </div>
               <h3 className="text-2xl sm:text-4xl font-serif font-bold text-white mb-4">
                 Need an Itemized Paint Estimate or Verified Quote for Your Site?

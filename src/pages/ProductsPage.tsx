@@ -247,7 +247,7 @@ export default function ProductsPage() {
     const items = unifiedCatalog.slice(0, 20).map((p, index) => {
       let brandName = 'Sandtex';
       if (p.brand === 'caplux') brandName = 'Caplux';
-      else if (p.brand === 'micmag') brandName = 'Ideal Standard';
+      else if (p.brand === 'micmag') brandName = 'Roca';
 
       return {
         '@type': 'Product',
@@ -276,7 +276,7 @@ export default function ProductsPage() {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: 'Micmag Homes & Fittings — Building Materials & Paints Catalog',
-      description: 'Authorized Lagos distributor for Sandtex Paints, Caplux Wall Primers, and Ideal Standard Sanitary Ware.',
+      description: 'Authorized Lagos distributor for Sandtex Paints, Caplux Wall Primers, and Roca Sanitary Ware & Fittings.',
       numberOfItems: unifiedCatalog.length,
       itemListElement: items,
     });
@@ -298,7 +298,7 @@ export default function ProductsPage() {
               { id: 'all', label: 'All Products', color: 'bg-neutral-700' },
               { id: 'sandtex', label: 'Sandtex Paint', color: 'bg-micmag-red' },
               { id: 'caplux', label: 'Caplux Prep', color: 'bg-amber-600' },
-              { id: 'micmag', label: 'Sanitary & Fittings', color: 'bg-micmag-blue' },
+              { id: 'micmag', label: 'Roca Sanitary & Fittings', color: 'bg-micmag-blue' },
             ].map(b => (
               <button
                 key={b.id}
@@ -411,7 +411,7 @@ export default function ProductsPage() {
                   { id: 'all', label: 'All Catalogues' },
                   { id: 'sandtex', label: 'Sandtex Paint System' },
                   { id: 'caplux', label: 'Caplux Preparation' },
-                  { id: 'micmag', label: 'Sanitary & Fittings' }
+                  { id: 'micmag', label: 'Roca Sanitary & Fittings' }
                 ].map(b => (
                   <button
                     key={b.id}
@@ -476,7 +476,7 @@ export default function ProductsPage() {
                   to="/blog/ideal-standard-sanitary-ware-nigeria-guide"
                   className="block text-amber-300 hover:text-white transition-colors font-medium text-[11px]"
                 >
-                  • Ideal Standard Water Specs &rarr;
+                  • Roca Sanitary Water Specs &rarr;
                 </Link>
               </div>
             </div>
@@ -520,7 +520,7 @@ export default function ProductsPage() {
                   </p>
                   <p className="text-[11px] text-slate-300 font-light mt-0.5">
                     {selectedBrand === 'micmag'
-                      ? 'Learn why top Nigerian architects choose Ideal Standard vitreous china against hard borehole water.'
+                      ? 'Learn why top Nigerian architects choose Roca vitreous china against hard borehole water.'
                       : 'See verified spread rates, screeding primer advice, and dye-lot batch rules in our guide.'}
                   </p>
                 </div>

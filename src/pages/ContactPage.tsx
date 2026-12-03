@@ -34,7 +34,7 @@ const offices: OfficeBranch[] = [
     phone: '+234 705 294 0445',
     tag: 'Island Experience Store',
     customGoogleMapsUrl: 'https://maps.app.goo.gl/zuinFae865xgAyeV8?g_st=aw',
-    services: ['Architectural Color Studio', 'Sandtex Textured Finishes Display', 'Ideal Standard Consultations', 'Express Island Site Delivery']
+    services: ['Architectural Color Studio', 'Sandtex Textured Finishes Display', 'Roca Sanitary Ware & Fittings', 'Express Island Site Delivery']
   },
   {
     id: 'sangotedo',
