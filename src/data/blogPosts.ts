@@ -262,22 +262,22 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     id: 'ideal-standard-sanitary-ware-nigeria-guide',
     slug: 'ideal-standard-sanitary-ware-nigeria-guide',
-    title: 'Ideal Standard Sanitary Ware vs Generic Fittings: Why Top Nigerian Developers Specify It',
-    subtitle: 'The engineering difference between high-fire vitreous china and generic sanitary fittings when facing hard borehole water in Lagos.',
-    excerpt: 'Lekki and Ikoyi borehole water is notorious for ruining bathroom ceramics with yellow iron stains and limescale. Here is how Ideal Standard’s European vitreous glazes and water-saving flush technology solve the problem permanently.',
+    title: 'Roca Sanitary Ware & Fittings vs Generic Fixtures: Why Top Nigerian Developers Specify It',
+    subtitle: 'The engineering difference between high-fire Roca vitreous china and generic sanitary fittings when facing hard borehole water in Lagos.',
+    excerpt: 'Lekki and Ikoyi borehole water is notorious for ruining bathroom ceramics with yellow iron stains and limescale. Here is how Roca’s European vitreous glazes and water-saving flush technology solve the problem permanently.',
     category: 'Sanitary Ware',
     coverImage: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=1200',
-    coverImageAlt: 'Modern luxury bathroom fitted with Ideal Standard sanitary ware in Ikoyi',
+    coverImageAlt: 'Modern luxury bathroom fitted with Roca sanitary ware in Ikoyi',
     author: {
       name: 'Engr. Michael Olawale',
       role: 'Senior Technical Lead & Paint Specialist, Micmag Homes',
       avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200',
     },
     publishedAt: 'September 18, 2026',
-    updatedAt: 'September 24, 2026',
+    updatedAt: 'December 3, 2026',
     readTime: '7 min read',
-    tags: ['Ideal Standard', 'Sanitary Ware', 'Bathroom Design', 'Luxury Fittings', 'Lekki Real Estate', 'Plumbing'],
-    metaDescription: 'Discover why top developers in Lagos and Abuja choose Ideal Standard sanitary ware over generic fixtures. Complete guide on AquaBlade flushing, anti-limescale ceramics, and durability.',
+    tags: ['Roca', 'Sanitary Ware', 'Bathroom Design', 'Luxury Fittings', 'Lekki Real Estate', 'Plumbing'],
+    metaDescription: 'Discover why top developers in Lagos and Abuja choose Roca sanitary ware & fittings over generic fixtures. Complete guide on rimless flushing, concealed cisterns, anti-limescale ceramics, and durability.',
     sections: [
       {
         heading: 'The Challenge of Nigerian Borehole Water on Sanitary Ceramics',
@@ -288,20 +288,20 @@ export const BLOG_POSTS: BlogPost[] = [
         callout: {
           type: 'tip',
           title: 'The Vitreous China Difference',
-          text: 'Ideal Standard sanitary ware is fired at exceeding 1200°C for over 20 hours. This fuses the clay and glaze into a completely non-porous vitreous glass structure with zero water absorption, preventing staining from the root.'
+          text: 'Roca sanitary ware is fired at exceeding 1200°C for over 20 hours. This fuses the clay and glaze into a completely non-porous vitreous glass structure with zero water absorption, preventing staining from the root.'
         }
       },
       {
-        heading: 'Why Architects & Developers Demand Ideal Standard',
+        heading: 'Why Architects & Developers Demand Roca Sanitary Ware & Fittings',
         paragraphs: [
-          'Ideal Standard represents over a century of European sanitation innovation. Key reasons it commands premium status in Nigerian luxury real estate include:'
+          'Roca represents over a century of European sanitation innovation. Key reasons it commands premium status in Nigerian luxury real estate include:'
         ],
         table: {
-          headers: ['Feature', 'Ideal Standard Engineering', 'Generic / Asian Market Copies'],
+          headers: ['Feature', 'Roca Engineering', 'Generic / Asian Market Copies'],
           rows: [
-            ['Flushing Technology', 'Patented AquaBlade® 360° rimless curtain flush — 80% quieter and cleaner', 'Open rim with hidden crevices that breed bacteria and limescale'],
-            ['Ceramic Finish', 'Ultra-smooth anti-microbial glazed surface with 0.1% porosity', 'Semi-vitreous earthenware with microscopic pores that trap dirt and yellow over time'],
-            ['Dual-Flush Valves', 'Certified 4.5L / 3L water-saving German/UK internal cistern mechanisms', 'Brittle unbranded plastic valves that leak continuously and spike water pump electricity'],
+            ['Flushing Technology', 'Precision 360° rimless & dual-flush engineering — quieter and cleaner', 'Open rim with hidden crevices that breed bacteria and limescale'],
+            ['Ceramic Finish', 'Ultra-smooth anti-microbial glazed surface with near-zero porosity', 'Semi-vitreous earthenware with microscopic pores that trap dirt and yellow over time'],
+            ['Concealed Cisterns & Valves', 'Certified 4.5L / 3L water-saving Roca concealed cisterns & flush plates', 'Brittle unbranded plastic valves that leak continuously and spike water pump electricity'],
             ['Heavy-Duty Soft Close', 'Duroplast scratch-proof seat with stainless quick-release hinges', 'Flimsy polypropylene plastic that discolors and cracks within 6 months']
           ]
         }
@@ -310,36 +310,36 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'Resale & Rental Value Multiplier for Real Estate Investors',
         paragraphs: [
           'Tenants in premium Lagos rental markets (paying ₦15M to ₦45M annually in Ikoyi or Victoria Island) scrutinize two rooms above all others: the kitchen and the master bathroom.',
-          'A bathroom specified with genuine wall-hung Ideal Standard toilets, concealed Geberit-compatible frames, and sculptural basins communicates institutional prestige. It reassures tenants and prospective buyers that the developer cut zero corners beneath the plaster.'
+          'A bathroom specified with genuine Roca wall-hung water closets, concealed cisterns & flush plates, sculptural vessel or countertop basins, and coordinated taps & mixers communicates institutional prestige. It reassures tenants and prospective buyers that the developer cut zero corners beneath the plaster.'
         ],
         quote: {
-          text: 'Specifying Ideal Standard in our 12-unit luxury terrace project reduced plumbing maintenance calls to zero during the 2-year defects liability period.',
+          text: 'Specifying Roca sanitary ware in our 12-unit luxury terrace project reduced plumbing maintenance calls to zero during the 2-year defects liability period.',
           caption: 'Chief Segun Balogun, Project Director at Horizon Apex Residences'
         }
       }
     ],
     faqs: [
       {
-        question: 'Does Micmag supply original Ideal Standard sanitary ware in Lagos?',
-        answer: 'Yes. Micmag Homes & Fittings is a premier authorized supplier of Ideal Standard water closets, bidet suites, vanity basins, freestanding soaking tubs, and concealed cisterns in Lagos.'
+        question: 'Does Micmag supply original Roca sanitary ware & fittings in Lagos?',
+        answer: 'Yes. Micmag Homes & Fittings supplies genuine Roca Wall Hung Water Closets, Concealed Cisterns & Flush Plates, Close Coupled WCs, Pedestal Basins, Counter Top Basins, Vessel Basins, Inset Basins, Semi Recessed Basins, Taps & Mixers, and Accessories in Lagos.'
       },
       {
         question: 'Are replacement parts (valves, soft-close hinges) readily available in Nigeria?',
-        answer: 'Absolutely. Because Ideal Standard is globally standardized, Micmag keeps stock of original spare flush valves, fill seals, and seat hinges for our client projects.'
+        answer: 'Absolutely. Because Roca is globally standardized, Micmag keeps stock of original spare flush valves, fill seals, and seat hinges for our client projects.'
       }
     ],
     relatedProducts: [
       {
-        name: 'Ideal Standard Rimless WC Suite',
-        category: 'Luxury Sanitary Ware',
+        name: 'Roca Wall Hung Water Closet',
+        category: 'Roca Sanitary Ware & Fittings',
         image: 'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&q=80&w=800',
-        summary: 'Architectural wall-hung water closet featuring AquaBlade hygienic flush technology.'
+        summary: 'Architectural wall-hung water closet paired with concealed cistern and flush plate.'
       },
       {
-        name: 'Sculptural Vessel Basin',
-        category: 'Countertop Ceramics',
+        name: 'Roca Vessel & Counter Top Basins',
+        category: 'Roca Ceramic Basins',
         image: 'https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&q=80&w=800',
-        summary: 'Minimalist oval vitreous china basin designed for high-end powder rooms and master vanities.'
+        summary: 'Minimalist vitreous china basins designed for high-end powder rooms and master vanities.'
       }
     ]
   }

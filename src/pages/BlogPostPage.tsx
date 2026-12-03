@@ -460,7 +460,7 @@ export default function BlogPostPage() {
                       Specified Products in This Guide
                     </h3>
                     <p className="text-xs text-slate-500">
-                      Original CAP Plc & Ideal Standard inventory available for direct dispatch in Lagos.
+                      Original CAP Plc & Roca Sanitary Ware inventory available for direct dispatch in Lagos.
                     </p>
                   </div>
                   <Link
@@ -541,7 +541,7 @@ export default function BlogPostPage() {
                   100% Genuine Guarantee
                 </h4>
                 <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                  Micmag Homes & Fittings is officially certified by CAP Plc for Sandtex paint and authorized for Ideal Standard sanitary ware in Nigeria.
+                  Micmag Homes & Fittings is officially certified by CAP Plc for Sandtex paint and supplies genuine Roca Sanitary Ware & Fittings in Nigeria.
                 </p>
                 <div className="text-[11px] text-slate-500 border-t border-amber-200/80 pt-3">
                   Direct factory dispatches to Lekki, Ikeja, Ikoyi, Victoria Island, and nationwide.

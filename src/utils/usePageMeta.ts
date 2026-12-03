@@ -52,7 +52,7 @@ export function usePageMeta({ title, description, ogTitle, ogDescription, canoni
 
     // Restore base title and canonical on unmount
     return () => {
-      document.title = `${BASE_TITLE} | Luxury Sandtex Paints & Ideal Standard Sanitary Ware Nigeria`;
+      document.title = `${BASE_TITLE} | Luxury Sandtex Paints & Roca Sanitary Ware & Fittings Nigeria`;
       if (canonicalEl) canonicalEl.setAttribute('href', BASE_URL);
     };
   }, [title, description, ogTitle, ogDescription, canonical]);

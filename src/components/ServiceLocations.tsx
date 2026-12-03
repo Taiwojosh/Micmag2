@@ -41,7 +41,7 @@ const BRANCHES = [
     openingHours: 'Mon-Fri: 8:00 AM - 5:00 PM, Sat: 9:00 AM - 3:00 PM',
     phone: '+234 705 294 0445',
     tag: 'Island Experience Store',
-    services: ['Architectural Color Studio', 'Sandtex Textured Finishes Display', 'Ideal Standard Consultations', 'Express Island Site Delivery'],
+    services: ['Architectural Color Studio', 'Sandtex Textured Finishes Display', 'Roca Sanitary Ware & Fittings', 'Express Island Site Delivery'],
     coordinates: '6.4475° N, 3.4800° E',
     lat: 6.4475,
     lng: 3.4800,
