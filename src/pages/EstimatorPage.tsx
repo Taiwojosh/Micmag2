@@ -151,7 +151,7 @@ function SandtexTwoTierPicker({
           <button
             type="button"
             onClick={() => onSelect(null)}
-            className="text-[10px] font-bold uppercase tracking-wider text-neutral-500 hover:text-brand-red cursor-pointer"
+            className="min-h-[44px] px-3 inline-flex items-center text-[10px] font-bold uppercase tracking-wider text-neutral-600 hover:text-brand-red cursor-pointer rounded-lg hover:bg-neutral-200/60"
           >
             Clear
           </button>
@@ -186,9 +186,9 @@ function SandtexTwoTierPicker({
             <button
               type="button"
               onClick={() => setActiveGroup(null)}
-              className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1a2c5b] hover:text-amber-700 cursor-pointer"
+              className="min-h-[44px] px-2 -ml-2 inline-flex items-center gap-1 text-[11px] font-bold text-[#1a2c5b] hover:text-amber-700 cursor-pointer rounded-lg hover:bg-neutral-200/50"
             >
-              <ChevronLeft className="w-3.5 h-3.5" />
+              <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
               <span>All 6 Colour Groups</span>
             </button>
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-500">
@@ -214,7 +214,7 @@ function SandtexTwoTierPicker({
                     style={{ backgroundColor: c.hex }}
                   />
                   <span className="block text-[9.5px] font-bold text-neutral-800 truncate">{c.name}</span>
-                  <span className="block text-[8.5px] font-mono text-neutral-400">{c.code}</span>
+                  <span className="block text-[8.5px] font-mono text-neutral-600">{c.code}</span>
                 </button>
               );
             })}
@@ -565,7 +565,7 @@ export default function EstimatorPage() {
   };
 
   return (
-    <div className="pt-24 pb-20 min-h-screen bg-brand-cream text-brand-charcoal">
+    <div className="pt-24 pb-28 lg:pb-20 min-h-screen bg-brand-cream text-brand-charcoal">
       {/* Print-only Header */}
       <div className="hidden print:block mb-6 pb-4 border-b border-neutral-300">
         <h1 className="font-serif text-2xl font-bold">Micmag Homes &amp; Fittings — Estimated Bill of Quantities</h1>
@@ -631,12 +631,12 @@ export default function EstimatorPage() {
             <span className="w-5 h-5 rounded-full bg-[#0d1629] text-amber-300 inline-flex items-center justify-center text-[10px]">1</span>
             Configure Scope &amp; Area
           </span>
-          <span aria-hidden="true" className="text-neutral-400">&rarr;</span>
+          <span aria-hidden="true" className="text-neutral-600">&rarr;</span>
           <span className="inline-flex items-center gap-1.5 font-bold text-[#0d1629]">
             <span className="w-5 h-5 rounded-full bg-amber-500 text-neutral-950 inline-flex items-center justify-center text-[10px]">2</span>
             Review Live Totals
           </span>
-          <span aria-hidden="true" className="text-neutral-400">&rarr;</span>
+          <span aria-hidden="true" className="text-neutral-600">&rarr;</span>
           <span className={`inline-flex items-center gap-1.5 font-bold ${unlocked ? 'text-emerald-700' : 'text-neutral-600'}`}>
             <span className={`w-5 h-5 rounded-full inline-flex items-center justify-center text-[10px] ${unlocked ? 'bg-emerald-600 text-white' : 'bg-neutral-300 text-neutral-700'}`}>3</span>
             Unlock Itemized BOQ
@@ -648,7 +648,7 @@ export default function EstimatorPage() {
       <section className="max-w-7xl mx-auto px-5 md:px-[5%]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* LEFT COLUMN: CONFIGURATOR */}
-          <div className="lg:col-span-7 space-y-8 text-left">
+          <div className="no-print lg:col-span-7 space-y-8 text-left">
             {/* SECTION A: SANDTEX PAINT & CAPLUX PREP */}
             {includePaint && (
               <motion.div
@@ -673,10 +673,10 @@ export default function EstimatorPage() {
                 </div>
 
                 {/* Step 1: Building Type & Wall Area */}
-                <div className="space-y-3">
-                  <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 block">
+                <fieldset className="space-y-3 border-0 p-0 m-0">
+                  <legend className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-600 block mb-3">
                     Step A — Building Size &amp; Wall Area (m²)
-                  </label>
+                  </legend>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {BUILDING_PRESETS.map((p) => {
                       const active = presetId === p.id;
@@ -739,13 +739,13 @@ export default function EstimatorPage() {
                       />
                     </div>
                   </div>
-                </div>
+                </fieldset>
 
                 {/* Step 2: Wall Surface Condition */}
-                <div className="space-y-3">
-                  <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 block">
+                <fieldset className="space-y-3 border-0 p-0 m-0">
+                  <legend className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-600 block mb-3">
                     Step B — Wall Surface Condition (Caplux Prep)
-                  </label>
+                  </legend>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     {(
                       [
@@ -799,7 +799,7 @@ export default function EstimatorPage() {
                       </span>
                     </label>
                   )}
-                </div>
+                </fieldset>
 
                 {/* Step 3: Finish Selection */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -853,9 +853,9 @@ export default function EstimatorPage() {
                 {/* Step 4: 2-Tier Official 120 Sandtex Colour Selector */}
                 <div className="space-y-3 pt-2 border-t border-neutral-100">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500">
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-600">
                       Step C — Official 120 Sandtex Colour Selection (2-Tier Group → Shade)
-                    </label>
+                    </span>
                     <a
                       href="/Sandtex_Colour_Chart.pdf"
                       download="Sandtex_Colour_Chart_Micmag.pdf"
@@ -910,23 +910,23 @@ export default function EstimatorPage() {
                   <button
                     type="button"
                     onClick={() => applyRocaPreset(ROCA_PRESET_GUEST)}
-                    className="px-3.5 py-2 rounded-lg text-[11px] font-bold bg-[#0d1629] text-white hover:bg-[#1a2c5b] transition-colors cursor-pointer"
+                    className="min-h-[44px] px-3.5 py-2.5 rounded-lg text-[11px] font-bold bg-[#0d1629] text-white hover:bg-[#1a2c5b] transition-colors cursor-pointer"
                   >
                     Guest WC Suite (1 Room)
                   </button>
                   <button
                     type="button"
                     onClick={() => applyRocaPreset(ROCA_PRESET_DUPLEX)}
-                    className="px-3.5 py-2 rounded-lg text-[11px] font-bold bg-amber-500 text-neutral-950 hover:bg-amber-400 transition-colors cursor-pointer"
+                    className="min-h-[44px] px-3.5 py-2.5 rounded-lg text-[11px] font-bold bg-amber-500 text-neutral-950 hover:bg-amber-400 transition-colors cursor-pointer"
                   >
                     4-Bed Duplex Package (5 Baths)
                   </button>
                   <button
                     type="button"
                     onClick={() => applyRocaPreset({})}
-                    className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-[11px] font-bold bg-neutral-100 text-neutral-700 hover:bg-neutral-200 transition-colors cursor-pointer"
+                    className="min-h-[44px] inline-flex items-center gap-1 px-3.5 py-2.5 rounded-lg text-[11px] font-bold bg-neutral-100 text-neutral-700 hover:bg-neutral-200 transition-colors cursor-pointer"
                   >
-                    <RotateCcw className="w-3 h-3" />
+                    <RotateCcw className="w-3 h-3" aria-hidden="true" />
                     <span>Clear All</span>
                   </button>
                 </div>
@@ -961,7 +961,7 @@ export default function EstimatorPage() {
                             type="button"
                             onClick={() => updateRocaQty(item.name, -1)}
                             aria-label={`Decrease ${item.name}`}
-                            className="w-9 h-9 rounded-lg border border-neutral-300 bg-white flex items-center justify-center text-neutral-700 hover:bg-neutral-100 cursor-pointer"
+                            className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-lg border border-neutral-300 bg-white flex items-center justify-center text-neutral-700 hover:bg-neutral-100 cursor-pointer"
                           >
                             <Minus className="w-3.5 h-3.5" aria-hidden="true" />
                           </button>
@@ -972,7 +972,7 @@ export default function EstimatorPage() {
                             type="button"
                             onClick={() => updateRocaQty(item.name, 1)}
                             aria-label={`Increase ${item.name}`}
-                            className="w-9 h-9 rounded-lg bg-[#0d1629] text-white flex items-center justify-center hover:bg-amber-500 hover:text-neutral-950 transition-colors cursor-pointer"
+                            className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-lg bg-[#0d1629] text-white flex items-center justify-center hover:bg-amber-500 hover:text-neutral-950 transition-colors cursor-pointer"
                           >
                             <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                           </button>
@@ -986,7 +986,7 @@ export default function EstimatorPage() {
           </div>
 
           {/* RIGHT COLUMN: STICKY LIVE SUMMARY & LEAD CAPTURE GATE */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-5 text-left">
+          <div id="estimator-boq-section" className="lg:col-span-5 lg:sticky lg:top-28 space-y-5 text-left scroll-mt-28 print:col-span-12">
             <div className="bg-gradient-to-br from-[#0d1629] to-[#1a2c5b] text-white rounded-2xl p-6 shadow-xl border border-amber-500/25 space-y-5">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-amber-300 text-[10px] font-mono font-bold uppercase tracking-widest">
@@ -1199,7 +1199,7 @@ export default function EstimatorPage() {
                       <span className="text-[10px] font-mono text-neutral-500">{targetBranch.split(' (')[0]}</span>
                     </div>
 
-                    <div className="max-h-72 overflow-y-auto divide-y divide-neutral-100 pr-1">
+                    <div className="max-h-72 overflow-y-auto divide-y divide-neutral-100 pr-1 print:max-h-none print:overflow-visible">
                       {boqItems.map((item, idx) => (
                         <div key={idx} className="py-2.5 flex items-start justify-between gap-3">
                           <div className="min-w-0">
@@ -1216,13 +1216,13 @@ export default function EstimatorPage() {
                       ))}
                     </div>
 
-                    <div className="space-y-2 pt-2 border-t border-neutral-100">
+                    <div className="no-print space-y-2 pt-2 border-t border-neutral-100">
                       <button
                         type="button"
                         onClick={handleSendWhatsApp}
-                        className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider shadow transition-all flex items-center justify-center gap-2 cursor-pointer"
+                        className="w-full min-h-[44px] py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider shadow transition-all flex items-center justify-center gap-2 cursor-pointer"
                       >
-                        <MessageSquare className="w-4 h-4" />
+                        <MessageSquare className="w-4 h-4" aria-hidden="true" />
                         <span>Send BOQ to Micmag WhatsApp Desk</span>
                       </button>
 
@@ -1230,17 +1230,17 @@ export default function EstimatorPage() {
                         <button
                           type="button"
                           onClick={handleCopyBoq}
-                          className="py-2 px-3 rounded-lg border border-neutral-300 hover:bg-neutral-50 text-xs font-bold text-neutral-800 flex items-center justify-center gap-1.5 cursor-pointer"
+                          className="min-h-[44px] py-2.5 px-3 rounded-lg border border-neutral-300 hover:bg-neutral-50 text-xs font-bold text-neutral-800 flex items-center justify-center gap-1.5 cursor-pointer"
                         >
-                          {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                          {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
                           <span>{copied ? 'Copied!' : 'Copy BOQ'}</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => window.print()}
-                          className="py-2 px-3 rounded-lg border border-neutral-300 hover:bg-neutral-50 text-xs font-bold text-neutral-800 flex items-center justify-center gap-1.5 cursor-pointer"
+                          className="min-h-[44px] py-2.5 px-3 rounded-lg border border-neutral-300 hover:bg-neutral-50 text-xs font-bold text-neutral-800 flex items-center justify-center gap-1.5 cursor-pointer"
                         >
-                          <Printer className="w-3.5 h-3.5" />
+                          <Printer className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Print / PDF</span>
                         </button>
                       </div>
@@ -1274,6 +1274,39 @@ export default function EstimatorPage() {
           </div>
         </div>
       </section>
+
+      {/* Mobile Sticky Live Totals Bar (<1024px) */}
+      <div className="no-print lg:hidden fixed bottom-0 left-0 right-0 z-[85] bg-[#0d1629]/95 backdrop-blur-md text-white border-t border-[#c9a84c]/35 px-4 py-2.5 pr-20 shadow-2xl">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-3 min-w-0 text-[11px]" aria-live="polite">
+            {includePaint && (
+              <>
+                <div className="leading-tight">
+                  <span className="block text-[9px] font-mono uppercase text-slate-300">Sandtex</span>
+                  <span className="font-bold tabular-nums text-amber-400">{totalSandtexDrums} drums</span>
+                </div>
+                <div className="leading-tight">
+                  <span className="block text-[9px] font-mono uppercase text-slate-300">Caplux</span>
+                  <span className="font-bold tabular-nums text-white">{totalCapluxContainers} packs</span>
+                </div>
+              </>
+            )}
+            {includeRoca && (
+              <div className="leading-tight">
+                <span className="block text-[9px] font-mono uppercase text-slate-300">Roca</span>
+                <span className="font-bold tabular-nums text-amber-400">{totalRocaUnits} sets</span>
+              </div>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={() => document.getElementById('estimator-boq-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            className="min-h-[44px] px-3.5 py-2 rounded-lg bg-[#c9a84c] hover:bg-[#f0d898] text-[#0d1629] text-[10px] font-black uppercase tracking-wider shrink-0 cursor-pointer"
+          >
+            {unlocked ? 'View BOQ ↓' : 'Unlock BOQ ↓'}
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

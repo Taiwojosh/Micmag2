@@ -70,9 +70,16 @@ export default function ProductsPage() {
   
   const [sortBy, setSortBy] = useState<'name-asc' | 'name-desc' | 'brand'>('brand');
   
-  // Mobile Filter Drawer State (search only)
-  const [showMobileFilters, setShowMobileFilters] = useState(false);
   const [showColorChart, setShowColorChart] = useState(false);
+
+  useEffect(() => {
+    if (!isCartOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsCartOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isCartOpen]);
 
   // Compile unified catalog
   const unifiedCatalog = useMemo(() => {
@@ -306,7 +313,7 @@ export default function ProductsPage() {
               <button
                 key={b.id}
                 onClick={() => setSelectedBrand(b.id as any)}
-                className={`flex items-center gap-2 px-4 py-2 min-h-[40px] sm:min-h-0 rounded-full text-[10px] font-bold uppercase tracking-wider border transition-all cursor-pointer ${
+                className={`flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-full text-[10px] font-bold uppercase tracking-wider border transition-all cursor-pointer ${
                   selectedBrand === b.id
                     ? `${b.color} text-white border-transparent shadow-sm`
                     : 'bg-white text-neutral-600 border-neutral-200 hover:border-neutral-400'
@@ -322,7 +329,7 @@ export default function ProductsPage() {
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => setShowColorChart(!showColorChart)}
-              className={`flex items-center gap-1.5 px-4 py-2 min-h-[40px] sm:min-h-0 rounded-full text-[10px] font-bold uppercase tracking-wider border transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full text-[10px] font-bold uppercase tracking-wider border transition-all cursor-pointer ${
                 showColorChart
                   ? 'bg-amber-500 text-neutral-950 border-amber-500 shadow-sm'
                   : 'bg-white text-neutral-700 border-neutral-300 hover:border-neutral-400'
@@ -334,7 +341,7 @@ export default function ProductsPage() {
 
             <Link
               to="/calculator"
-              className="flex items-center gap-1.5 px-4 py-2 min-h-[40px] sm:min-h-0 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#0d1629] hover:bg-[#1a2c5b] text-amber-300 border border-amber-500/30 shadow-sm transition-all cursor-pointer shrink-0"
+              className="flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#0d1629] hover:bg-[#1a2c5b] text-amber-300 border border-amber-500/30 shadow-sm transition-all cursor-pointer shrink-0"
             >
               <Calculator className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
               <span>Free Paint &amp; Roca Estimator</span>
@@ -343,7 +350,7 @@ export default function ProductsPage() {
             <a
               href="/Sandtex_Colour_Chart.pdf"
               download="Sandtex_Colour_Chart_Micmag.pdf"
-              className="flex items-center gap-1.5 px-4 py-2 min-h-[40px] sm:min-h-0 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500 hover:bg-amber-400 text-neutral-950 shadow-sm transition-all cursor-pointer shrink-0"
+              className="flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500 hover:bg-amber-400 text-neutral-950 shadow-sm transition-all cursor-pointer shrink-0"
               title="Download official Sandtex Colour Chart (PDF)"
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -366,18 +373,19 @@ export default function ProductsPage() {
             
             {/* Search */}
             <div className="bg-white border border-neutral-200 p-5 rounded-lg space-y-3 shadow-sm">
-              <label className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400 block">
+              <label htmlFor="desktop-catalog-search" className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-600 block">
                 Direct Search
               </label>
               <div className="relative">
                 <input
+                  id="desktop-catalog-search"
                   type="text"
                   placeholder="e.g. VME, Putty, Satin..."
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
-                  className="w-full bg-neutral-50 border border-neutral-200 rounded-md py-2.5 pl-10 pr-4 text-xs font-sans text-neutral-800 placeholder-neutral-400 focus:outline-none focus:border-neutral-400"
+                  className="w-full bg-neutral-50 border border-neutral-200 rounded-md py-2.5 pl-10 pr-4 text-xs font-sans text-neutral-800 placeholder-neutral-500 focus:outline-none focus:border-neutral-400"
                 />
-                <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-3" />
+                <Search className="w-4 h-4 text-neutral-500 absolute left-3.5 top-3" aria-hidden="true" />
               </div>
             </div>
 
@@ -413,10 +421,10 @@ export default function ProductsPage() {
             {/* Brand Catalogue Filter */}
             <div className="bg-white border border-neutral-200 p-5 rounded-lg space-y-4 shadow-sm">
               <div className="flex items-center justify-between border-b border-neutral-100 pb-2">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-600">
                   Brand Catalogues
                 </span>
-                <SlidersHorizontal className="w-3.5 h-3.5 text-neutral-400" />
+                <SlidersHorizontal className="w-3.5 h-3.5 text-neutral-600" aria-hidden="true" />
               </div>
               
               <div className="space-y-1.5">
@@ -446,10 +454,11 @@ export default function ProductsPage() {
 
             {/* Sort Dropdown */}
             <div className="bg-white border border-neutral-200 p-5 rounded-lg space-y-3 shadow-sm">
-              <label className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400 block">
+              <label htmlFor="desktop-catalog-sort" className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-600 block">
                 Sort Hierarchy
               </label>
               <select
+                id="desktop-catalog-sort"
                 value={sortBy}
                 onChange={e => setSortBy(e.target.value as any)}
                 className="w-full bg-neutral-50 border border-neutral-200 rounded-md py-2.5 px-3.5 text-xs font-sans text-neutral-800 focus:outline-none focus:border-neutral-400"
@@ -499,6 +508,49 @@ export default function ProductsPage() {
           {/* Product Cards Grid Area */}
           <div className="lg:col-span-3 space-y-8 text-left">
             
+            {/* Compact Mobile Search & Sort (<1024px) */}
+            <div className="lg:hidden grid grid-cols-1 sm:grid-cols-12 gap-3 bg-white border border-neutral-200/80 p-3.5 rounded-xl shadow-sm">
+              <div className="sm:col-span-7 relative">
+                <label htmlFor="mobile-catalog-search" className="sr-only">
+                  Search products
+                </label>
+                <input
+                  id="mobile-catalog-search"
+                  type="text"
+                  placeholder="Search Sandtex, Caplux, Roca..."
+                  value={searchQuery}
+                  onChange={e => setSearchQuery(e.target.value)}
+                  className="w-full min-h-[44px] bg-neutral-50 border border-neutral-200 rounded-lg py-2.5 pl-10 pr-8 text-base sm:text-xs font-sans text-neutral-800 placeholder-neutral-500 focus:outline-none focus:border-[#0d1629]"
+                />
+                <Search className="w-4 h-4 text-neutral-500 absolute left-3.5 top-3.5" aria-hidden="true" />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear search query"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-neutral-500 hover:text-neutral-800 cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+              <div className="sm:col-span-5">
+                <label htmlFor="mobile-catalog-sort" className="sr-only">
+                  Sort products
+                </label>
+                <select
+                  id="mobile-catalog-sort"
+                  value={sortBy}
+                  onChange={e => setSortBy(e.target.value as any)}
+                  className="w-full min-h-[44px] bg-neutral-50 border border-neutral-200 rounded-lg py-2.5 px-3 text-base sm:text-xs font-sans font-semibold text-neutral-800 focus:outline-none focus:border-[#0d1629]"
+                >
+                  <option value="brand">Sort: Brand Catalogue</option>
+                  <option value="name-asc">Sort: A - Z</option>
+                  <option value="name-desc">Sort: Z - A</option>
+                </select>
+              </div>
+            </div>
+
             {/* Filter Pills Summary */}
             <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-neutral-200/80 px-5 py-4 rounded-lg shadow-sm">
               <div className="text-xs text-neutral-600 font-light">
@@ -623,7 +675,7 @@ export default function ProductsPage() {
                           {[1, 2, 3, 4, 5].map(star => (
                             <span key={star} className="text-yellow-500 text-xs">★</span>
                           ))}
-                          <span className="text-[9.5px] font-mono text-neutral-400 font-bold ml-1">5.0 Trade Certified</span>
+                          <span className="text-[9.5px] font-mono text-neutral-600 font-bold ml-1">5.0 Trade Certified</span>
                         </div>
 
                         <p className="text-xs text-neutral-600 leading-relaxed line-clamp-3">
@@ -691,10 +743,12 @@ export default function ProductsPage() {
                   </span>
                 </div>
                 <button
+                  type="button"
                   onClick={() => setIsCartOpen(false)}
-                  className="text-neutral-400 hover:text-white transition-colors cursor-pointer"
+                  aria-label="Close Cart"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-neutral-300 hover:text-white transition-colors cursor-pointer rounded-lg hover:bg-white/10"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-5 h-5" aria-hidden="true" />
                 </button>
               </div>
 
@@ -761,10 +815,12 @@ export default function ProductsPage() {
 
                         {/* Remove Button */}
                         <button
+                          type="button"
                           onClick={() => handleRemoveFromBasket(item.lineId)}
-                          className="absolute top-4 right-4 text-neutral-400 hover:text-micmag-red transition-colors cursor-pointer"
+                          aria-label={`Remove ${item.product.name} from cart`}
+                          className="absolute top-3 right-3 p-2 text-neutral-500 hover:text-micmag-red transition-colors cursor-pointer rounded-lg hover:bg-neutral-100"
                         >
-                          <Trash2 className="w-4 h-4" />
+                          <Trash2 className="w-4 h-4" aria-hidden="true" />
                         </button>
                       </div>
                     ))}
@@ -846,13 +902,16 @@ export default function ProductsPage() {
         />
       )}
 
-      {/* Floating Inquiry Basket Icon (Beside WhatsApp on desktop, on top on mobile) */}
+      {/* Floating Inquiry Basket Icon (Beside WhatsApp on desktop, above WhatsApp on mobile) */}
       <button
+        type="button"
         onClick={() => setIsCartOpen(prev => !prev)}
-        className="fixed z-[90] bg-micmag-blue text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all duration-300 border-2 border-brand-charcoal cursor-pointer bottom-[104px] right-8 md:bottom-8 md:right-[104px]"
+        aria-label="Open Cart"
+        aria-expanded={isCartOpen}
+        className="fixed z-[90] bg-micmag-blue text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all duration-300 border-2 border-brand-charcoal cursor-pointer bottom-22 right-5 sm:bottom-8 sm:right-[104px]"
         title="Open Cart"
       >
-        <ShoppingBag className="w-6 h-6 text-white" />
+        <ShoppingBag className="w-6 h-6 text-white" aria-hidden="true" />
         {cart.reduce((sum, item) => sum + item.quantity, 0) > 0 && (
           <span className="absolute -top-1 -right-1 bg-micmag-red text-white text-[10px] font-mono font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-brand-charcoal shadow-sm">
             {cart.reduce((sum, item) => sum + item.quantity, 0)}
@@ -868,18 +927,20 @@ export default function ProductsPage() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 80, opacity: 0 }}
             transition={{ type: 'spring', damping: 20, stiffness: 200 }}
-            className="fixed bottom-[140px] left-1/2 -translate-x-1/2 z-[9999] lg:hidden"
+            className="fixed bottom-[160px] left-1/2 -translate-x-1/2 z-[9999] lg:hidden"
           >
             <div className="flex items-center gap-2 bg-brand-charcoal text-white text-[12px] font-bold tracking-wide px-4 py-3 rounded-full shadow-2xl border border-white/10">
               <span className="flex items-center justify-center w-5 h-5 rounded-full bg-green-500 shrink-0">
-                <Check className="w-3 h-3 text-white" strokeWidth={3} />
+                <Check className="w-3 h-3 text-white" strokeWidth={3} aria-hidden="true" />
               </span>
               <span>{toast}</span>
               <button
+                type="button"
                 onClick={() => setToast(null)}
-                className="ml-1 text-white/60 hover:text-white transition-colors"
+                aria-label="Dismiss notification"
+                className="ml-1 p-1 text-white/70 hover:text-white transition-colors cursor-pointer"
               >
-                <X className="w-3.5 h-3.5" />
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
           </motion.div>

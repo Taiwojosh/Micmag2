@@ -80,6 +80,23 @@ export default function Collections() {
     return () => clearTimeout(timer);
   }, []);
 
+  useEffect(() => {
+    if (!activeTds) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveTds(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeTds]);
+
+  const handleInquireScrollOrRoute = (e: React.MouseEvent) => {
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+      e.preventDefault();
+      contactSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <section id="products" className="py-24 px-5 md:px-[5%] bg-brand-cream/60 border-b border-neutral-200">
       <div className="max-w-7xl mx-auto">
@@ -96,7 +113,7 @@ export default function Collections() {
 
             <h2 className="font-serif text-3xl sm:text-4xl md:text-[2.6rem] leading-[1.18] font-black text-brand-charcoal">
               Finishes & Fits Engineered <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-yellow via-brand-red to-amber-600">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#c9a84c] via-brand-red to-amber-600">
                 To Impress. To Last.
               </span>
             </h2>
@@ -180,12 +197,13 @@ export default function Collections() {
                 </h4>
 
               </div>
-              <a
-                href="#contact"
+              <Link
+                to="/contact"
+                onClick={handleInquireScrollOrRoute}
                 className="bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-mono font-bold uppercase tracking-wider py-2 px-4 rounded-[2px] transition-colors inline-block text-center whitespace-nowrap"
               >
                 Inquire Prep Products
-              </a>
+              </Link>
             </motion.div>
           )}
 
@@ -203,12 +221,13 @@ export default function Collections() {
                 </h4>
 
               </div>
-              <a
-                href="#contact"
+              <Link
+                to="/contact"
+                onClick={handleInquireScrollOrRoute}
                 className="bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-mono font-bold uppercase tracking-wider py-2 px-4 rounded-[2px] transition-colors inline-block text-center whitespace-nowrap"
               >
                 Inquire Design Specs
-              </a>
+              </Link>
             </motion.div>
           )}
         </AnimatePresence>
@@ -231,14 +250,14 @@ export default function Collections() {
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
             >
               {loading
-                ? Array.from({ length: isCollectionsPage ? 6 : (catalogFilter === 'all' ? 1 : 3) }).map((_, i) => (
+                ? Array.from({ length: isCollectionsPage ? 6 : 3 }).map((_, i) => (
                   <div key={i} className="bg-white rounded-[4px] p-8 border border-neutral-200 shadow-sm space-y-4">
                     <Skeleton className="w-10 h-10" />
                     <Skeleton className="w-3/4 h-6" />
                     <Skeleton className="w-full h-16" />
                   </div>
                 ))
-                : (isCollectionsPage ? PAINT_PRODUCTS : PAINT_PRODUCTS.slice(0, catalogFilter === 'all' ? 1 : 3)).map((p, idx) => (
+                : (isCollectionsPage ? PAINT_PRODUCTS : PAINT_PRODUCTS.slice(0, 3)).map((p, idx) => (
                   <ProductCard
                     key={idx}
                     product={p}
@@ -272,14 +291,14 @@ export default function Collections() {
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
             >
               {loading
-                ? Array.from({ length: isCollectionsPage ? 9 : (catalogFilter === 'all' ? 1 : 3) }).map((_, i) => (
+                ? Array.from({ length: isCollectionsPage ? 9 : 3 }).map((_, i) => (
                   <div key={i} className="bg-white rounded-[4px] p-8 border border-neutral-200 shadow-sm space-y-4">
                     <Skeleton className="w-10 h-10" />
                     <Skeleton className="w-3/4 h-6" />
                     <Skeleton className="w-full h-16" />
                   </div>
                 ))
-                : (isCollectionsPage ? CAPLUX_PRODUCTS : CAPLUX_PRODUCTS.slice(0, catalogFilter === 'all' ? 1 : 3)).map((p, idx) => (
+                : (isCollectionsPage ? CAPLUX_PRODUCTS : CAPLUX_PRODUCTS.slice(0, 3)).map((p, idx) => (
                   <ProductCard
                     key={idx}
                     product={p}
@@ -313,14 +332,14 @@ export default function Collections() {
               className="grid grid-cols-1 sm:grid-cols-2 gap-6"
             >
               {loading
-                ? Array.from({ length: isCollectionsPage ? 4 : (catalogFilter === 'all' ? 1 : 3) }).map((_, i) => (
+                ? Array.from({ length: isCollectionsPage ? 4 : 2 }).map((_, i) => (
                   <div key={i} className="bg-brand-charcoal rounded-[4px] p-8 shadow-sm space-y-4">
                     <Skeleton className="w-10 h-10 bg-white/20" />
                     <Skeleton className="w-3/4 h-6 bg-white/20" />
                     <Skeleton className="w-full h-16 bg-white/20" />
                   </div>
                 ))
-                : (isCollectionsPage ? FITTINGS_PRODUCTS : FITTINGS_PRODUCTS.slice(0, catalogFilter === 'all' ? 1 : 3)).map((f, idx) => (
+                : (isCollectionsPage ? FITTINGS_PRODUCTS : FITTINGS_PRODUCTS.slice(0, 2)).map((f, idx) => (
                   <ProductCard
                     key={idx}
                     product={f}
@@ -497,6 +516,9 @@ export default function Collections() {
               onClick={() => setActiveTds(null)}
             >
               <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-label={activeTds.tdsSpec?.title || 'Technical Data Sheet'}
                 initial={{ opacity: 0, y: 50 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 50 }}
@@ -515,10 +537,12 @@ export default function Collections() {
                       <h3 className="font-serif text-lg md:text-2xl font-bold tracking-tight mt-1">{activeTds.tdsSpec?.title}</h3>
                     </div>
                     <button
+                      type="button"
                       onClick={() => setActiveTds(null)}
-                      className="text-neutral-400 hover:text-white p-2.5 rounded-full hover:bg-neutral-850 transition-colors cursor-pointer ml-4"
+                      aria-label="Close Technical Data Sheet"
+                      className="min-w-[44px] min-h-[44px] flex items-center justify-center text-neutral-300 hover:text-white p-2.5 rounded-full hover:bg-neutral-800 transition-colors cursor-pointer ml-4"
                     >
-                      <X className="w-5.5 h-5.5" />
+                      <X className="w-5.5 h-5.5" aria-hidden="true" />
                     </button>
                   </div>
                 </div>

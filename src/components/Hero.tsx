@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronRight, ArrowUpRight, Calculator, Pause, Play } from 'lucide-react';
+import { ChevronRight, ArrowUpRight, Calculator, Pause, Play, Palette, X } from 'lucide-react';
 
 const FLAGSHIP_COLORS = [
   {
@@ -63,7 +63,9 @@ const staggerContainer = { initial: {}, animate: { transition: { staggerChildren
 const fadeUpVariant = { initial: { opacity: 0, y: 35 }, animate: { opacity: 1, y: 0, transition: springTransition } };
 
 export default function Hero() {
-  const [activeColor, setActiveColor] = useState<typeof FLAGSHIP_COLORS[0] | null>(null);
+  const [selectedColor, setSelectedColor] = useState<typeof FLAGSHIP_COLORS[0] | null>(null);
+  const [hoveredColor, setHoveredColor] = useState<typeof FLAGSHIP_COLORS[0] | null>(null);
+  const activeColor = selectedColor || hoveredColor;
 
   // Background Slideshow State
   const [bgIndex, setBgIndex] = useState(0);
@@ -119,7 +121,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[100svh] md:min-h-[92vh] flex flex-col justify-center pt-24 md:pt-32 pb-32 md:pb-24 px-5 md:px-[5%] overflow-hidden bg-brand-cream border-b border-neutral-200 transition-colors duration-700"
+      className="relative min-h-[100svh] md:min-h-[92vh] flex flex-col justify-center pt-24 md:pt-32 pb-44 md:pb-32 px-5 md:px-[5%] overflow-hidden bg-brand-cream border-b border-neutral-200 transition-colors duration-700"
     >
       {/* ── BACKGROUND MEDIA ── */}
       <div className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
@@ -236,6 +238,14 @@ export default function Hero() {
             </Link>
 
             <Link
+              to="/showroom"
+              className="group min-h-[48px] inline-flex items-center justify-center gap-2 px-6 rounded-xl font-bold tracking-[0.12em] text-[11px] uppercase text-[#0d1629] border border-[#c9a84c]/60 hover:border-[#0d1629] hover:bg-amber-50/70 transition-colors duration-300 bg-white/90 backdrop-blur-sm shadow-xs"
+            >
+              <Palette className="w-4 h-4 text-[#b45309]" aria-hidden="true" />
+              <span>Digital Showroom</span>
+            </Link>
+
+            <Link
               to="/collections"
               className="group min-h-[48px] inline-flex items-center justify-center gap-2 px-6 rounded-xl font-bold tracking-[0.12em] text-[11px] uppercase text-brand-charcoal border border-neutral-300 hover:border-[#0d1629] transition-colors duration-300 bg-white/80 backdrop-blur-sm shadow-xs"
             >
@@ -312,44 +322,96 @@ export default function Hero() {
         initial={{ y: 50, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.6, duration: 0.8 }}
-        className="absolute bottom-0 left-0 w-full bg-white/80 backdrop-blur-md border-t border-neutral-200 py-4 px-5 md:px-[5%] z-20 flex flex-col md:flex-row items-center justify-between gap-4"
+        className="absolute bottom-0 left-0 w-full bg-white/88 backdrop-blur-md border-t border-neutral-200 py-3.5 px-5 md:px-[5%] z-20 flex flex-col gap-3"
       >
-        <div className="flex items-center gap-2 w-full md:w-auto justify-between">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-brand-charcoal/70 flex items-center gap-2">
-            <span>Signature Sandtex Shades</span>
-            <div className="w-8 h-px bg-brand-charcoal/20" />
-          </div>
-          <button
-            type="button"
-            onClick={() => setIsPaused((p) => !p)}
-            aria-label={isPaused ? 'Play hero showcase slideshow' : 'Pause hero showcase slideshow'}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-neutral-200 bg-white text-[10px] font-bold uppercase tracking-wider text-neutral-700 hover:border-neutral-400 cursor-pointer shrink-0"
-          >
-            {isPaused ? <Play className="w-3 h-3" aria-hidden="true" /> : <Pause className="w-3 h-3" aria-hidden="true" />}
-            <span>{isPaused ? 'Play' : 'Pause'}</span>
-          </button>
-        </div>
-
-        <div className="flex gap-2.5 overflow-x-auto no-scrollbar max-w-full pb-1 md:pb-0">
-          {FLAGSHIP_COLORS.map((color) => (
-            <button
-              key={color.name}
-              type="button"
-              onMouseEnter={() => setActiveColor(color)}
-              onMouseLeave={() => setActiveColor(null)}
-              onClick={() => setActiveColor((prev) => (prev?.name === color.name ? null : color))}
-              title={color.description}
-              className="group relative flex items-center gap-2 px-3 py-2 min-h-[36px] rounded-full bg-white border border-neutral-200 shadow-xs hover:shadow-md hover:border-amber-500/50 transition-all shrink-0 cursor-pointer"
+        <AnimatePresence>
+          {activeColor && (
+            <motion.div
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 6 }}
+              transition={{ duration: 0.2 }}
+              className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2 rounded-xl bg-[#0d1629] text-white border border-[#c9a84c]/40 shadow-sm text-left"
             >
-              <span
-                className="w-4 h-4 rounded-full shadow-inner border border-black/10 transition-transform group-hover:scale-110"
-                style={{ backgroundColor: color.hex }}
-              />
-              <span className="text-[11px] font-semibold text-brand-charcoal group-hover:text-black transition-colors">
-                {color.name}
-              </span>
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span
+                  className="w-4 h-4 rounded-full border border-white/40 shrink-0"
+                  style={{ backgroundColor: activeColor.hex }}
+                />
+                <p className="text-[11px] sm:text-xs text-slate-200 leading-snug">
+                  <strong className="text-[#f0d898] font-bold">{activeColor.name}:</strong>{' '}
+                  {activeColor.description}
+                </p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <Link
+                  to="/showroom"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#c9a84c] hover:bg-[#f0d898] text-[#0d1629] text-[10px] font-black uppercase tracking-wider transition-colors"
+                >
+                  <span>Preview in Digital Showroom</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+                {selectedColor && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedColor(null)}
+                    aria-label="Clear selected shade preview"
+                    className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <div className="flex flex-col md:flex-row items-center justify-between gap-3">
+          <div className="flex items-center gap-2 w-full md:w-auto justify-between">
+            <div className="text-[10px] font-bold uppercase tracking-widest text-brand-charcoal/70 flex items-center gap-2">
+              <span>Signature Sandtex Shades</span>
+              <div className="w-8 h-px bg-brand-charcoal/20" />
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsPaused((p) => !p)}
+              aria-label={isPaused ? 'Play hero showcase slideshow' : 'Pause hero showcase slideshow'}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full border border-neutral-200 bg-white text-[10px] font-bold uppercase tracking-wider text-neutral-700 hover:border-neutral-400 cursor-pointer shrink-0"
+            >
+              {isPaused ? <Play className="w-3 h-3" aria-hidden="true" /> : <Pause className="w-3 h-3" aria-hidden="true" />}
+              <span>{isPaused ? 'Play' : 'Pause'}</span>
             </button>
-          ))}
+          </div>
+
+          <div className="flex gap-2.5 overflow-x-auto no-scrollbar max-w-full pb-1 md:pb-0">
+            {FLAGSHIP_COLORS.map((color) => {
+              const isSelected = selectedColor?.name === color.name;
+              return (
+                <button
+                  key={color.name}
+                  type="button"
+                  onMouseEnter={() => setHoveredColor(color)}
+                  onMouseLeave={() => setHoveredColor(null)}
+                  onClick={() => setSelectedColor((prev) => (prev?.name === color.name ? null : color))}
+                  aria-pressed={isSelected}
+                  title={color.description}
+                  className={`group relative flex items-center gap-2 px-3.5 py-2 min-h-[44px] rounded-full bg-white border transition-all shrink-0 cursor-pointer ${
+                    isSelected
+                      ? 'border-[#0d1629] ring-2 ring-[#c9a84c]/50 shadow-md'
+                      : 'border-neutral-200 shadow-xs hover:shadow-md hover:border-amber-500/50'
+                  }`}
+                >
+                  <span
+                    className="w-4 h-4 rounded-full shadow-inner border border-black/10 transition-transform group-hover:scale-110"
+                    style={{ backgroundColor: color.hex }}
+                  />
+                  <span className="text-[11px] font-semibold text-brand-charcoal group-hover:text-black transition-colors">
+                    {color.name}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </motion.div>
     </section>

@@ -51,32 +51,50 @@ export default function RoomCanvas({
   const [hoveredSurface, setHoveredSurface] = useState<SurfaceKey | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
-  // Lighting overlay styling & atmospheric filters — cinematic grade
+  // Lighting overlay styling & atmospheric filters — hue-preserving cinematic grade
   const lightingOverlayStyles: Record<
     LightingMode,
-    { filter: string; opacity: number; blend: string }
+    {
+      filter: string;
+      opacity: number;
+      blend: React.CSSProperties['mixBlendMode'];
+      tint: string;
+    }
   > = {
-    day: {
-      filter: 'brightness(1.04) contrast(1.02) saturate(1.05)',
+    daylight: {
+      filter: 'brightness(1.03) contrast(1.02) saturate(1.03)',
       opacity: 0,
       blend: 'normal',
+      tint: 'transparent',
     },
     warm: {
-      filter: 'sepia(0.28) saturate(1.35) brightness(1.02) contrast(1.06)',
-      opacity: 0.28,
-      blend: 'color-burn',
+      filter: 'brightness(1.01) contrast(1.04) saturate(1.08)',
+      opacity: 0.16,
+      blend: 'soft-light',
+      tint: '#f59e0b',
     },
     cool: {
-      filter: 'hue-rotate(190deg) saturate(0.85) contrast(1.12) brightness(0.88)',
-      opacity: 0.35,
-      blend: 'multiply',
+      filter: 'brightness(0.92) contrast(1.06) saturate(0.94)',
+      opacity: 0.18,
+      blend: 'soft-light',
+      tint: '#60a5fa',
     },
+  };
+
+  const activeLighting = lightingOverlayStyles[lighting] ?? lightingOverlayStyles.daylight;
+
+  const surfaceLabels: Record<SurfaceKey, string> = {
+    mainWall: 'Main Wall',
+    accentWall: 'Accent / Feature Wall',
+    ceiling: 'Ceiling',
+    trim: 'Trim & Moulding',
+    accents: 'Accents & Furniture',
   };
 
   const getSurfaceClass = (surface: SurfaceKey) => {
     const isSelected = activeSurface === surface;
     const isHovered = hoveredSurface === surface;
-    return `cursor-pointer transition-all duration-300 ${
+    return `cursor-pointer transition-all duration-300 focus:outline-none ${
       isSelected
         ? 'stroke-[#c9a84c] stroke-[3px] filter drop-shadow-[0_0_8px_rgba(201,168,76,0.8)]'
         : isHovered
@@ -84,6 +102,43 @@ export default function RoomCanvas({
         : 'stroke-transparent hover:stroke-white/40 stroke-[1px]'
     }`;
   };
+
+  const getSurfaceProps = (surface: SurfaceKey) => ({
+    className: getSurfaceClass(surface),
+    onClick: () => onSelectSurface(surface),
+    onMouseEnter: () => setHoveredSurface(surface),
+    onMouseLeave: () => setHoveredSurface(null),
+    role: 'button' as const,
+    tabIndex: 0,
+    'aria-label': `Select ${surfaceLabels[surface]} surface`,
+    'aria-pressed': activeSurface === surface,
+    onKeyDown: (e: React.KeyboardEvent<SVGElement>) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        onSelectSurface(surface);
+      }
+    },
+  });
+
+  const renderFinishOverlay = (points: string, wallColor: string) => (
+    <>
+      <polygon
+        points={points}
+        fill={wallColor}
+        filter={finish === 'textured' ? 'url(#plasterTexture)' : 'url(#wallGrain)'}
+        pointerEvents="none"
+        opacity={finish === 'textured' ? 0.3 : 0.14}
+        style={{ mixBlendMode: 'overlay' }}
+      />
+      {(finish === 'silk' || finish === 'gloss') && (
+        <polygon
+          points={points}
+          fill={finish === 'gloss' ? 'url(#glossHighlight)' : 'url(#specularSheen)'}
+          pointerEvents="none"
+        />
+      )}
+    </>
+  );
 
   const currentColorFor = (surface: SurfaceKey) => colors[surface] || '#ffffff';
 
@@ -96,41 +151,67 @@ export default function RoomCanvas({
   };
 
   return (
-    <div className={`relative w-full ${isFullscreen ? 'fixed inset-0 z-50 h-screen rounded-0' : 'h-[650px] rounded-2xl'} bg-[#0a0f1d] overflow-hidden shadow-2xl border border-white/10 select-none`}>
-      
-      {/* Top Floating Control Bar */}
-      <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
-        
+    <div
+      className={`relative w-full flex flex-col ${
+        isFullscreen ? 'fixed inset-0 z-50 h-screen rounded-none' : 'h-auto rounded-2xl'
+      } bg-[#0a0f1d] overflow-hidden shadow-2xl border border-white/10 select-none`}
+    >
+      {/* Top Floating / Responsive Control Bar */}
+      <div className="relative md:absolute md:top-4 md:left-4 md:right-4 z-20 flex flex-wrap items-center justify-between gap-2 p-2.5 sm:p-3 md:p-0 bg-[#070b14]/95 md:bg-transparent border-b border-white/10 md:border-b-0 md:pointer-events-none">
         {/* Instant 0ms Badge + Scene Name */}
-        <div className="flex items-center gap-2.5 px-4 py-2 bg-[#070b14]/80 backdrop-blur-xl border border-white/15 rounded-full shadow-lg pointer-events-auto">
-          <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-          <span className="text-xs font-bold text-white tracking-wider uppercase">Instant HD Engine</span>
-          <span className="text-white/30">•</span>
-          <span className="text-xs font-semibold text-amber-300">{roomNames[roomType]}</span>
+        <div className="flex items-center gap-2 px-3 sm:px-4 min-h-[44px] bg-[#070b14]/85 backdrop-blur-xl border border-white/15 rounded-full shadow-lg pointer-events-auto">
+          <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] shrink-0" />
+          <span className="hidden sm:inline text-xs font-bold text-white tracking-wider uppercase">
+            Instant HD Engine
+          </span>
+          <span className="hidden sm:inline text-white/65">•</span>
+          <span className="text-xs font-semibold text-amber-300 truncate max-w-[180px] sm:max-w-none">
+            {roomNames[roomType]}
+          </span>
         </div>
 
         {/* Action Controls */}
-        <div className="flex items-center gap-2 pointer-events-auto">
-          
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pointer-events-auto">
           {/* Lighting Mode Selector */}
-          <div className="flex items-center bg-[#070b14]/80 backdrop-blur-xl border border-white/15 rounded-full p-1 shadow-lg">
+          <div className="flex items-center bg-[#070b14]/85 backdrop-blur-xl border border-white/15 rounded-full p-0.5 shadow-lg">
             <button
-              onClick={() => onLightingChange('day')}
-              className={`p-2 rounded-full transition-all ${lighting === 'day' ? 'bg-amber-400/20 text-amber-300 shadow' : 'text-white/60 hover:text-white'}`}
+              type="button"
+              onClick={() => onLightingChange('daylight')}
+              aria-label="Daylight lighting mode"
+              aria-pressed={lighting === 'daylight'}
+              className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full transition-all cursor-pointer ${
+                lighting === 'daylight'
+                  ? 'bg-amber-400/20 text-amber-300 shadow'
+                  : 'text-white/70 hover:text-white'
+              }`}
               title="Daylight"
             >
               <Sun className="w-4 h-4" />
             </button>
             <button
+              type="button"
               onClick={() => onLightingChange('warm')}
-              className={`p-2 rounded-full transition-all ${lighting === 'warm' ? 'bg-orange-400/20 text-orange-300 shadow' : 'text-white/60 hover:text-white'}`}
+              aria-label="Warm Golden Hour lighting mode"
+              aria-pressed={lighting === 'warm'}
+              className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full transition-all cursor-pointer ${
+                lighting === 'warm'
+                  ? 'bg-orange-400/20 text-orange-300 shadow'
+                  : 'text-white/70 hover:text-white'
+              }`}
               title="Warm Golden Hour"
             >
               <Sunset className="w-4 h-4" />
             </button>
             <button
+              type="button"
               onClick={() => onLightingChange('cool')}
-              className={`p-2 rounded-full transition-all ${lighting === 'cool' ? 'bg-cyan-400/20 text-cyan-300 shadow' : 'text-white/60 hover:text-white'}`}
+              aria-label="Cool Evening lighting mode"
+              aria-pressed={lighting === 'cool'}
+              className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full transition-all cursor-pointer ${
+                lighting === 'cool'
+                  ? 'bg-cyan-400/20 text-cyan-300 shadow'
+                  : 'text-white/70 hover:text-white'
+              }`}
               title="Cool Evening Light"
             >
               <Moon className="w-4 h-4" />
@@ -138,15 +219,18 @@ export default function RoomCanvas({
           </div>
 
           {/* Finish Switcher */}
-          <div className="flex items-center bg-[#070b14]/80 backdrop-blur-xl border border-white/15 rounded-full p-1 shadow-lg text-xs font-semibold text-white/80">
-            {(['matte', 'silk', 'gloss'] as FinishType[]).map((f) => (
+          <div className="flex items-center bg-[#070b14]/85 backdrop-blur-xl border border-white/15 rounded-full p-0.5 shadow-lg text-xs font-semibold text-white/80">
+            {(['matt', 'silk', 'textured', 'gloss'] as FinishType[]).map((f) => (
               <button
                 key={f}
+                type="button"
                 onClick={() => onFinishChange(f)}
-                className={`px-3 py-1.5 rounded-full capitalize transition-all ${
+                aria-label={`${f} paint finish`}
+                aria-pressed={finish === f}
+                className={`px-2.5 sm:px-3 min-h-[44px] rounded-full capitalize transition-all cursor-pointer ${
                   finish === f
                     ? 'bg-[#c9a84c] text-black shadow font-bold'
-                    : 'text-white/60 hover:text-white'
+                    : 'text-white/70 hover:text-white'
                 }`}
               >
                 {f}
@@ -157,9 +241,15 @@ export default function RoomCanvas({
           {/* Undo / Redo */}
           {onUndo && (
             <button
+              type="button"
               onClick={onUndo}
               disabled={!canUndo}
-              className={`p-2.5 rounded-full bg-[#070b14]/80 backdrop-blur-xl border border-white/15 shadow-lg transition-all ${canUndo ? 'text-white hover:bg-white/10' : 'text-white/20 cursor-not-allowed'}`}
+              aria-label="Undo last color change"
+              className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-[#070b14]/85 backdrop-blur-xl border border-white/15 shadow-lg transition-all ${
+                canUndo
+                  ? 'text-white hover:bg-white/10 cursor-pointer'
+                  : 'text-white/35 cursor-not-allowed'
+              }`}
               title="Undo"
             >
               <Undo2 className="w-4 h-4" />
@@ -167,9 +257,15 @@ export default function RoomCanvas({
           )}
           {onRedo && (
             <button
+              type="button"
               onClick={onRedo}
               disabled={!canRedo}
-              className={`p-2.5 rounded-full bg-[#070b14]/80 backdrop-blur-xl border border-white/15 shadow-lg transition-all ${canRedo ? 'text-white hover:bg-white/10' : 'text-white/20 cursor-not-allowed'}`}
+              aria-label="Redo color change"
+              className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-[#070b14]/85 backdrop-blur-xl border border-white/15 shadow-lg transition-all ${
+                canRedo
+                  ? 'text-white hover:bg-white/10 cursor-pointer'
+                  : 'text-white/35 cursor-not-allowed'
+              }`}
               title="Redo"
             >
               <Redo2 className="w-4 h-4" />
@@ -178,8 +274,10 @@ export default function RoomCanvas({
 
           {/* Randomize */}
           <button
+            type="button"
             onClick={onRandomize}
-            className="p-2.5 rounded-full bg-[#070b14]/80 backdrop-blur-xl border border-white/15 text-white/80 hover:text-amber-300 hover:bg-white/10 shadow-lg transition-all"
+            aria-label="Randomize harmonious palette"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-[#070b14]/85 backdrop-blur-xl border border-white/15 text-white/80 hover:text-amber-300 hover:bg-white/10 shadow-lg transition-all cursor-pointer"
             title="Randomize Harmonious Palette"
           >
             <Sparkles className="w-4 h-4" />
@@ -187,8 +285,10 @@ export default function RoomCanvas({
 
           {/* Reset */}
           <button
+            type="button"
             onClick={onReset}
-            className="p-2.5 rounded-full bg-[#070b14]/80 backdrop-blur-xl border border-white/15 text-white/80 hover:text-white hover:bg-white/10 shadow-lg transition-all"
+            aria-label="Reset room colors"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-[#070b14]/85 backdrop-blur-xl border border-white/15 text-white/80 hover:text-white hover:bg-white/10 shadow-lg transition-all cursor-pointer"
             title="Reset Colors"
           >
             <RotateCcw className="w-4 h-4" />
@@ -196,8 +296,10 @@ export default function RoomCanvas({
 
           {/* Fullscreen */}
           <button
+            type="button"
             onClick={() => setIsFullscreen(!isFullscreen)}
-            className="p-2.5 rounded-full bg-[#070b14]/80 backdrop-blur-xl border border-white/15 text-white/80 hover:text-white hover:bg-white/10 shadow-lg transition-all"
+            aria-label={isFullscreen ? 'Exit fullscreen view' : 'Enter fullscreen view'}
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-[#070b14]/85 backdrop-blur-xl border border-white/15 text-white/80 hover:text-white hover:bg-white/10 shadow-lg transition-all cursor-pointer"
             title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen View'}
           >
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -206,9 +308,13 @@ export default function RoomCanvas({
       </div>
 
       {/* SVG Canvas Area */}
-      <div 
-        className="w-full h-full relative flex items-center justify-center"
-        style={{ filter: lightingOverlayStyles[lighting].filter }}
+      <div
+        className={`w-full relative flex items-center justify-center ${
+          isFullscreen
+            ? 'flex-1 min-h-0 h-full'
+            : 'aspect-[1000/650] sm:aspect-auto sm:h-[460px] lg:h-[620px]'
+        }`}
+        style={{ filter: activeLighting.filter }}
       >
         <svg
           viewBox="0 0 1000 650"
@@ -374,10 +480,7 @@ export default function RoomCanvas({
               <polygon
                 points="0,0 1000,0 850,115 150,115"
                 fill={currentColorFor('ceiling')}
-                className={getSurfaceClass('ceiling')}
-                onClick={() => onSelectSurface('ceiling')}
-                onMouseEnter={() => setHoveredSurface('ceiling')}
-                onMouseLeave={() => setHoveredSurface(null)}
+                {...getSurfaceProps('ceiling')}
               />
               <polygon points="0,0 1000,0 850,115 150,115" fill="url(#aoCeiling)" pointerEvents="none" />
 
@@ -385,10 +488,7 @@ export default function RoomCanvas({
               <polygon
                 points="0,0 150,115 150,515 0,650"
                 fill={currentColorFor('mainWall')}
-                className={getSurfaceClass('mainWall')}
-                onClick={() => onSelectSurface('mainWall')}
-                onMouseEnter={() => setHoveredSurface('mainWall')}
-                onMouseLeave={() => setHoveredSurface(null)}
+                {...getSurfaceProps('mainWall')}
               />
               <polygon points="0,0 150,115 150,515 0,650" fill="url(#aoLeftWall)" pointerEvents="none" />
 
@@ -400,11 +500,10 @@ export default function RoomCanvas({
                 fill="none"
                 stroke={currentColorFor('trim')}
                 strokeWidth="10"
-                className={getSurfaceClass('trim')}
-                onClick={() => onSelectSurface('trim')}
+                {...getSurfaceProps('trim')}
               />
-              <line x1="80" y1="162" x2="80" y2="495" stroke={currentColorFor('trim')} strokeWidth="4" />
-              <line x1="20" y1="335" x2="135" y2="325" stroke={currentColorFor('trim')} strokeWidth="4" />
+              <line x1="80" y1="162" x2="80" y2="495" stroke={currentColorFor('trim')} strokeWidth="4" pointerEvents="none" />
+              <line x1="20" y1="335" x2="135" y2="325" stroke={currentColorFor('trim')} strokeWidth="4" pointerEvents="none" />
               {/* Glass reflection sheen */}
               <polygon points="25,145 75,165 75,485 25,520" fill="url(#specularSheen)" pointerEvents="none" opacity="0.4" />
 
@@ -415,10 +514,7 @@ export default function RoomCanvas({
               <polygon
                 points="1000,0 850,115 850,515 1000,650"
                 fill={currentColorFor('accentWall')}
-                className={getSurfaceClass('accentWall')}
-                onClick={() => onSelectSurface('accentWall')}
-                onMouseEnter={() => setHoveredSurface('accentWall')}
-                onMouseLeave={() => setHoveredSurface(null)}
+                {...getSurfaceProps('accentWall')}
               />
               <polygon points="1000,0 850,115 850,515 1000,650" fill="url(#aoRightWall)" pointerEvents="none" />
 
@@ -426,20 +522,12 @@ export default function RoomCanvas({
               <polygon
                 points="150,115 850,115 850,515 150,515"
                 fill={currentColorFor('mainWall')}
-                className={getSurfaceClass('mainWall')}
-                onClick={() => onSelectSurface('mainWall')}
-                onMouseEnter={() => setHoveredSurface('mainWall')}
-                onMouseLeave={() => setHoveredSurface(null)}
+                {...getSurfaceProps('mainWall')}
               />
               {/* Vertical AO */}
               <polygon points="150,115 850,115 850,515 150,515" fill="url(#aoWallVertical)" pointerEvents="none" opacity="0.6" />
-              {/* Plaster Texture */}
-              <polygon points="150,115 850,115 850,515 150,515" fill={currentColorFor('mainWall')} filter="url(#wallGrain)" pointerEvents="none" opacity="0.14" style={{ mixBlendMode: 'overlay' }} />
-              
-              {/* Per-Surface Finish Sheen */}
-              {(finish === 'silk' || finish === 'gloss') && (
-                <polygon points="150,115 850,115 850,515 150,515" fill={finish === 'gloss' ? 'url(#glossHighlight)' : 'url(#specularSheen)'} pointerEvents="none" />
-              )}
+              {/* Plaster Texture & Finish Sheen */}
+              {renderFinishOverlay('150,115 850,115 850,515 150,515', currentColorFor('mainWall'))}
 
               {/* Floor (Hardwood Parquet) */}
               <polygon points="0,650 150,515 850,515 1000,650" fill="url(#hardwoodParquet)" />
@@ -453,16 +541,14 @@ export default function RoomCanvas({
                 fill="none"
                 stroke={currentColorFor('trim')}
                 strokeWidth="10"
-                className={getSurfaceClass('trim')}
-                onClick={() => onSelectSurface('trim')}
+                {...getSurfaceProps('trim')}
               />
               <polyline
                 points="0,650 150,515 850,515 1000,650"
                 fill="none"
                 stroke={currentColorFor('trim')}
                 strokeWidth="12"
-                className={getSurfaceClass('trim')}
-                onClick={() => onSelectSurface('trim')}
+                {...getSurfaceProps('trim')}
               />
 
               {/* Modern Credenza (Main Wall) */}
@@ -476,9 +562,9 @@ export default function RoomCanvas({
 
               {/* Framed Wall Art */}
               <g id="wall-art" filter="url(#furnitureShadow)">
-                <rect x="375" y="170" width="250" height="150" fill={currentColorFor('accentWall')} stroke="#c9a84c" strokeWidth="4" rx="3" />
-                <circle cx="500" cy="245" r="35" fill="none" stroke="#f0d898" strokeWidth="2" opacity="0.6" />
-                <line x1="420" y1="270" x2="580" y2="270" stroke="#f0d898" strokeWidth="1.5" opacity="0.6" />
+                <rect x="375" y="170" width="250" height="150" fill={currentColorFor('accentWall')} stroke="#c9a84c" strokeWidth="4" rx="3" {...getSurfaceProps('accentWall')} />
+                <circle cx="500" cy="245" r="35" fill="none" stroke="#f0d898" strokeWidth="2" opacity="0.6" pointerEvents="none" />
+                <line x1="420" y1="270" x2="580" y2="270" stroke="#f0d898" strokeWidth="1.5" opacity="0.6" pointerEvents="none" />
               </g>
 
               {/* Sectional Luxury Sofa */}
@@ -486,16 +572,13 @@ export default function RoomCanvas({
                 <polygon
                   points="260,490 740,490 820,620 180,620"
                   fill={currentColorFor('accents')}
-                  className={getSurfaceClass('accents')}
-                  onClick={() => onSelectSurface('accents')}
-                  onMouseEnter={() => setHoveredSurface('accents')}
-                  onMouseLeave={() => setHoveredSurface(null)}
+                  {...getSurfaceProps('accents')}
                 />
                 {/* Backrest */}
-                <rect x="250" y="445" width="500" height="55" rx="10" fill={currentColorFor('accents')} stroke="rgba(0,0,0,0.2)" strokeWidth="2" />
+                <rect x="250" y="445" width="500" height="55" rx="10" fill={currentColorFor('accents')} stroke="rgba(0,0,0,0.2)" strokeWidth="2" {...getSurfaceProps('accents')} />
                 {/* Velvet Throw Pillows */}
-                <rect x="290" y="450" width="55" height="50" rx="8" fill="#f8fafc" stroke="#e2e8f0" strokeWidth="1" />
-                <rect x="655" y="450" width="55" height="50" rx="8" fill="#c9a84c" stroke="#b08d38" strokeWidth="1" />
+                <rect x="290" y="450" width="55" height="50" rx="8" fill="#f8fafc" stroke="#e2e8f0" strokeWidth="1" pointerEvents="none" />
+                <rect x="655" y="450" width="55" height="50" rx="8" fill="#c9a84c" stroke="#b08d38" strokeWidth="1" pointerEvents="none" />
               </g>
 
               {/* Round Coffee Table */}
@@ -522,44 +605,44 @@ export default function RoomCanvas({
           {roomType === 'master-bedroom' && (
             <g id="scene-master-bedroom">
               {/* Ceiling */}
-              <polygon points="0,0 1000,0 850,115 150,115" fill={currentColorFor('ceiling')} className={getSurfaceClass('ceiling')} onClick={() => onSelectSurface('ceiling')} />
+              <polygon points="0,0 1000,0 850,115 150,115" fill={currentColorFor('ceiling')} {...getSurfaceProps('ceiling')} />
               <polygon points="0,0 1000,0 850,115 150,115" fill="url(#aoCeiling)" pointerEvents="none" />
 
               {/* Left Wall */}
-              <polygon points="0,0 150,115 150,515 0,650" fill={currentColorFor('mainWall')} className={getSurfaceClass('mainWall')} onClick={() => onSelectSurface('mainWall')} />
+              <polygon points="0,0 150,115 150,515 0,650" fill={currentColorFor('mainWall')} {...getSurfaceProps('mainWall')} />
               <polygon points="0,0 150,115 150,515 0,650" fill="url(#aoLeftWall)" pointerEvents="none" />
 
               {/* Right Wall */}
-              <polygon points="1000,0 850,115 850,515 1000,650" fill={currentColorFor('mainWall')} className={getSurfaceClass('mainWall')} onClick={() => onSelectSurface('mainWall')} />
+              <polygon points="1000,0 850,115 850,515 1000,650" fill={currentColorFor('mainWall')} {...getSurfaceProps('mainWall')} />
               <polygon points="1000,0 850,115 850,515 1000,650" fill="url(#aoRightWall)" pointerEvents="none" />
 
               {/* Center Feature Wall */}
-              <polygon points="150,115 850,115 850,515 150,515" fill={currentColorFor('accentWall')} className={getSurfaceClass('accentWall')} onClick={() => onSelectSurface('accentWall')} />
+              <polygon points="150,115 850,115 850,515 150,515" fill={currentColorFor('accentWall')} {...getSurfaceProps('accentWall')} />
               <polygon points="150,115 850,115 850,515 150,515" fill="url(#aoWallVertical)" pointerEvents="none" opacity="0.7" />
-              <polygon points="150,115 850,115 850,515 150,515" fill={currentColorFor('accentWall')} filter="url(#wallGrain)" pointerEvents="none" opacity="0.15" style={{ mixBlendMode: 'overlay' }} />
+              {renderFinishOverlay('150,115 850,115 850,515 150,515', currentColorFor('accentWall'))}
 
               {/* Floor */}
               <polygon points="0,650 150,515 850,515 1000,650" fill="url(#hardwoodParquet)" />
               <polygon points="0,650 150,515 850,515 1000,650" fill="url(#hardwoodParquet)" filter="url(#woodGrain)" pointerEvents="none" opacity="0.35" style={{ mixBlendMode: 'overlay' }} />
 
               {/* Trims */}
-              <polyline points="0,0 150,115 850,115 1000,0" fill="none" stroke={currentColorFor('trim')} strokeWidth="10" className={getSurfaceClass('trim')} onClick={() => onSelectSurface('trim')} />
-              <polyline points="0,650 150,515 850,515 1000,650" fill="none" stroke={currentColorFor('trim')} strokeWidth="12" className={getSurfaceClass('trim')} onClick={() => onSelectSurface('trim')} />
+              <polyline points="0,0 150,115 850,115 1000,0" fill="none" stroke={currentColorFor('trim')} strokeWidth="10" {...getSurfaceProps('trim')} />
+              <polyline points="0,650 150,515 850,515 1000,650" fill="none" stroke={currentColorFor('trim')} strokeWidth="12" {...getSurfaceProps('trim')} />
 
               {/* Tufted Headboard Panel */}
-              <rect x="240" y="240" width="520" height="210" rx="18" fill="#161c2c" stroke={currentColorFor('accents')} strokeWidth="4" className={getSurfaceClass('accents')} onClick={() => onSelectSurface('accents')} filter="url(#furnitureShadow)" />
+              <rect x="240" y="240" width="520" height="210" rx="18" fill="#161c2c" stroke={currentColorFor('accents')} strokeWidth="4" {...getSurfaceProps('accents')} filter="url(#furnitureShadow)" />
               <rect x="240" y="240" width="520" height="210" rx="18" fill="url(#tuftedPattern)" pointerEvents="none" />
 
               {/* Platform Bed with Duvet */}
               <polygon points="220,420 780,420 850,590 150,590" fill="#242c44" filter="url(#furnitureShadow)" />
-              <polygon points="230,470 770,470 840,590 160,590" fill={currentColorFor('accents')} className={getSurfaceClass('accents')} onClick={() => onSelectSurface('accents')} />
+              <polygon points="230,470 770,470 840,590 160,590" fill={currentColorFor('accents')} {...getSurfaceProps('accents')} />
 
               {/* Pillows */}
-              <rect x="270" y="370" width="110" height="65" rx="12" fill="#fafaf9" stroke="#e2e8f0" strokeWidth="2" />
-              <rect x="400" y="370" width="110" height="65" rx="12" fill="#fafaf9" stroke="#e2e8f0" strokeWidth="2" />
-              <rect x="530" y="370" width="110" height="65" rx="12" fill="#fafaf9" stroke="#e2e8f0" strokeWidth="2" />
-              <rect x="340" y="400" width="70" height="50" rx="8" fill={currentColorFor('accents')} opacity="0.9" />
-              <rect x="500" y="400" width="70" height="50" rx="8" fill={currentColorFor('accents')} opacity="0.9" />
+              <rect x="270" y="370" width="110" height="65" rx="12" fill="#fafaf9" stroke="#e2e8f0" strokeWidth="2" pointerEvents="none" />
+              <rect x="400" y="370" width="110" height="65" rx="12" fill="#fafaf9" stroke="#e2e8f0" strokeWidth="2" pointerEvents="none" />
+              <rect x="530" y="370" width="110" height="65" rx="12" fill="#fafaf9" stroke="#e2e8f0" strokeWidth="2" pointerEvents="none" />
+              <rect x="340" y="400" width="70" height="50" rx="8" fill={currentColorFor('accents')} opacity="0.9" pointerEvents="none" />
+              <rect x="500" y="400" width="70" height="50" rx="8" fill={currentColorFor('accents')} opacity="0.9" pointerEvents="none" />
 
               {/* Nightstands */}
               <rect x="160" y="430" width="75" height="35" rx="5" fill="#1a1410" stroke="#c9a84c" strokeWidth="1.5" filter="url(#furnitureShadow)" />
@@ -581,15 +664,24 @@ export default function RoomCanvas({
           {roomType === 'dining-kitchen' && (
             <g id="scene-dining-kitchen">
               {/* Ceiling & Walls */}
-              <polygon points="0,0 1000,0 840,110 160,110" fill={currentColorFor('ceiling')} className={getSurfaceClass('ceiling')} onClick={() => onSelectSurface('ceiling')} />
-              <polygon points="0,0 160,110 160,515 0,650" fill={currentColorFor('mainWall')} className={getSurfaceClass('mainWall')} onClick={() => onSelectSurface('mainWall')} />
-              <polygon points="1000,0 840,110 840,515 1000,650" fill={currentColorFor('mainWall')} className={getSurfaceClass('mainWall')} onClick={() => onSelectSurface('mainWall')} />
+              <polygon points="0,0 1000,0 840,110 160,110" fill={currentColorFor('ceiling')} {...getSurfaceProps('ceiling')} />
+              <polygon points="0,0 1000,0 840,110 160,110" fill="url(#aoCeiling)" pointerEvents="none" />
+              <polygon points="0,0 160,110 160,515 0,650" fill={currentColorFor('mainWall')} {...getSurfaceProps('mainWall')} />
+              <polygon points="0,0 160,110 160,515 0,650" fill="url(#aoLeftWall)" pointerEvents="none" />
+              <polygon points="1000,0 840,110 840,515 1000,650" fill={currentColorFor('mainWall')} {...getSurfaceProps('mainWall')} />
+              <polygon points="1000,0 840,110 840,515 1000,650" fill="url(#aoRightWall)" pointerEvents="none" />
               
               {/* Accent Backsplash Wall */}
-              <polygon points="160,110 840,110 840,515 160,515" fill={currentColorFor('accentWall')} className={getSurfaceClass('accentWall')} onClick={() => onSelectSurface('accentWall')} />
+              <polygon points="160,110 840,110 840,515 160,515" fill={currentColorFor('accentWall')} {...getSurfaceProps('accentWall')} />
+              <polygon points="160,110 840,110 840,515 160,515" fill="url(#aoWallVertical)" pointerEvents="none" opacity="0.5" />
+              {renderFinishOverlay('160,110 840,110 840,515 160,515', currentColorFor('accentWall'))}
               
               {/* Marble Floor */}
               <polygon points="0,650 160,515 840,515 1000,650" fill="url(#polishedMarble)" />
+
+              {/* Architectural Trims */}
+              <polyline points="0,0 160,110 840,110 1000,0" fill="none" stroke={currentColorFor('trim')} strokeWidth="10" {...getSurfaceProps('trim')} />
+              <polyline points="0,650 160,515 840,515 1000,650" fill="none" stroke={currentColorFor('trim')} strokeWidth="12" {...getSurfaceProps('trim')} />
 
               {/* Upper Cabinetry */}
               <g id="kitchen-upper-cabinets" filter="url(#furnitureShadow)">
@@ -608,13 +700,13 @@ export default function RoomCanvas({
 
               {/* Barstools */}
               <g id="kitchen-barstools">
-                <rect x="300" y="350" width="70" height="80" rx="10" fill={currentColorFor('accents')} className={getSurfaceClass('accents')} onClick={() => onSelectSurface('accents')} filter="url(#furnitureShadow)" />
-                <rect x="465" y="350" width="70" height="80" rx="10" fill={currentColorFor('accents')} className={getSurfaceClass('accents')} onClick={() => onSelectSurface('accents')} filter="url(#furnitureShadow)" />
-                <rect x="630" y="350" width="70" height="80" rx="10" fill={currentColorFor('accents')} className={getSurfaceClass('accents')} onClick={() => onSelectSurface('accents')} filter="url(#furnitureShadow)" />
+                <rect x="300" y="350" width="70" height="80" rx="10" fill={currentColorFor('accents')} {...getSurfaceProps('accents')} filter="url(#furnitureShadow)" />
+                <rect x="465" y="350" width="70" height="80" rx="10" fill={currentColorFor('accents')} {...getSurfaceProps('accents')} filter="url(#furnitureShadow)" />
+                <rect x="630" y="350" width="70" height="80" rx="10" fill={currentColorFor('accents')} {...getSurfaceProps('accents')} filter="url(#furnitureShadow)" />
               </g>
 
               {/* Dome Pendants */}
-              <g id="dining-pendants">
+              <g id="dining-pendants" pointerEvents="none">
                 <line x1="370" y1="110" x2="370" y2="230" stroke="#c9a84c" strokeWidth="2" />
                 <path d="M 340 260 Q 370 230 400 260 Z" fill="#0f172a" stroke="#c9a84c" strokeWidth="2" />
                 <circle cx="370" cy="265" r="7" fill="#fffbe8" filter="url(#softGlowSpot)" />
@@ -639,27 +731,27 @@ export default function RoomCanvas({
               <rect x="0" y="0" width="1000" height="650" fill="url(#exteriorSky)" />
 
               {/* Roof */}
-              <polygon points="100,80 900,80 960,135 40,135" fill={currentColorFor('ceiling')} className={getSurfaceClass('ceiling')} onClick={() => onSelectSurface('ceiling')} />
-              <line x1="40" y1="135" x2="960" y2="135" stroke={currentColorFor('trim')} strokeWidth="10" />
+              <polygon points="100,80 900,80 960,135 40,135" fill={currentColorFor('ceiling')} {...getSurfaceProps('ceiling')} />
+              <line x1="40" y1="135" x2="960" y2="135" stroke={currentColorFor('trim')} strokeWidth="10" {...getSurfaceProps('trim')} />
 
               {/* Main Building Mass */}
-              <rect x="120" y="135" width="760" height="430" fill={currentColorFor('mainWall')} className={getSurfaceClass('mainWall')} onClick={() => onSelectSurface('mainWall')} />
-              <rect x="120" y="135" width="760" height="430" fill={currentColorFor('mainWall')} filter="url(#plasterTexture)" pointerEvents="none" opacity="0.1" style={{ mixBlendMode: 'overlay' }} />
+              <rect x="120" y="135" width="760" height="430" fill={currentColorFor('mainWall')} {...getSurfaceProps('mainWall')} />
+              {renderFinishOverlay('120,135 880,135 880,565 120,565', currentColorFor('mainWall'))}
 
               {/* Stone Accent Tower */}
-              <rect x="430" y="135" width="180" height="430" fill={currentColorFor('accentWall')} className={getSurfaceClass('accentWall')} onClick={() => onSelectSurface('accentWall')} filter="url(#furnitureShadow)" />
+              <rect x="430" y="135" width="180" height="430" fill={currentColorFor('accentWall')} {...getSurfaceProps('accentWall')} filter="url(#furnitureShadow)" />
 
               {/* Ground Forecourt */}
               <rect x="0" y="565" width="1000" height="85" fill="#111827" />
-              <line x1="0" y1="565" x2="1000" y2="565" stroke={currentColorFor('trim')} strokeWidth="12" />
+              <line x1="0" y1="565" x2="1000" y2="565" stroke={currentColorFor('trim')} strokeWidth="12" {...getSurfaceProps('trim')} />
 
               {/* Windows */}
-              <rect x="180" y="190" width="190" height="125" fill="#070f1e" stroke={currentColorFor('trim')} strokeWidth="10" className={getSurfaceClass('trim')} onClick={() => onSelectSurface('trim')} />
-              <rect x="650" y="190" width="190" height="125" fill="#070f1e" stroke={currentColorFor('trim')} strokeWidth="10" className={getSurfaceClass('trim')} onClick={() => onSelectSurface('trim')} />
+              <rect x="180" y="190" width="190" height="125" fill="#070f1e" stroke={currentColorFor('trim')} strokeWidth="10" {...getSurfaceProps('trim')} />
+              <rect x="650" y="190" width="190" height="125" fill="#070f1e" stroke={currentColorFor('trim')} strokeWidth="10" {...getSurfaceProps('trim')} />
 
               {/* Front Pivot Door */}
-              <rect x="465" y="355" width="110" height="210" fill="#17120e" stroke={currentColorFor('accents')} strokeWidth="6" className={getSurfaceClass('accents')} onClick={() => onSelectSurface('accents')} />
-              <line x1="555" y1="420" x2="555" y2="500" stroke="#f0d898" strokeWidth="6" strokeLinecap="round" />
+              <rect x="465" y="355" width="110" height="210" fill="#17120e" stroke={currentColorFor('accents')} strokeWidth="6" {...getSurfaceProps('accents')} />
+              <line x1="555" y1="420" x2="555" y2="500" stroke="#f0d898" strokeWidth="6" strokeLinecap="round" pointerEvents="none" />
 
               {/* Sconces */}
               <circle cx="410" cy="380" r="11" fill="#fff4cc" filter="url(#softGlowSpot)" />
@@ -673,25 +765,34 @@ export default function RoomCanvas({
           {roomType === 'bathroom' && (
             <g id="scene-bathroom">
               {/* Ceiling & Walls */}
-              <polygon points="0,0 1000,0 840,110 160,110" fill={currentColorFor('ceiling')} className={getSurfaceClass('ceiling')} onClick={() => onSelectSurface('ceiling')} />
-              <polygon points="0,0 160,110 160,515 0,650" fill={currentColorFor('mainWall')} className={getSurfaceClass('mainWall')} onClick={() => onSelectSurface('mainWall')} />
-              <polygon points="1000,0 840,110 840,515 1000,650" fill={currentColorFor('mainWall')} className={getSurfaceClass('mainWall')} onClick={() => onSelectSurface('mainWall')} />
+              <polygon points="0,0 1000,0 840,110 160,110" fill={currentColorFor('ceiling')} {...getSurfaceProps('ceiling')} />
+              <polygon points="0,0 1000,0 840,110 160,110" fill="url(#aoCeiling)" pointerEvents="none" />
+              <polygon points="0,0 160,110 160,515 0,650" fill={currentColorFor('mainWall')} {...getSurfaceProps('mainWall')} />
+              <polygon points="0,0 160,110 160,515 0,650" fill="url(#aoLeftWall)" pointerEvents="none" />
+              <polygon points="1000,0 840,110 840,515 1000,650" fill={currentColorFor('mainWall')} {...getSurfaceProps('mainWall')} />
+              <polygon points="1000,0 840,110 840,515 1000,650" fill="url(#aoRightWall)" pointerEvents="none" />
               
               {/* Feature Wall */}
-              <polygon points="160,110 840,110 840,515 160,515" fill={currentColorFor('accentWall')} className={getSurfaceClass('accentWall')} onClick={() => onSelectSurface('accentWall')} />
+              <polygon points="160,110 840,110 840,515 160,515" fill={currentColorFor('accentWall')} {...getSurfaceProps('accentWall')} />
+              <polygon points="160,110 840,110 840,515 160,515" fill="url(#aoWallVertical)" pointerEvents="none" opacity="0.5" />
+              {renderFinishOverlay('160,110 840,110 840,515 160,515', currentColorFor('accentWall'))}
               
               {/* Floor */}
               <polygon points="0,650 160,515 840,515 1000,650" fill="url(#polishedMarble)" />
 
+              {/* Architectural Trims */}
+              <polyline points="0,0 160,110 840,110 1000,0" fill="none" stroke={currentColorFor('trim')} strokeWidth="10" {...getSurfaceProps('trim')} />
+              <polyline points="0,650 160,515 840,515 1000,650" fill="none" stroke={currentColorFor('trim')} strokeWidth="12" {...getSurfaceProps('trim')} />
+
               {/* Backlit Halo Mirror */}
-              <circle cx="500" cy="260" r="100" fill="none" stroke="#ffffff" strokeWidth="8" filter="url(#softGlowSpot)" />
-              <circle cx="500" cy="260" r="95" fill="#0d1424" stroke={currentColorFor('accents')} strokeWidth="4" />
+              <circle cx="500" cy="260" r="100" fill="none" stroke="#ffffff" strokeWidth="8" filter="url(#softGlowSpot)" pointerEvents="none" />
+              <circle cx="500" cy="260" r="95" fill="#0d1424" stroke={currentColorFor('accents')} strokeWidth="6" {...getSurfaceProps('accents')} />
 
               {/* Vanity & Basin */}
               <g id="bathroom-vanity" filter="url(#furnitureShadow)">
                 <rect x="330" y="410" width="340" height="70" rx="8" fill="#182030" stroke="rgba(255,255,255,0.15)" />
                 <ellipse cx="500" cy="405" rx="85" ry="26" fill="#f8fafc" stroke="#e2e8f0" strokeWidth="3" />
-                <path d="M 500 360 L 500 330 Q 500 310 515 310 L 525 315" fill="none" stroke={currentColorFor('accents')} strokeWidth="7" strokeLinecap="round" />
+                <path d="M 500 360 L 500 330 Q 500 310 515 310 L 525 315" fill="none" stroke={currentColorFor('accents')} strokeWidth="7" strokeLinecap="round" {...getSurfaceProps('accents')} />
               </g>
 
               {/* Freestanding Soaking Tub */}
@@ -706,6 +807,19 @@ export default function RoomCanvas({
           {/* Global Cinematic Vignette */}
           <rect x="0" y="0" width="1000" height="650" fill="url(#vignette)" pointerEvents="none" />
         </svg>
+
+        {/* Hue-Preserving Atmospheric Lighting Overlay */}
+        {activeLighting.opacity > 0 && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 transition-all duration-300"
+            style={{
+              backgroundColor: activeLighting.tint,
+              opacity: activeLighting.opacity,
+              mixBlendMode: activeLighting.blend,
+            }}
+          />
+        )}
       </div>
 
       {/* Floating Surface Hover HUD chip */}
@@ -715,13 +829,13 @@ export default function RoomCanvas({
             initial={{ opacity: 0, y: 12, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.95 }}
-            className="absolute bottom-5 left-1/2 -translate-x-1/2 z-30 px-5 py-2.5 rounded-full bg-[#070b14]/95 backdrop-blur-xl border border-white/20 text-white text-xs font-semibold shadow-2xl flex items-center gap-3 pointer-events-none"
+            className="absolute bottom-2.5 sm:bottom-5 left-1/2 -translate-x-1/2 z-30 px-3.5 sm:px-5 py-2 rounded-full bg-[#070b14]/95 backdrop-blur-xl border border-white/20 text-white text-[11px] sm:text-xs font-semibold shadow-2xl flex items-center gap-2.5 sm:gap-3 pointer-events-none max-w-[92%]"
           >
             <span
-              className="w-4 h-4 rounded-full border border-white/50 shadow-inner"
+              className="w-4 h-4 rounded-full border border-white/50 shadow-inner shrink-0"
               style={{ backgroundColor: colors[hoveredSurface] }}
             />
-            <span>
+            <span className="truncate">
               Click to paint{' '}
               <strong className="text-white">
                 {SURFACES.find((s) => s.key === hoveredSurface)?.label}

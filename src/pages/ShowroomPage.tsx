@@ -1,5 +1,4 @@
-import React, { useState, useCallback, useEffect } from 'react';
-import { motion } from 'motion/react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Sparkles,
@@ -13,7 +12,6 @@ import {
   FileText,
   Calculator,
   Download,
-  Share2,
 } from 'lucide-react';
 import { usePageMeta } from '../utils/usePageMeta';
 import { openWhatsApp } from '../utils/whatsapp';
@@ -25,7 +23,6 @@ import DigitalColorChart from '../components/DigitalColorChart';
 import {
   ROOM_TYPES,
   DESIGNER_HARMONIES,
-  SANDTEX_PALETTE,
   type RoomTypeId,
   type SurfaceKey,
   type LightingMode,
@@ -62,6 +59,8 @@ export default function ShowroomPage() {
   const [isCalcOpen, setIsCalcOpen] = useState(false);
   const [isSnapshotOpen, setIsSnapshotOpen] = useState(false);
 
+  const canvasSectionRef = useRef<HTMLDivElement | null>(null);
+
   // Switch Room Type
   const handleRoomChange = (roomId: RoomTypeId) => {
     setActiveRoomId(roomId);
@@ -84,6 +83,14 @@ export default function ShowroomPage() {
     },
     [history, historyIndex]
   );
+
+  // Live preview without creating Undo history entries (used during mixer slider drag)
+  const handlePreviewColor = useCallback((surface: SurfaceKey, hex: string) => {
+    setColors((prev) => ({
+      ...prev,
+      [surface]: hex,
+    }));
+  }, []);
 
   // Apply single color to active surface
   const handleApplyColor = (surface: SurfaceKey, hex: string) => {
@@ -129,6 +136,13 @@ export default function ShowroomPage() {
   // Keyboard shortcut listener (Ctrl+Z / Ctrl+Y)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement ||
+        e.target instanceof HTMLSelectElement
+      ) {
+        return;
+      }
       if ((e.ctrlKey || e.metaKey) && e.key === 'z') {
         e.preventDefault();
         if (e.shiftKey) {
@@ -172,23 +186,24 @@ export default function ShowroomPage() {
             <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
               Test Colors & Finishes in Your Space
             </h1>
-            <p className="text-sm sm:text-base text-white/60 mt-2 max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-base text-white/70 mt-2 max-w-2xl leading-relaxed">
               Experience authentic Sandtex paints and Caplux prep systems. Click any wall, trim, or ceiling surface to
               test colors, try designer palettes, and preview lighting.
             </p>
           </div>
 
           {/* Quick CTA button */}
-          <div className="flex items-center gap-3 self-center sm:self-start lg:self-end flex-wrap">
+          <div className="flex items-center justify-center sm:justify-start gap-2.5 sm:gap-3 self-center sm:self-start lg:self-end flex-wrap">
             <a
               href="/Sandtex_Colour_Chart.pdf"
               download="Sandtex_Colour_Chart_Micmag.pdf"
-              className="flex items-center gap-2 px-4 py-3 rounded-2xl text-xs font-bold uppercase tracking-wider bg-amber-500 hover:bg-amber-400 text-neutral-950 transition-all shadow-md cursor-pointer shrink-0"
+              className="flex items-center gap-2 px-4 py-3 min-h-[44px] rounded-2xl text-xs font-bold uppercase tracking-wider bg-amber-500 hover:bg-amber-400 text-neutral-950 transition-all shadow-md cursor-pointer shrink-0"
               title="Download official Sandtex Colour Chart (PDF)"
             >
-              <Download size={14} /> Download PDF Chart
+              <Download size={14} aria-hidden="true" /> Download PDF Chart
             </a>
             <button
+              type="button"
               onClick={() => setIsSnapshotOpen(true)}
               aria-label="Open Room Palette Specification Card"
               className="flex items-center gap-2 px-4 py-3 min-h-[44px] rounded-2xl text-xs font-bold uppercase tracking-wider bg-white/10 hover:bg-white/15 border border-white/15 text-white transition-all shadow-md cursor-pointer"
@@ -202,16 +217,17 @@ export default function ShowroomPage() {
               <Calculator size={14} aria-hidden="true" /> Full Duplex Estimator
             </Link>
             <button
+              type="button"
               onClick={() =>
                 openWhatsApp(
                   '2347052940445',
                   `Hi Micmag! I am testing colors in the Digital Showroom and would like to request a free physical color chart or on-site paint consultation.`
                 )
               }
-              className="flex items-center gap-2 px-5 py-3 rounded-2xl text-xs font-bold uppercase tracking-widest text-white shadow-lg transition-all hover:scale-105"
+              className="flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-2xl text-xs font-bold uppercase tracking-widest text-white shadow-lg transition-all hover:scale-105 cursor-pointer"
               style={{ background: 'linear-gradient(135deg, #c9a84c 0%, #966e25 100%)' }}
             >
-              <MessageCircle size={15} /> Request Free Color Chart
+              <MessageCircle size={15} aria-hidden="true" /> Request Free Color Chart
             </button>
           </div>
         </div>
@@ -234,14 +250,16 @@ export default function ShowroomPage() {
             return (
               <button
                 key={room.id}
+                type="button"
                 onClick={() => handleRoomChange(room.id)}
+                aria-pressed={isSelected}
                 className={`flex items-center gap-2.5 px-4 py-2.5 min-h-[44px] rounded-2xl border text-xs font-bold tracking-wide transition-all flex-shrink-0 cursor-pointer ${
                   isSelected
                     ? 'bg-amber-500 text-black border-amber-400 shadow-lg shadow-amber-500/20 scale-[1.02]'
-                    : 'bg-white/5 text-white/70 border-white/10 hover:bg-white/10 hover:text-white'
+                    : 'bg-white/5 text-white/75 border-white/10 hover:bg-white/10 hover:text-white'
                 }`}
               >
-                <Icon size={16} />
+                <Icon size={16} aria-hidden="true" />
                 <span>{room.name}</span>
               </button>
             );
@@ -253,7 +271,7 @@ export default function ShowroomPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left / Main Column: Room Canvas */}
-          <div className="lg:col-span-7 xl:col-span-8 space-y-4">
+          <div ref={canvasSectionRef} className="lg:col-span-7 xl:col-span-8 space-y-4 scroll-mt-24">
             <RoomCanvas
               roomType={activeRoomId}
               colors={colors}
@@ -272,7 +290,7 @@ export default function ShowroomPage() {
             />
 
             {/* Room Info & Tips */}
-            <div className="p-4 rounded-2xl bg-white/5 border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/70">
+            <div className="p-4 rounded-2xl bg-white/5 border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/75">
               <div className="flex items-center gap-2.5">
                 <span className="p-1.5 rounded-lg bg-amber-500/20 text-amber-300">
                   <Sparkles size={14} />
@@ -283,18 +301,20 @@ export default function ShowroomPage() {
               </div>
               <div className="flex items-center gap-3">
                 <button
+                  type="button"
                   onClick={() => setIsSnapshotOpen(true)}
-                  className="text-amber-300 font-bold hover:underline flex-shrink-0 flex items-center gap-1"
+                  className="min-h-[44px] px-2 text-amber-300 font-bold hover:underline flex-shrink-0 flex items-center gap-1 cursor-pointer"
                 >
-                  <FileText size={13} />
+                  <FileText size={13} aria-hidden="true" />
                   <span>Spec Card</span>
                 </button>
-                <span className="text-white/20">•</span>
+                <span className="text-white/40">•</span>
                 <button
+                  type="button"
                   onClick={() => setIsCalcOpen(true)}
-                  className="text-amber-300 font-bold hover:underline flex-shrink-0 flex items-center gap-1"
+                  className="min-h-[44px] px-2 text-amber-300 font-bold hover:underline flex-shrink-0 flex items-center gap-1 cursor-pointer"
                 >
-                  <Calculator size={13} />
+                  <Calculator size={13} aria-hidden="true" />
                   <span>Yield Calc →</span>
                 </button>
               </div>
@@ -308,7 +328,9 @@ export default function ShowroomPage() {
               onSelectSurface={setActiveSurface}
               colors={colors}
               onApplyColor={handleApplyColor}
+              onPreviewColor={handlePreviewColor}
               onApplyHarmony={handleApplyHarmony}
+              onApplyPalette={updateColorsWithHistory}
               roomName={activeRoom.name}
               onOpenCalculator={() => setIsCalcOpen(true)}
               onOpenSnapshot={() => setIsSnapshotOpen(true)}
@@ -322,7 +344,7 @@ export default function ShowroomPage() {
         <DigitalColorChart
           onSelectColorForShowroom={(hex) => {
             handleApplyColor(activeSurface, hex);
-            window.scrollTo({ top: 150, behavior: 'smooth' });
+            canvasSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }}
         />
       </section>
@@ -340,27 +362,27 @@ export default function ShowroomPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="p-6 rounded-3xl bg-white/5 border border-white/10 relative overflow-hidden">
-            <div className="text-3xl font-serif font-bold text-amber-400/40 mb-3">01</div>
+            <div className="text-3xl font-serif font-bold text-amber-400/60 mb-3">01</div>
             <h3 className="text-base font-bold text-white mb-2">Preparation & Priming</h3>
-            <p className="text-xs text-white/60 leading-relaxed mb-4">
+            <p className="text-xs text-white/70 leading-relaxed mb-4">
               Apply <strong>Caplux Alkali Resisting Primer</strong> or <strong>Plaster Primer</strong> to seal porous walls and eliminate efflorescence salts.
             </p>
             <span className="text-[11px] font-mono text-amber-300">Caplux Surface Systems</span>
           </div>
 
           <div className="p-6 rounded-3xl bg-white/5 border border-white/10 relative overflow-hidden">
-            <div className="text-3xl font-serif font-bold text-amber-400/40 mb-3">02</div>
+            <div className="text-3xl font-serif font-bold text-amber-400/60 mb-3">02</div>
             <h3 className="text-base font-bold text-white mb-2">Screeding & Leveling</h3>
-            <p className="text-xs text-white/60 leading-relaxed mb-4">
+            <p className="text-xs text-white/70 leading-relaxed mb-4">
               Smooth surface imperfections using <strong>Caplux Screeding Filler</strong> for glass-smooth, crack-free finish before topcoats.
             </p>
             <span className="text-[11px] font-mono text-amber-300">Caplux Screeding System</span>
           </div>
 
           <div className="p-6 rounded-3xl bg-white/5 border border-white/10 relative overflow-hidden">
-            <div className="text-3xl font-serif font-bold text-amber-400/40 mb-3">03</div>
+            <div className="text-3xl font-serif font-bold text-amber-400/60 mb-3">03</div>
             <h3 className="text-base font-bold text-white mb-2">Sandtex Luxury Topcoats</h3>
-            <p className="text-xs text-white/60 leading-relaxed mb-4">
+            <p className="text-xs text-white/70 leading-relaxed mb-4">
               Apply 2 coats of <strong>Sandtex Matt</strong>, <strong>Silk Vinyl</strong>, or <strong>FineBuild</strong> for vibrant, washable, long-lasting color.
             </p>
             <span className="text-[11px] font-mono text-amber-300">Sandtex Premium Paints</span>
@@ -380,7 +402,7 @@ export default function ShowroomPage() {
             <h2 className="font-serif text-2xl sm:text-4xl text-white font-bold">
               Need Professional Painting & On-Site Color Matching?
             </h2>
-            <p className="text-sm text-white/70 leading-relaxed">
+            <p className="text-sm text-white/75 leading-relaxed">
               Our certified paint specialists visit your residential or commercial site in Lagos and nationwide.
               We provide free surface diagnosis, exact paint estimation, and physical color swatches.
             </p>
@@ -397,14 +419,14 @@ export default function ShowroomPage() {
                     'Hi Micmag! I tested colors on your Digital Showroom and would like to book a site visit.'
                   );
                 }}
-                className="flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-xs uppercase tracking-widest text-white shadow-xl transition-all hover:scale-105"
+                className="min-h-[44px] flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-xs uppercase tracking-widest text-white shadow-xl transition-all hover:scale-105"
                 style={{ background: 'linear-gradient(135deg, #25d366 0%, #128c7e 100%)' }}
               >
                 <MessageCircle size={16} /> Book Site Visit on WhatsApp
               </a>
               <a
                 href="tel:+2347052940445"
-                className="flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-xs uppercase tracking-widest border border-white/20 text-white hover:bg-white/10 transition-all"
+                className="min-h-[44px] flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-xs uppercase tracking-widest border border-white/20 text-white hover:bg-white/10 transition-all"
               >
                 <Phone size={16} /> Call +234 705 294 0445
               </a>

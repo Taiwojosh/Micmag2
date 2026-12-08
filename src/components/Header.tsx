@@ -140,7 +140,22 @@ export default function Header() {
 
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? 'hidden' : 'unset';
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
   }, [isMenuOpen]);
+
+  useEffect(() => {
+    if (!isMenuOpen && !openDropdown) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsMenuOpen(false);
+        setOpenDropdown(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isMenuOpen, openDropdown]);
 
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -154,6 +169,7 @@ export default function Header() {
       const hashIdMap: Record<string, string> = {
         '#about': 'about',
         '#core-values': 'core-values',
+        '#why': 'why',
         '#locations': 'service-locations',
         '#journal': 'architectural-journal',
       };
@@ -161,7 +177,7 @@ export default function Header() {
       if (targetId) {
         const el = document.getElementById(targetId);
         if (el) {
-          const offset = el.getBoundingClientRect().top + window.scrollY - 145;
+          const offset = el.getBoundingClientRect().top + window.scrollY - 120;
           window.scrollTo({ top: offset, behavior: 'smooth' });
           // Update URL hash without causing standard jumpy scroll behavior
           window.history.pushState(null, '', href);
@@ -256,18 +272,35 @@ export default function Header() {
               className="relative h-full flex items-center"
               onMouseEnter={() => openMenu('about')}
               onMouseLeave={scheduleClose}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                  closeDropdown();
+                }
+              }}
             >
-              <div className="relative group/link py-1 flex items-center gap-1 cursor-pointer">
+              <div className="relative group/link py-1 flex items-center gap-1">
                 <Link
                   to="/#about"
-                  onClick={(e) => handleLinkClick('/#about', e)}
+                  onClick={(e) => {
+                    closeDropdown();
+                    handleLinkClick('/#about', e);
+                  }}
                   className="text-[11px] xl:text-[0.79rem] font-bold tracking-[0.12em] uppercase transition-colors duration-300 hover:text-micmag-red"
                   style={{ color: '#1c1917' }}
                 >
                   About
                 </Link>
-                <ChevronDown className={`w-3 h-3 transition-transform duration-300 ${openDropdown === 'about' ? 'rotate-180 text-micmag-red' : 'text-neutral-400'}`} />
-                <span className="absolute bottom-[-4px] left-0 w-0 h-[2px] bg-gradient-to-r from-amber-600 via-orange-500 to-micmag-red transition-all duration-300 group-hover/link:w-full" />
+                <button
+                  type="button"
+                  onClick={() => setOpenDropdown((prev) => (prev === 'about' ? null : 'about'))}
+                  aria-expanded={openDropdown === 'about'}
+                  aria-haspopup="true"
+                  aria-label="Toggle About submenu"
+                  className="p-1 -mr-1 rounded hover:bg-neutral-100 cursor-pointer flex items-center justify-center"
+                >
+                  <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${openDropdown === 'about' ? 'rotate-180 text-micmag-red' : 'text-neutral-500'}`} aria-hidden="true" />
+                </button>
+                <span className="absolute bottom-[-4px] left-0 w-0 h-[2px] bg-gradient-to-r from-[#c9a84c] via-[#b45309] to-micmag-red transition-all duration-300 group-hover/link:w-full" />
               </div>
 
               <AnimatePresence>
@@ -284,18 +317,35 @@ export default function Header() {
               className="relative h-full flex items-center"
               onMouseEnter={() => openMenu('contact')}
               onMouseLeave={scheduleClose}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                  closeDropdown();
+                }
+              }}
             >
-              <div className="relative group/link py-1 flex items-center gap-1 cursor-pointer">
+              <div className="relative group/link py-1 flex items-center gap-1">
                 <Link
                   to="/contact"
-                  onClick={(e) => handleLinkClick('/contact', e)}
+                  onClick={(e) => {
+                    closeDropdown();
+                    handleLinkClick('/contact', e);
+                  }}
                   className="text-[11px] xl:text-[0.79rem] font-bold tracking-[0.12em] uppercase transition-colors duration-300 hover:text-micmag-red"
                   style={{ color: '#1c1917' }}
                 >
                   Contact
                 </Link>
-                <ChevronDown className={`w-3 h-3 transition-transform duration-300 ${openDropdown === 'contact' ? 'rotate-180 text-micmag-red' : 'text-neutral-400'}`} />
-                <span className="absolute bottom-[-4px] left-0 w-0 h-[2px] bg-gradient-to-r from-amber-600 via-orange-500 to-micmag-red transition-all duration-300 group-hover/link:w-full" />
+                <button
+                  type="button"
+                  onClick={() => setOpenDropdown((prev) => (prev === 'contact' ? null : 'contact'))}
+                  aria-expanded={openDropdown === 'contact'}
+                  aria-haspopup="true"
+                  aria-label="Toggle Contact submenu"
+                  className="p-1 -mr-1 rounded hover:bg-neutral-100 cursor-pointer flex items-center justify-center"
+                >
+                  <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${openDropdown === 'contact' ? 'rotate-180 text-micmag-red' : 'text-neutral-500'}`} aria-hidden="true" />
+                </button>
+                <span className="absolute bottom-[-4px] left-0 w-0 h-[2px] bg-gradient-to-r from-[#c9a84c] via-[#b45309] to-micmag-red transition-all duration-300 group-hover/link:w-full" />
               </div>
 
               <AnimatePresence>
@@ -322,10 +372,9 @@ export default function Header() {
 
             <Link
               to="/collections"
-              className="flex items-center gap-1.5 rounded-[10px] font-bold tracking-[0.1em] uppercase transition-all duration-300 shadow-sm hover:shadow-md hover:brightness-110 px-3 py-1.5"
-              style={{ backgroundColor: '#d32f2f', color: '#ffffff', fontSize: '10px' }}
+              className="flex items-center gap-1.5 rounded-[10px] font-bold tracking-[0.1em] uppercase transition-all duration-300 shadow-sm hover:shadow-md bg-[#0d1629] hover:bg-[#1a2c5b] text-white border border-[#c9a84c]/40 px-3.5 py-2 text-[10.5px]"
             >
-              <ShoppingBag className="w-3.5 h-3.5" />
+              <ShoppingBag className="w-3.5 h-3.5 text-[#c9a84c]" aria-hidden="true" />
               Order Now
             </Link>
           </div>
@@ -354,6 +403,9 @@ export default function Header() {
             />
 
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile Navigation"
               initial={{ opacity: 0, x: '100%' }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: '100%' }}
@@ -410,8 +462,8 @@ export default function Header() {
                       <div className="pl-3 border-l-2 border-brand-charcoal/10 space-y-0.5">
                         {ABOUT_ITEMS.map(item => (
                           <Link key={item.href} to={item.href} onClick={(e) => { closeMenu(); handleLinkClick(item.href, e); }}
-                            className="flex items-center gap-2 py-1.5 text-[11px] font-bold uppercase text-brand-charcoal/70 hover:text-micmag-red tracking-wider transition-colors">
-                            <item.icon className="w-3 h-3 flex-shrink-0" />
+                            className="flex items-center gap-2 min-h-[44px] py-2 text-[11px] font-bold uppercase text-brand-charcoal/80 hover:text-micmag-red tracking-wider transition-colors">
+                            <item.icon className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
                             {item.label}
                           </Link>
                         ))}
@@ -427,8 +479,8 @@ export default function Header() {
                       <div className="pl-3 border-l-2 border-brand-charcoal/10 space-y-0.5">
                         {CONTACT_ITEMS.map(item => (
                           <Link key={item.href} to={item.href} onClick={closeMenu}
-                            className="flex items-center gap-2 py-1.5 text-[11px] font-bold uppercase text-brand-charcoal/70 hover:text-micmag-red tracking-wider transition-colors">
-                            <item.icon className="w-3 h-3 flex-shrink-0" />
+                            className="flex items-center gap-2 min-h-[44px] py-2 text-[11px] font-bold uppercase text-brand-charcoal/80 hover:text-micmag-red tracking-wider transition-colors">
+                            <item.icon className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
                             {item.label}
                           </Link>
                         ))}
@@ -448,9 +500,9 @@ export default function Header() {
                     <Link
                       to="/collections"
                       onClick={closeMenu}
-                      className="w-full text-center py-3 rounded-xl text-xs font-black tracking-[0.14em] uppercase transition-all duration-300 shadow-md block hover:brightness-105 shrink-0"
-                      style={{ backgroundColor: '#d32f2f', color: '#ffffff' }}
+                      className="w-full min-h-[44px] flex items-center justify-center gap-2 py-3 rounded-xl text-xs font-black tracking-[0.14em] uppercase transition-all duration-300 shadow-md bg-[#0d1629] hover:bg-[#1a2c5b] text-white border border-[#c9a84c]/40 shrink-0"
                     >
+                      <ShoppingBag className="w-4 h-4 text-[#c9a84c]" aria-hidden="true" />
                       Order Now
                     </Link>
                   </div>

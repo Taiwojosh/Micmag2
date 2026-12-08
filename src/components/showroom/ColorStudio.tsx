@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Palette,
@@ -46,11 +46,21 @@ interface ColorStudioProps {
   onSelectSurface: (surface: SurfaceKey) => void;
   colors: Record<SurfaceKey, string>;
   onApplyColor: (surface: SurfaceKey, hex: string) => void;
+  onPreviewColor?: (surface: SurfaceKey, hex: string) => void;
   onApplyHarmony: (harmony: ColorHarmony) => void;
+  onApplyPalette?: (palette: Record<SurfaceKey, string>) => void;
   roomName: string;
   onOpenCalculator: () => void;
   onOpenSnapshot: () => void;
 }
+
+const SURFACE_SHORT_LABELS: Record<SurfaceKey, string> = {
+  mainWall: 'Main Wall',
+  accentWall: 'Accent Wall',
+  ceiling: 'Ceiling',
+  trim: 'Trim',
+  accents: 'Accents',
+};
 
 type TabMode = 'swatches' | 'harmonies' | 'mixer' | 'saved';
 
@@ -59,7 +69,9 @@ export default function ColorStudio({
   onSelectSurface,
   colors,
   onApplyColor,
+  onPreviewColor,
   onApplyHarmony,
+  onApplyPalette,
   roomName,
   onOpenCalculator,
   onOpenSnapshot,
@@ -72,6 +84,19 @@ export default function ColorStudio({
   const [savedRecipes, setSavedRecipes] = useState<SavedRecipe[]>([]);
   const [recipeNameInput, setRecipeNameInput] = useState<string>('');
   const [showSaveToast, setShowSaveToast] = useState(false);
+  const isSliderChangeRef = useRef(false);
+  const pendingMixerHexRef = useRef<string | null>(null);
+
+  // Keep mixer base hex in sync when surface or externally selected color changes
+  useEffect(() => {
+    if (isSliderChangeRef.current) {
+      isSliderChangeRef.current = false;
+      return;
+    }
+    pendingMixerHexRef.current = null;
+    setCustomHex(colors[activeSurface]);
+    setBrightnessOffset(0);
+  }, [activeSurface, colors]);
 
   // Load saved recipes from localStorage
   useEffect(() => {
@@ -148,7 +173,7 @@ export default function ColorStudio({
     return SANDTEX_PALETTE.filter((s) => s.category === selectedGroup);
   }, [selectedGroup, searchQuery]);
 
-  // Handle custom tint slider
+  // Handle custom tint slider (live preview on drag, single Undo entry on release)
   const handleBrightnessChange = (val: number) => {
     setBrightnessOffset(val);
     try {
@@ -160,10 +185,24 @@ export default function ColorStudio({
       g = Math.min(255, Math.max(0, g));
       b = Math.min(255, Math.max(0, b));
       const adjusted = `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
-      onApplyColor(activeSurface, adjusted);
+      isSliderChangeRef.current = true;
+      pendingMixerHexRef.current = adjusted;
+      if (onPreviewColor) {
+        onPreviewColor(activeSurface, adjusted);
+      } else {
+        onApplyColor(activeSurface, adjusted);
+      }
     } catch {
       // fallback
     }
+  };
+
+  const commitBrightnessChange = () => {
+    const pending = pendingMixerHexRef.current;
+    if (!pending) return;
+    pendingMixerHexRef.current = null;
+    isSliderChangeRef.current = true;
+    onApplyColor(activeSurface, pending);
   };
 
   // Inquire active palette on WhatsApp
@@ -191,44 +230,48 @@ export default function ColorStudio({
       <div className="flex items-center justify-between p-2 bg-[#09101f] border-b border-white/10">
         <div className="flex gap-1 p-1 bg-black/40 rounded-2xl w-full">
           <button
+            type="button"
             onClick={() => setTab('swatches')}
-            className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex-1 flex items-center justify-center gap-1.5 min-h-[44px] py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               tab === 'swatches'
                 ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-sm'
-                : 'text-white/60 hover:text-white'
+                : 'text-white/70 hover:text-white'
             }`}
           >
             <Palette size={14} />
             <span className="hidden sm:inline">Sandtex</span> Colors
           </button>
           <button
+            type="button"
             onClick={() => setTab('harmonies')}
-            className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex-1 flex items-center justify-center gap-1.5 min-h-[44px] py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               tab === 'harmonies'
                 ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-sm'
-                : 'text-white/60 hover:text-white'
+                : 'text-white/70 hover:text-white'
             }`}
           >
             <Sparkles size={14} />
             <span className="hidden sm:inline">Designer</span> Mixes
           </button>
           <button
+            type="button"
             onClick={() => setTab('mixer')}
-            className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex-1 flex items-center justify-center gap-1.5 min-h-[44px] py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               tab === 'mixer'
                 ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-sm'
-                : 'text-white/60 hover:text-white'
+                : 'text-white/70 hover:text-white'
             }`}
           >
             <SlidersHorizontal size={14} />
             Mixer
           </button>
           <button
+            type="button"
             onClick={() => setTab('saved')}
-            className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold transition-all relative cursor-pointer ${
+            className={`flex-1 flex items-center justify-center gap-1.5 min-h-[44px] py-2 rounded-xl text-xs font-bold transition-all relative cursor-pointer ${
               tab === 'saved'
                 ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-sm'
-                : 'text-white/60 hover:text-white'
+                : 'text-white/70 hover:text-white'
             }`}
           >
             <Bookmark size={14} />
@@ -242,6 +285,42 @@ export default function ColorStudio({
         </div>
       </div>
 
+      {/* ── Active Surface Target Selector (Discoverable on Touch & Desktop) ── */}
+      <div className="px-3.5 py-2.5 bg-[#09101f]/70 border-b border-white/10">
+        <div className="flex items-center justify-between mb-1.5">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-white/65 font-semibold">
+            Painting Surface
+          </span>
+          <span className="text-[10px] text-amber-300 font-semibold">
+            {SURFACES.find((s) => s.key === activeSurface)?.label}
+          </span>
+        </div>
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          {SURFACES.map((surface) => {
+            const isSelected = activeSurface === surface.key;
+            return (
+              <button
+                key={surface.key}
+                type="button"
+                onClick={() => onSelectSurface(surface.key)}
+                aria-pressed={isSelected}
+                className={`flex items-center gap-1.5 px-2.5 min-h-[44px] rounded-xl border text-[11px] font-semibold transition-all flex-shrink-0 cursor-pointer ${
+                  isSelected
+                    ? 'bg-amber-500/20 border-amber-400 text-amber-300 shadow-sm'
+                    : 'bg-white/5 border-white/10 text-white/75 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                <span
+                  className="w-3 h-3 rounded-full border border-white/40 shrink-0"
+                  style={{ backgroundColor: colors[surface.key] }}
+                />
+                <span>{SURFACE_SHORT_LABELS[surface.key]}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {/* ── Tab Content Body ── */}
       <div className="flex-1 overflow-y-auto p-4 md:p-5 space-y-5 no-scrollbar">
         {/* TAB 1: CURATED SWATCHES (2-Tier Official Sandtex Palette) */}
@@ -250,18 +329,21 @@ export default function ColorStudio({
             {/* Search and PDF Download Bar */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
               <div className="relative flex-1">
-                <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40" />
+                <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/65" />
                 <input
                   type="text"
+                  aria-label="Search 120 Sandtex colors"
                   placeholder="Search 120 colors (e.g. Lekki Red, Navy Blue)..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-white/40 focus:outline-none focus:border-amber-400/70"
+                  className="w-full min-h-[44px] pl-9 pr-10 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-white/60 focus:outline-none focus:border-amber-400/70"
                 />
                 {searchQuery && (
                   <button
+                    type="button"
+                    aria-label="Clear color search"
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white text-xs"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 min-h-[40px] min-w-[40px] flex items-center justify-center text-white/65 hover:text-white text-xs cursor-pointer"
                   >
                     ✕
                   </button>
@@ -272,7 +354,7 @@ export default function ColorStudio({
               <a
                 href="/Sandtex_Colour_Chart.pdf"
                 download="Sandtex_Colour_Chart_Micmag.pdf"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-[11px] font-bold tracking-wide transition-colors whitespace-nowrap cursor-pointer shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 px-3 min-h-[44px] py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-[11px] font-bold tracking-wide transition-colors whitespace-nowrap cursor-pointer shrink-0"
                 title="Download the full official Sandtex Colour Chart PDF"
               >
                 <Download size={13} />
@@ -283,7 +365,7 @@ export default function ColorStudio({
             {/* ── TIER 1: The 6 Main Color Groups ── */}
             {!searchQuery && (
               <div className="space-y-1.5">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-white/40 block font-semibold">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-white/65 block font-semibold">
                   Step 1: Choose Colour Group
                 </span>
                 <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
@@ -292,11 +374,13 @@ export default function ColorStudio({
                     return (
                       <button
                         key={grp.group}
+                        type="button"
                         onClick={() => setSelectedGroup(grp.group)}
-                        className={`p-2 rounded-xl border flex flex-col items-center text-center transition-all cursor-pointer ${
+                        aria-pressed={isSelected}
+                        className={`p-2 min-h-[44px] rounded-xl border flex flex-col items-center justify-center text-center transition-all cursor-pointer ${
                           isSelected
                             ? 'bg-amber-500/20 border-amber-400 text-amber-300 shadow-sm ring-1 ring-amber-400/50'
-                            : 'bg-white/5 border-white/10 text-white/70 hover:bg-white/10 hover:border-white/20'
+                            : 'bg-white/5 border-white/10 text-white/75 hover:bg-white/10 hover:border-white/20'
                         }`}
                       >
                         <div
@@ -306,7 +390,7 @@ export default function ColorStudio({
                         <span className="text-[11px] font-bold truncate w-full leading-tight">
                           {grp.label}
                         </span>
-                        <span className="text-[9px] text-white/40 font-mono">
+                        <span className="text-[9px] text-white/65 font-mono">
                           {grp.count}
                         </span>
                       </button>
@@ -318,11 +402,11 @@ export default function ColorStudio({
 
             {/* ── TIER 2: The 20 Shades Grid ── */}
             <div className="space-y-1.5 pt-1">
-              <div className="flex items-center justify-between text-[11px] text-white/60">
+              <div className="flex items-center justify-between text-[11px] text-white/75">
                 <span className="font-semibold text-white">
                   {searchQuery ? `Search Results (${filteredSwatches.length})` : `${selectedGroup} Shades (${filteredSwatches.length})`}
                 </span>
-                <span className="text-[10px] text-white/40 font-light">Click to apply to {SURFACES.find(s => s.key === activeSurface)?.label}</span>
+                <span className="text-[10px] text-white/65">Click to apply to {SURFACES.find(s => s.key === activeSurface)?.label}</span>
               </div>
 
               <div className="grid grid-cols-4 sm:grid-cols-5 gap-2 max-h-[280px] overflow-y-auto pr-1">
@@ -390,11 +474,25 @@ export default function ColorStudio({
                   <button
                     key={key}
                     onClick={() => {
-                      onApplyColor('mainWall', h.mainWall);
-                      onApplyColor('accentWall', h.accentWall);
-                      onApplyColor('ceiling', h.ceiling);
-                      onApplyColor('trim', h.trim);
-                      onApplyColor('accents', h.accents);
+                      const palette: Record<SurfaceKey, string> = {
+                        mainWall: h.mainWall,
+                        accentWall: h.accentWall,
+                        ceiling: h.ceiling,
+                        trim: h.trim,
+                        accents: h.accents,
+                      };
+                      if (onApplyPalette) {
+                        onApplyPalette(palette);
+                      } else {
+                        onApplyHarmony({
+                          id: `dynamic-${key}`,
+                          name: h.name,
+                          tagline: '',
+                          description: '',
+                          tags: [],
+                          ...palette,
+                        });
+                      }
                     }}
                     className="p-3 rounded-xl bg-black/40 border border-white/10 hover:border-amber-400 text-left transition-all group cursor-pointer"
                   >
@@ -493,21 +591,28 @@ export default function ColorStudio({
                 </div>
                 <input
                   type="range"
+                  aria-label="Tone brightness adjustment"
                   min="-60"
                   max="60"
                   value={brightnessOffset}
-                  onChange={(e) => handleBrightnessChange(parseInt(e.target.value))}
-                  className="w-full accent-amber-400 cursor-pointer"
+                  onChange={(e) => handleBrightnessChange(parseInt(e.target.value, 10))}
+                  onPointerUp={commitBrightnessChange}
+                  onTouchEnd={commitBrightnessChange}
+                  onKeyUp={commitBrightnessChange}
+                  onBlur={commitBrightnessChange}
+                  className="w-full min-h-[44px] accent-amber-400 cursor-pointer"
                 />
               </div>
 
               {/* Reset to Original Swatch */}
               <button
+                type="button"
                 onClick={() => {
+                  pendingMixerHexRef.current = null;
                   setBrightnessOffset(0);
                   onApplyColor(activeSurface, activeSwatch.hex);
                 }}
-                className="w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-white/70 transition-all cursor-pointer"
+                className="w-full min-h-[44px] py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-white/75 transition-all cursor-pointer"
               >
                 Reset to Authentic Swatch ({activeSwatch.hex})
               </button>
@@ -520,20 +625,25 @@ export default function ColorStudio({
           <div className="space-y-4">
             {/* Save Current Recipe Input */}
             <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-white/40 block font-semibold">
+              <label
+                htmlFor="saved-scheme-name"
+                className="text-[10px] font-mono uppercase tracking-wider text-white/65 block font-semibold"
+              >
                 Save Current 5-Color Scheme
-              </span>
+              </label>
               <div className="flex gap-2">
                 <input
+                  id="saved-scheme-name"
                   type="text"
                   placeholder="Scheme name (e.g. Master Bedroom Option A)..."
                   value={recipeNameInput}
                   onChange={(e) => setRecipeNameInput(e.target.value)}
-                  className="flex-1 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-white/40 focus:outline-none focus:border-amber-400"
+                  className="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-white/60 focus:outline-none focus:border-amber-400"
                 />
                 <button
+                  type="button"
                   onClick={handleSaveRecipe}
-                  className="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-bold transition-all cursor-pointer shrink-0"
+                  className="px-3.5 min-h-[44px] py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-bold transition-all cursor-pointer shrink-0"
                 >
                   Save
                 </button>
@@ -548,44 +658,56 @@ export default function ColorStudio({
             {/* List Saved Recipes */}
             <div className="space-y-2.5">
               {savedRecipes.length === 0 ? (
-                <div className="py-8 text-center text-white/40 text-xs">
+                <div className="py-8 text-center text-white/65 text-xs">
                   No schemes saved yet. Mix your colors and save your favorites above!
                 </div>
               ) : (
                 savedRecipes.map((recipe) => (
                   <div
                     key={recipe.id}
-                    onClick={() => {
-                      Object.entries(recipe.colors).forEach(([surface, hex]) => {
-                        onApplyColor(surface as SurfaceKey, hex);
-                      });
-                    }}
-                    className="p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer group"
+                    className="p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-amber-400/50 transition-all group flex items-center justify-between gap-2"
                   >
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <h4 className="text-xs font-bold text-white group-hover:text-amber-300">
-                          {recipe.name}
-                        </h4>
-                        <span className="text-[10px] text-white/40 font-mono">
-                          {recipe.roomName} • {recipe.date}
-                        </span>
-                      </div>
-                      <button
-                        onClick={(e) => handleDeleteRecipe(recipe.id, e)}
-                        className="p-1.5 rounded-lg text-white/30 hover:text-red-400 hover:bg-white/5 transition-all"
-                      >
-                        <Trash2 size={13} />
-                      </button>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (onApplyPalette) {
+                          onApplyPalette(recipe.colors);
+                        } else {
+                          onApplyHarmony({
+                            id: recipe.id,
+                            name: recipe.name,
+                            tagline: '',
+                            description: '',
+                            tags: [],
+                            ...recipe.colors,
+                          });
+                        }
+                      }}
+                      className="flex-1 text-left min-h-[44px] cursor-pointer"
+                    >
+                      <h4 className="text-xs font-bold text-white group-hover:text-amber-300">
+                        {recipe.name}
+                      </h4>
+                      <span className="text-[10px] text-white/65 font-mono block">
+                        {recipe.roomName} • {recipe.date}
+                      </span>
 
-                    {/* Swatches preview */}
-                    <div className="flex gap-1.5 mt-2 h-4 w-32 rounded overflow-hidden border border-white/10">
-                      <div className="flex-1" style={{ backgroundColor: recipe.colors.mainWall }} />
-                      <div className="flex-1" style={{ backgroundColor: recipe.colors.accentWall }} />
-                      <div className="flex-1" style={{ backgroundColor: recipe.colors.ceiling }} />
-                      <div className="flex-1" style={{ backgroundColor: recipe.colors.trim }} />
-                    </div>
+                      {/* Swatches preview */}
+                      <div className="flex gap-1.5 mt-2 h-4 w-32 rounded overflow-hidden border border-white/10">
+                        <div className="flex-1" style={{ backgroundColor: recipe.colors.mainWall }} />
+                        <div className="flex-1" style={{ backgroundColor: recipe.colors.accentWall }} />
+                        <div className="flex-1" style={{ backgroundColor: recipe.colors.ceiling }} />
+                        <div className="flex-1" style={{ backgroundColor: recipe.colors.trim }} />
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={`Delete saved scheme ${recipe.name}`}
+                      onClick={(e) => handleDeleteRecipe(recipe.id, e)}
+                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-white/65 hover:text-red-400 hover:bg-white/5 transition-all cursor-pointer shrink-0"
+                    >
+                      <Trash2 size={14} />
+                    </button>
                   </div>
                 ))
               )}
@@ -606,22 +728,26 @@ export default function ColorStudio({
                   {SURFACES.find((s) => s.key === activeSurface)?.label} Spec
                 </span>
                 <h4 className="text-sm font-bold text-white leading-tight">{activeSwatch.name}</h4>
-                <p className="text-[10px] text-white/50 font-mono">{activeSwatch.code} • {activeSwatch.category} Family</p>
+                <p className="text-[10px] text-white/65 font-mono">{activeSwatch.code} • {activeSwatch.category} Family</p>
               </div>
             </div>
 
             <div className="flex items-center gap-1.5">
               <button
+                type="button"
                 onClick={onOpenSnapshot}
+                aria-label="Open Room Palette Specification Card"
                 title="Export Specification Card"
-                className="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-amber-300 font-semibold transition-all cursor-pointer"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-amber-300 font-semibold transition-all cursor-pointer"
               >
                 <FileText size={14} />
               </button>
               <button
+                type="button"
                 onClick={onOpenCalculator}
+                aria-label="Open Paint Yield Calculator"
                 title="Paint Calculator"
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-amber-300 font-semibold transition-all cursor-pointer"
+                className="flex items-center justify-center gap-1 px-3 min-h-[44px] rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-amber-300 font-semibold transition-all cursor-pointer"
               >
                 <Calculator size={13} />
                 <span className="hidden sm:inline">Calc</span>
@@ -629,15 +755,15 @@ export default function ColorStudio({
             </div>
           </div>
 
-          <p className="text-xs text-white/60 leading-relaxed">{activeSwatch.desc}</p>
+          <p className="text-xs text-white/70 leading-relaxed">{activeSwatch.desc}</p>
 
           <div className="grid grid-cols-2 gap-2 pt-1 border-t border-white/10 text-[11px]">
             <div>
-              <span className="text-white/40 block text-[10px]">Product Line</span>
+              <span className="text-white/65 block text-[10px]">Product Line</span>
               <span className="font-semibold text-white truncate block">{activeSwatch.productLine}</span>
             </div>
             <div>
-              <span className="text-white/40 block text-[10px]">Recommended Primer</span>
+              <span className="text-white/65 block text-[10px]">Recommended Primer</span>
               <span className="font-semibold text-white truncate block">Caplux Alkali Primer</span>
             </div>
           </div>
@@ -647,8 +773,9 @@ export default function ColorStudio({
       {/* ── Direct WhatsApp Action Footer ── */}
       <div className="p-4 bg-[#09101f] border-t border-white/10 space-y-2">
         <button
+          type="button"
           onClick={handleWhatsAppInquiry}
-          className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl font-bold text-xs uppercase tracking-widest text-white shadow-lg transition-all hover:brightness-110 active:scale-[0.99] cursor-pointer"
+          className="w-full min-h-[44px] flex items-center justify-center gap-2 py-3.5 rounded-2xl font-bold text-xs uppercase tracking-widest text-white shadow-lg transition-all hover:brightness-110 active:scale-[0.99] cursor-pointer"
           style={{ background: 'linear-gradient(135deg, #25d366 0%, #128c7e 100%)' }}
         >
           <MessageCircle size={16} />
