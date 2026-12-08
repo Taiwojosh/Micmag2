@@ -1,84 +1,106 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X, PhoneCall, ChevronDown, Award, ShoppingBag, Sparkles, ShieldCheck, Users, MessageSquare } from 'lucide-react';
+import {
+  Menu,
+  X,
+  PhoneCall,
+  ChevronDown,
+  Award,
+  ShoppingBag,
+  ShieldCheck,
+  Users,
+  MessageSquare,
+  FileText,
+  BookOpen,
+  MapPin,
+} from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Link, useLocation } from 'react-router-dom';
 
 // ─── Dropdown config ────────────────────────────────────────────────────────
-
-const ABOUT_ITEMS = [
-  {
-    href: '/#about',
-    label: 'Our Legacy & Brand',
-    desc: 'MICMAG\'s premium partnership roots across West Africa.',
-    icon: Award,
-    color: { bg: 'bg-red-50', text: 'text-brand-red', hover: 'group-hover/item:bg-brand-red group-hover/item:text-white', border: 'border-red-100/40', hoverText: 'group-hover/item:text-brand-red' },
-  },
-  {
-    href: '/#core-values',
-    label: 'Our Core Values',
-    desc: 'Material integrity, design artistry, and nationwide trust.',
-    icon: ShieldCheck,
-    color: { bg: 'bg-blue-50', text: 'text-blue-600', hover: 'group-hover/item:bg-blue-600 group-hover/item:text-white', border: 'border-blue-100/40', hoverText: 'group-hover/item:text-blue-700' },
-  },
-  {
-    href: '/specifications',
-    label: 'CAP Plc Specifications',
-    desc: 'Certified paint data sheets & builder yield calculators.',
-    icon: Sparkles,
-    badge: true,
-    color: { bg: 'bg-amber-50', text: 'text-amber-700', hover: 'group-hover/item:bg-amber-600 group-hover/item:text-white', border: 'border-amber-100/40', hoverText: 'group-hover/item:text-amber-800' },
-  },
-];
-
-const CONTACT_ITEMS = [
-  {
-    href: '/contact',
-    label: 'Contact HQ',
-    desc: 'Reach our Lagos stores by phone, WhatsApp, or in person.',
-    icon: MessageSquare,
-    color: { bg: 'bg-emerald-50', text: 'text-emerald-600', hover: 'group-hover/item:bg-emerald-600 group-hover/item:text-white', border: 'border-emerald-100/40', hoverText: 'group-hover/item:text-emerald-700' },
-  },
-  {
-    href: '/team',
-    label: 'Our Team',
-    desc: 'Meet our paint specialists, designers, and project coordinators.',
-    icon: Users,
-    color: { bg: 'bg-purple-50', text: 'text-purple-600', hover: 'group-hover/item:bg-purple-600 group-hover/item:text-white', border: 'border-purple-100/40', hoverText: 'group-hover/item:text-purple-700' },
-  },
-];
-
-// ─── Dropdown Panel ──────────────────────────────────────────────────────────
 
 interface DropdownItem {
   href: string;
   label: string;
   desc: string;
   icon: React.ElementType;
-  badge?: boolean;
-  color: { bg: string; text: string; hover: string; border: string; hoverText: string };
 }
+
+const ABOUT_ITEMS: DropdownItem[] = [
+  {
+    href: '/#about',
+    label: 'Our Legacy',
+    desc: "Micmag's architectural partnership across West Africa.",
+    icon: Award,
+  },
+  {
+    href: '/#core-values',
+    label: 'Core Values',
+    desc: 'Material integrity, design artistry, and nationwide trust.',
+    icon: ShieldCheck,
+  },
+  {
+    href: '/specifications',
+    label: 'CAP Specifications',
+    desc: 'Certified paint data sheets & technical yield guides.',
+    icon: FileText,
+  },
+  {
+    href: '/team',
+    label: 'Our Team',
+    desc: 'Meet our paint specialists, designers, and coordinators.',
+    icon: Users,
+  },
+  {
+    href: '/blog',
+    label: 'Journal',
+    desc: 'Design guides, project stories, and specification advice.',
+    icon: BookOpen,
+  },
+];
+
+const CONTACT_ITEMS: DropdownItem[] = [
+  {
+    href: '/contact',
+    label: 'Contact HQ',
+    desc: 'Reach our specialists by phone, WhatsApp, or email.',
+    icon: MessageSquare,
+  },
+  {
+    href: '/#locations',
+    label: '7 Lagos Stores',
+    desc: 'Visit our authorized Sandtex & Roca showrooms across Lagos.',
+    icon: MapPin,
+  },
+];
+
+// ─── Dropdown Panel ──────────────────────────────────────────────────────────
 
 function DropdownPanel({
   items,
+  align = 'center',
   onClose,
   onLinkClick,
 }: {
   items: DropdownItem[];
+  align?: 'center' | 'right';
   onClose: () => void;
   onLinkClick: (href: string, e: React.MouseEvent) => void;
 }) {
+  const alignClass =
+    align === 'right' ? 'right-0' : 'left-1/2 -translate-x-1/2';
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 10, scale: 0.97 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 6, scale: 0.97 }}
       transition={{ duration: 0.16, ease: 'easeOut' }}
-      className="absolute top-[calc(100%+10px)] left-1/2 -translate-x-1/2 w-72 bg-white shadow-2xl border border-neutral-200/80 rounded-xl overflow-hidden z-[120] text-left"
+      className={`absolute top-[calc(100%+10px)] ${alignClass} w-80 bg-white/98 backdrop-blur-xl shadow-[0_20px_50px_rgba(13,22,41,0.14)] border border-[#0d1629]/10 rounded-2xl overflow-hidden z-[120] text-left`}
     >
-      {/* Top accent bar */}
-      <div className="h-[3px] w-full bg-gradient-to-r from-micmag-red via-brand-red-deep to-brand-red" />
+      {/* Top luxury hairline accent */}
+      <div className="h-[2px] w-full bg-gradient-to-r from-[#0d1629] via-[#c9a84c] to-[#0d1629]" />
 
-      <div className="p-3 space-y-1">
+      <div className="p-2.5 space-y-0.5">
         {items.map((item) => {
           const Icon = item.icon;
           return (
@@ -89,17 +111,16 @@ function DropdownPanel({
                 onClose();
                 onLinkClick(item.href, e);
               }}
-              className="group/item flex items-start gap-3 p-2.5 rounded-lg hover:bg-neutral-50 transition-all duration-150 cursor-pointer"
+              className="group/item flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#faf8f5] transition-colors duration-150 cursor-pointer"
             >
-              <span className={`flex-shrink-0 p-2 ${item.color.bg} ${item.color.text} rounded-lg border ${item.color.border} transition-all duration-200 ${item.color.hover} mt-0.5`}>
-                <Icon className="w-3.5 h-3.5" />
+              <span className="flex-shrink-0 p-2 bg-[#faf8f5] text-[#1a2c5b] rounded-lg border border-[#0d1629]/8 transition-colors duration-200 group-hover/item:bg-[#0d1629] group-hover/item:text-[#c9a84c] group-hover/item:border-[#0d1629] mt-0.5">
+                <Icon className="w-3.5 h-3.5" aria-hidden="true" />
               </span>
               <div className="flex-1 min-w-0">
-                <span className={`flex items-center gap-1.5 text-[11.5px] font-black text-brand-charcoal ${item.color.hoverText} transition-colors font-sans`}>
+                <span className="block text-[12px] font-bold text-[#0d1629] group-hover/item:text-[#1a2c5b] transition-colors font-sans">
                   {item.label}
-                  {item.badge && <span className="inline-block w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />}
                 </span>
-                <p className="text-[10px] text-[#78716c] font-light leading-relaxed mt-0.5">{item.desc}</p>
+                <p className="text-[11px] text-neutral-500 leading-snug mt-0.5">{item.desc}</p>
               </div>
             </Link>
           );
@@ -190,15 +211,20 @@ export default function Header() {
     }
   };
 
-  // Simple flat nav links (no dropdown)
-  const flatLinks: { name: string; href: string; badge?: string }[] = [
-    { name: 'Home', href: '/' },
+  // Conversion-first 3 flat primary links (+ 2 dropdown groups = 5 total)
+  const flatLinks: { name: string; href: string }[] = [
     { name: 'Products', href: '/collections' },
-    { name: 'Showroom', href: '/showroom', badge: 'NEW' },
-    { name: 'Estimator', href: '/calculator', badge: 'FREE' },
-    { name: 'Blog', href: '/blog' },
-    { name: 'Locations', href: '/#locations' },
+    { name: 'Showroom', href: '/showroom' },
+    { name: 'Estimator', href: '/calculator' },
   ];
+
+  const isAboutActive =
+    ['/specifications', '/team', '/blog'].some((p) => location.pathname.startsWith(p)) ||
+    (location.pathname === '/' && ['#about', '#core-values'].includes(location.hash));
+
+  const isContactActive =
+    location.pathname.startsWith('/contact') ||
+    (location.pathname === '/' && location.hash === '#locations');
 
   return (
     <header className="fixed top-0 left-0 right-0 z-[100] flex flex-col w-full font-sans">
@@ -222,46 +248,42 @@ export default function Header() {
         <div className="relative z-10 w-full max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8">
 
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2.5 group flex-shrink-0">
+          <Link
+            to="/"
+            onClick={(e) => handleLinkClick('/', e)}
+            className="flex items-center gap-2.5 group flex-shrink-0"
+          >
             <img src="./Logo.png" alt="Micmag Logo" className="transition-transform duration-300 group-hover:scale-105" style={{ width: '55px', height: '49px' }} />
             <div className="flex flex-col text-left">
-              <span className="text-[23px] font-serif font-black tracking-[0.14em] uppercase leading-none" style={{ color: '#1c1917' }}>MICMAG</span>
-              <span className="text-[8.5px] font-sans font-bold text-micmag-red uppercase tracking-widest mt-0.5 opacity-90">Homes & Fittings</span>
+              <span className="text-[23px] font-serif font-black tracking-[0.14em] uppercase leading-none text-[#0d1629]">MICMAG</span>
+              <span className="text-[8.5px] font-sans font-bold text-[#9a7b2c] uppercase tracking-widest mt-0.5">Homes & Fittings</span>
             </div>
           </Link>
 
-          {/* ── Desktop Nav ── */}
-          <ul className="hidden lg:flex items-center gap-7 xl:gap-9 list-none m-0 p-0 h-10">
+          {/* ── Desktop Nav (5 Top-Level Items) ── */}
+          <ul className="hidden lg:flex items-center gap-8 xl:gap-10 list-none m-0 p-0 h-10">
 
-            {/* Flat links */}
+            {/* 3 Primary Conversion Links */}
             {flatLinks.map((link) => {
-              const isActive = link.href === '/'
-                ? location.pathname === '/' && !location.hash
-                : link.href.startsWith('/#')
-                  ? location.pathname === '/' && location.hash === link.href.slice(1)
-                  : location.pathname.startsWith(link.href);
+              const isActive = location.pathname.startsWith(link.href);
               return (
                 <li key={link.name} className="relative h-full flex items-center">
-                  <div className="relative group/link py-1 flex items-center gap-1.5">
+                  <div className="relative group/link py-1 flex items-center">
                     <Link
                       to={link.href}
                       aria-current={isActive ? 'page' : undefined}
                       onClick={(e) => handleLinkClick(link.href, e)}
                       className={`text-[11px] xl:text-[0.79rem] font-bold tracking-[0.12em] uppercase transition-colors duration-200 ${
-                        isActive ? 'text-micmag-red' : 'text-[#1c1917] hover:text-micmag-red'
+                        isActive ? 'text-[#0d1629]' : 'text-[#1c1917]/80 hover:text-[#0d1629]'
                       }`}
                     >
                       {link.name}
                     </Link>
-                    {link.badge && (
-                      <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[8px] font-black tracking-wider uppercase"
-                        style={{ background: '#1a2c5b', color: '#f0d898' }}>
-                        {link.badge}
-                      </span>
-                    )}
-                    <span className={`absolute bottom-[-4px] left-0 h-[2px] bg-gradient-to-r from-[#c9a84c] via-[#b45309] to-micmag-red transition-all duration-300 ${
-                      isActive ? 'w-full' : 'w-0 group-hover/link:w-full'
-                    }`} />
+                    <span
+                      className={`absolute bottom-[-4px] left-0 h-[1.5px] bg-[#c9a84c] transition-all duration-300 ${
+                        isActive ? 'w-full' : 'w-0 group-hover/link:w-full'
+                      }`}
+                    />
                   </div>
                 </li>
               );
@@ -285,8 +307,9 @@ export default function Header() {
                     closeDropdown();
                     handleLinkClick('/#about', e);
                   }}
-                  className="text-[11px] xl:text-[0.79rem] font-bold tracking-[0.12em] uppercase transition-colors duration-300 hover:text-micmag-red"
-                  style={{ color: '#1c1917' }}
+                  className={`text-[11px] xl:text-[0.79rem] font-bold tracking-[0.12em] uppercase transition-colors duration-200 ${
+                    isAboutActive ? 'text-[#0d1629]' : 'text-[#1c1917]/80 hover:text-[#0d1629]'
+                  }`}
                 >
                   About
                 </Link>
@@ -296,17 +319,26 @@ export default function Header() {
                   aria-expanded={openDropdown === 'about'}
                   aria-haspopup="true"
                   aria-label="Toggle About submenu"
-                  className="p-1 -mr-1 rounded hover:bg-neutral-100 cursor-pointer flex items-center justify-center"
+                  className="p-1 -mr-1 rounded hover:bg-[#0d1629]/5 cursor-pointer flex items-center justify-center"
                 >
-                  <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${openDropdown === 'about' ? 'rotate-180 text-micmag-red' : 'text-neutral-500'}`} aria-hidden="true" />
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform duration-300 ${
+                      openDropdown === 'about' ? 'rotate-180 text-[#c9a84c]' : 'text-neutral-500'
+                    }`}
+                    aria-hidden="true"
+                  />
                 </button>
-                <span className="absolute bottom-[-4px] left-0 w-0 h-[2px] bg-gradient-to-r from-[#c9a84c] via-[#b45309] to-micmag-red transition-all duration-300 group-hover/link:w-full" />
+                <span
+                  className={`absolute bottom-[-4px] left-0 h-[1.5px] bg-[#c9a84c] transition-all duration-300 ${
+                    isAboutActive || openDropdown === 'about' ? 'w-full' : 'w-0 group-hover/link:w-full'
+                  }`}
+                />
               </div>
 
               <AnimatePresence>
                 {openDropdown === 'about' && (
                   <div onMouseEnter={() => openMenu('about')} onMouseLeave={scheduleClose}>
-                    <DropdownPanel items={ABOUT_ITEMS} onClose={closeDropdown} onLinkClick={handleLinkClick} />
+                    <DropdownPanel items={ABOUT_ITEMS} align="center" onClose={closeDropdown} onLinkClick={handleLinkClick} />
                   </div>
                 )}
               </AnimatePresence>
@@ -330,8 +362,9 @@ export default function Header() {
                     closeDropdown();
                     handleLinkClick('/contact', e);
                   }}
-                  className="text-[11px] xl:text-[0.79rem] font-bold tracking-[0.12em] uppercase transition-colors duration-300 hover:text-micmag-red"
-                  style={{ color: '#1c1917' }}
+                  className={`text-[11px] xl:text-[0.79rem] font-bold tracking-[0.12em] uppercase transition-colors duration-200 ${
+                    isContactActive ? 'text-[#0d1629]' : 'text-[#1c1917]/80 hover:text-[#0d1629]'
+                  }`}
                 >
                   Contact
                 </Link>
@@ -341,17 +374,26 @@ export default function Header() {
                   aria-expanded={openDropdown === 'contact'}
                   aria-haspopup="true"
                   aria-label="Toggle Contact submenu"
-                  className="p-1 -mr-1 rounded hover:bg-neutral-100 cursor-pointer flex items-center justify-center"
+                  className="p-1 -mr-1 rounded hover:bg-[#0d1629]/5 cursor-pointer flex items-center justify-center"
                 >
-                  <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${openDropdown === 'contact' ? 'rotate-180 text-micmag-red' : 'text-neutral-500'}`} aria-hidden="true" />
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform duration-300 ${
+                      openDropdown === 'contact' ? 'rotate-180 text-[#c9a84c]' : 'text-neutral-500'
+                    }`}
+                    aria-hidden="true"
+                  />
                 </button>
-                <span className="absolute bottom-[-4px] left-0 w-0 h-[2px] bg-gradient-to-r from-[#c9a84c] via-[#b45309] to-micmag-red transition-all duration-300 group-hover/link:w-full" />
+                <span
+                  className={`absolute bottom-[-4px] left-0 h-[1.5px] bg-[#c9a84c] transition-all duration-300 ${
+                    isContactActive || openDropdown === 'contact' ? 'w-full' : 'w-0 group-hover/link:w-full'
+                  }`}
+                />
               </div>
 
               <AnimatePresence>
                 {openDropdown === 'contact' && (
                   <div onMouseEnter={() => openMenu('contact')} onMouseLeave={scheduleClose}>
-                    <DropdownPanel items={CONTACT_ITEMS} onClose={closeDropdown} onLinkClick={handleLinkClick} />
+                    <DropdownPanel items={CONTACT_ITEMS} align="right" onClose={closeDropdown} onLinkClick={handleLinkClick} />
                   </div>
                 )}
               </AnimatePresence>
@@ -360,19 +402,19 @@ export default function Header() {
           </ul>
 
           {/* ── Desktop CTA ── */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-4">
             <a
               href="tel:+2347052940445"
-              className="flex items-center gap-1.5 text-[11px] font-bold uppercase hover:text-micmag-red transition-colors duration-200"
-              style={{ color: '#1c1917' }}
+              aria-label="Call Micmag Homes"
+              className="flex items-center gap-1.5 text-[11px] font-bold uppercase text-[#1c1917]/80 hover:text-[#0d1629] transition-colors duration-200"
             >
-              <PhoneCall className="w-3.5 h-3.5 text-micmag-red" />
+              <PhoneCall className="w-3.5 h-3.5 text-[#1a2c5b]" aria-hidden="true" />
               <span className="hidden xl:inline tracking-wider">Call Us</span>
             </a>
 
             <Link
               to="/collections"
-              className="flex items-center gap-1.5 rounded-[10px] font-bold tracking-[0.1em] uppercase transition-all duration-300 shadow-sm hover:shadow-md bg-[#0d1629] hover:bg-[#1a2c5b] text-white border border-[#c9a84c]/40 px-3.5 py-2 text-[10.5px]"
+              className="flex items-center gap-1.5 rounded-xl font-bold tracking-[0.1em] uppercase transition-all duration-300 shadow-sm hover:shadow-md bg-[#0d1629] hover:bg-[#1a2c5b] text-white border border-[#c9a84c]/40 px-4 py-2.5 text-[11px]"
             >
               <ShoppingBag className="w-3.5 h-3.5 text-[#c9a84c]" aria-hidden="true" />
               Order Now
@@ -381,7 +423,7 @@ export default function Header() {
 
           {/* ── Mobile hamburger ── */}
           <button
-            className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center p-2 relative z-[110] text-brand-charcoal hover:bg-neutral-100 active:bg-neutral-200 transition-colors rounded-lg cursor-pointer"
+            className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center p-2 relative z-[110] text-[#0d1629] hover:bg-neutral-100 active:bg-neutral-200 transition-colors rounded-lg cursor-pointer"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label={isMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
             aria-expanded={isMenuOpen}
@@ -411,59 +453,55 @@ export default function Header() {
               exit={{ opacity: 0, x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 220 }}
               className="lg:hidden fixed inset-y-0 right-0 z-[105] w-full max-w-[320px] h-[100dvh] shadow-2xl pt-24 px-6 flex flex-col justify-between pb-8"
-              style={{ 
-                borderRadius: '20px 0 0 20px', 
-                backgroundColor: 'rgba(253, 253, 251, 0.97)', 
+              style={{
+                borderRadius: '20px 0 0 20px',
+                backgroundColor: 'rgba(250, 248, 245, 0.98)',
                 backdropFilter: 'blur(20px)',
                 WebkitBackdropFilter: 'blur(20px)',
-                borderLeft: '1px solid rgba(0, 0, 0, 0.08)'
+                borderLeft: '1px solid rgba(13, 22, 41, 0.08)',
               }}
             >
               <div className="space-y-1 text-left overflow-y-auto pb-4 no-scrollbar">
 
-                    {/* Home */}
-                    <Link to="/" onClick={(e) => { closeMenu(); handleLinkClick('/', e); }}
-                      className="flex items-center justify-between py-3 border-b border-neutral-200 text-sm font-black tracking-[0.08em] uppercase text-brand-charcoal hover:text-micmag-red transition-colors">
-                      <span>Home</span><span className="text-neutral-400 text-xs">→</span>
-                    </Link>
-
-                    {/* Products */}
-                    <Link to="/collections" onClick={closeMenu}
-                      className="flex items-center justify-between py-3 border-b border-neutral-200 text-sm font-black tracking-[0.08em] uppercase text-brand-charcoal hover:text-micmag-red transition-colors">
-                      <span>Products</span><span className="text-neutral-400 text-xs">→</span>
-                    </Link>
-
-                    {/* Showroom */}
-                    <Link to="/showroom" onClick={closeMenu}
-                      className="flex items-center justify-between py-3 border-b border-neutral-200 text-sm font-black tracking-[0.08em] uppercase text-brand-charcoal hover:text-micmag-red transition-colors">
-                      <span>Showroom</span>
-                      <span className="inline-flex items-center gap-1 text-[8px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider" style={{ background: '#1a2c5b', color: '#c9a84c' }}>NEW →</span>
-                    </Link>
-
-                    {/* Estimator */}
-                    <Link to="/calculator" onClick={closeMenu}
-                      className="flex items-center justify-between py-3 border-b border-neutral-200 text-sm font-black tracking-[0.08em] uppercase text-brand-charcoal hover:text-micmag-red transition-colors">
-                      <span>Estimator</span>
-                      <span className="inline-flex items-center gap-1 text-[8px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider" style={{ background: '#b45309', color: '#ffffff' }}>FREE →</span>
-                    </Link>
-
-
-                    <Link to="/#locations" onClick={(e) => { closeMenu(); handleLinkClick('/#locations', e); }}
-                      className="flex items-center justify-between py-3 border-b border-neutral-200 text-sm font-black tracking-[0.08em] uppercase text-brand-charcoal hover:text-micmag-red transition-colors">
-                      <span>Locations</span><span className="text-neutral-400 text-xs">→</span>
-                    </Link>
+                    {/* Primary 3 Conversion Links */}
+                    {flatLinks.map((link) => {
+                      const isActive = location.pathname.startsWith(link.href);
+                      return (
+                        <Link
+                          key={link.name}
+                          to={link.href}
+                          onClick={closeMenu}
+                          className={`flex items-center justify-between min-h-[44px] py-3 border-b border-neutral-200/80 text-sm font-black tracking-[0.08em] uppercase transition-colors ${
+                            isActive ? 'text-[#0d1629]' : 'text-brand-charcoal hover:text-[#1a2c5b]'
+                          }`}
+                        >
+                          <span className="flex items-center gap-2">
+                            {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#c9a84c]" aria-hidden="true" />}
+                            {link.name}
+                          </span>
+                          <span className="text-neutral-400 text-xs" aria-hidden="true">→</span>
+                        </Link>
+                      );
+                    })}
 
                     {/* About section */}
-                    <div className="py-2 border-b border-neutral-200">
-                      <Link to="/#about" onClick={(e) => { closeMenu(); handleLinkClick('/#about', e); }}
-                        className="flex items-center justify-between text-sm font-black tracking-[0.08em] uppercase text-brand-charcoal hover:text-micmag-red transition-colors pb-2">
+                    <div className="py-2.5 border-b border-neutral-200/80">
+                      <Link
+                        to="/#about"
+                        onClick={(e) => { closeMenu(); handleLinkClick('/#about', e); }}
+                        className="flex items-center justify-between min-h-[44px] text-sm font-black tracking-[0.08em] uppercase text-[#0d1629] hover:text-[#1a2c5b] transition-colors pb-1"
+                      >
                         <span>About</span>
                       </Link>
-                      <div className="pl-3 border-l-2 border-brand-charcoal/10 space-y-0.5">
-                        {ABOUT_ITEMS.map(item => (
-                          <Link key={item.href} to={item.href} onClick={(e) => { closeMenu(); handleLinkClick(item.href, e); }}
-                            className="flex items-center gap-2 min-h-[44px] py-2 text-[11px] font-bold uppercase text-brand-charcoal/80 hover:text-micmag-red tracking-wider transition-colors">
-                            <item.icon className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
+                      <div className="pl-3 border-l-2 border-[#c9a84c]/40 space-y-0.5">
+                        {ABOUT_ITEMS.map((item) => (
+                          <Link
+                            key={item.href}
+                            to={item.href}
+                            onClick={(e) => { closeMenu(); handleLinkClick(item.href, e); }}
+                            className="flex items-center gap-2.5 min-h-[44px] py-2 text-[11px] font-bold uppercase text-[#1c1917]/80 hover:text-[#0d1629] tracking-wider transition-colors"
+                          >
+                            <item.icon className="w-3.5 h-3.5 flex-shrink-0 text-[#1a2c5b]" aria-hidden="true" />
                             {item.label}
                           </Link>
                         ))}
@@ -471,16 +509,23 @@ export default function Header() {
                     </div>
 
                     {/* Contact section */}
-                    <div className="py-2">
-                      <Link to="/contact" onClick={closeMenu}
-                        className="flex items-center justify-between text-sm font-black tracking-[0.08em] uppercase text-brand-charcoal hover:text-micmag-red transition-colors pb-2">
+                    <div className="py-2.5">
+                      <Link
+                        to="/contact"
+                        onClick={closeMenu}
+                        className="flex items-center justify-between min-h-[44px] text-sm font-black tracking-[0.08em] uppercase text-[#0d1629] hover:text-[#1a2c5b] transition-colors pb-1"
+                      >
                         <span>Contact</span>
                       </Link>
-                      <div className="pl-3 border-l-2 border-brand-charcoal/10 space-y-0.5">
-                        {CONTACT_ITEMS.map(item => (
-                          <Link key={item.href} to={item.href} onClick={closeMenu}
-                            className="flex items-center gap-2 min-h-[44px] py-2 text-[11px] font-bold uppercase text-brand-charcoal/80 hover:text-micmag-red tracking-wider transition-colors">
-                            <item.icon className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
+                      <div className="pl-3 border-l-2 border-[#c9a84c]/40 space-y-0.5">
+                        {CONTACT_ITEMS.map((item) => (
+                          <Link
+                            key={item.href}
+                            to={item.href}
+                            onClick={(e) => { closeMenu(); handleLinkClick(item.href, e); }}
+                            className="flex items-center gap-2.5 min-h-[44px] py-2 text-[11px] font-bold uppercase text-[#1c1917]/80 hover:text-[#0d1629] tracking-wider transition-colors"
+                          >
+                            <item.icon className="w-3.5 h-3.5 flex-shrink-0 text-[#1a2c5b]" aria-hidden="true" />
                             {item.label}
                           </Link>
                         ))}
@@ -493,7 +538,7 @@ export default function Header() {
                   <div className="space-y-3 mt-auto pt-4 shrink-0">
                     <div className="border-t border-neutral-200 pt-4 text-left">
                       <div className="text-[10px] font-mono uppercase text-brand-charcoal/60 tracking-wider">Direct line</div>
-                      <a href="tel:+2347052940445" className="text-sm font-black text-brand-charcoal hover:text-micmag-red transition-colors inline-block mt-0.5">
+                      <a href="tel:+2347052940445" className="text-sm font-black text-[#0d1629] hover:text-[#1a2c5b] transition-colors inline-block mt-0.5">
                         +234 (0) 705 294 0445
                       </a>
                     </div>
