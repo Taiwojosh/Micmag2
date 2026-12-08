@@ -121,44 +121,62 @@ This catalog outlines detailed Technical Data Sheets (TDS) and application speci
 ---
 ---
 
-## SECTION 3: Luxury European Bathroom Sanitary Ware & Fittings
+## SECTION 3: Roca Sanitary Ware & Fittings
 
-### 1. Ideal Standard Sanitary Ware
-* **Division:** European Ceramics / Executive Bathrooms
-* **Description:** World-renowned European sanitary ware, ceramic basins, and premium water closets. Engineered with elegant curves, durable glossy glaze, and state-of-the-art dual-flush engineering. Available in WCs, Basins, and Bidets.
-* **Design Philosophy:** Combines high-prestige European aesthetics with heavy-duty structural glazing. Easy to clean, scratch-resistant, and maintains an immaculate white sheen over decades.
-
----
-
-### 2. Vado Mixers & Showers
-* **Division:** Premium Brassware & Brass Mixers
-* **Description:** Solid brass basin mixers and rain showers with integrated aerated flow technologies. Available in elegant chrome and matte black finishes for an elite bathroom experience.
-* **Design Philosophy:** Engineered with premium ceramic disc cartridges to prevent leaks. Soft aerated flow technology cuts down on unnecessary water waste while optimizing luxurious tactile pressure.
+### 1. Roca Wall Hung Water Closet
+* **Division:** Roca WCs & Cisterns
+* **Description:** Sleek wall-mounted Roca ceramic WC engineered for modern minimalist bathrooms. Leaves the floor clear for effortless hygiene, paired with durable high-fire vitreous glaze and quiet soft-close seat.
 
 ---
 
-### 3. Armani/Roca Luxury Collection
-* **Division:** Designer Bathrooms / Editorial Suites
-* **Description:** Exclusive designer bathroom finishes featuring integrated wooden and marble vanities and standalone soaking tubs. Seamless integration for an uncompromising editorial finish in your living space.
-* **Design Philosophy:** Combining the design codes of Giorgio Armani with Roca's engineering prowess to construct a highly intimate, elegant, and harmonious bathroom environment.
+### 2. Roca Concealed Cistern & Flush Plate
+* **Division:** Roca WCs & Cisterns
+* **Description:** Behind-the-wall concealed dual-flush cistern system with precision-engineered chrome/brushed Roca actuator flush plates. Designed for silent acoustic operation, water efficiency, and leak-free reliability.
 
 ---
 
-### 4. Grohe Showers & Faucets
-* **Division:** Premium Brassware & German Smart Showers
-* **Description:** Innovative German-engineered smart showers, thermostat mixers, and touchless basin faucets. Combining water-saving EcoJoy technology with exceptional chrome and gold finish durability.
-* **Design Philosophy:** Merges modern touch/digital interfaces with hard-wearing protective plating. Built to prevent limescale buildup and maintain precise thermal levels for comfort and economy.
+### 3. Roca Close Coupled WC
+* **Division:** Roca WCs & Cisterns
+* **Description:** Classic floor-standing Roca close-coupled water closet combining a compact footprint with powerful dual-flush engineering and stain-resistant European vitreous china.
 
 ---
 
-### 5. Geberit Concealed Systems
-* **Division:** Internal Plumbing & Swiss Wall cisterns
-* **Description:** Sleek, Swiss-designed behind-the-wall concealed cisterns and premium flush actuator plates. Famous for ultra-quiet acoustic insulation and zero leak-risk polymer construction.
-* **Design Philosophy:** Engineered for structural integration, completely hidden within drywall frames. Features a robust single-piece blow-molded tank to eliminate any risk of leak damage.
+### 4. Roca Pedestal Basin
+* **Division:** Roca Ceramic Basins
+* **Description:** Timeless full-pedestal ceramic washbasin by Roca. Conceals plumbing neatly while offering a generous bowl depth and scratch-resistant glossy glaze built for residential and commercial projects.
 
 ---
 
-### 6. Duravit Designer Ceramics
-* **Division:** European Ceramics & Designer Bathrooms
-* **Description:** Prestige German basins, standalone soaking tubs, and wall-hung WCs created by top designers. Features dirt-repellent WonderGliss glazes and hygiene-maximizing rimless flush technology.
-* **Design Philosophy:** Strives for a perfect blend of comfort, high technology, and visual design. Maximizes bathroom hygiene through smooth glazes and optimized, wash-down flush mechanics.
+### 5. Roca Counter Top Basin
+* **Division:** Roca Ceramic Basins
+* **Description:** Architectural Roca countertop basin crafted for marble, granite, and timber vanity slabs. Smooth rim profile with anti-limescale ceramic glazing for effortless daily cleaning.
+
+---
+
+### 6. Roca Vessel Basin
+* **Division:** Roca Ceramic Basins
+* **Description:** Sculptural above-counter Roca vessel washbasin that serves as a luxury focal point in guest powder rooms and master suites. Pairs seamlessly with tall deck-mounted or wall-mounted mixers.
+
+---
+
+### 7. Roca Inset Basin
+* **Division:** Roca Ceramic Basins
+* **Description:** Flush-mounted inset ceramic basin designed to drop cleanly into vanity countertops. Maximizes usable counter space with a neat, watertight perimeter seal.
+
+---
+
+### 8. Roca Semi Recessed Basin
+* **Division:** Roca Ceramic Basins
+* **Description:** Space-saving semi-recessed Roca basin ideal for compact bathrooms and slim vanity cabinets, projecting gracefully forward for comfortable handwashing.
+
+---
+
+### 9. Roca Taps & Mixers
+* **Division:** Roca Taps & Mixers
+* **Description:** Precision-engineered Roca basin mixers, shower columns, rain shower heads, and concealed diverters. Built with ceramic disc cartridges and corrosion-resistant chrome finishes for Nigerian water conditions.
+
+---
+
+### 10. Roca Bathroom Accessories
+* **Division:** Roca Accessories
+* **Description:** Complete coordinated Roca bathroom accessory suites including towel rings, soap dispensers, toilet roll holders, robe hooks, and brush holders in matching polished chrome.
