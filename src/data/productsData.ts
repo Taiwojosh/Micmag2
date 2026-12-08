@@ -346,70 +346,70 @@ export const FITTINGS_PRODUCTS: FittingProduct[] = [
     name: 'Roca Wall Hung Water Closet',
     desc: 'Sleek wall-mounted Roca ceramic WC engineered for modern minimalist bathrooms. Leaves the floor clear for effortless hygiene, paired with durable high-fire vitreous glaze and quiet soft-close seat.',
     tag: 'Roca WCs & Cisterns',
-    image: './roca-sanitary-flyer.jpg',
-    fallback: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=800'
+    image: './roca/roca-wall-hung-wc.jpg',
+    fallback: './roca/roca-wall-hung-wc.jpg'
   },
   {
     name: 'Roca Concealed Cistern & Flush Plate',
     desc: 'Behind-the-wall concealed dual-flush cistern system with precision-engineered chrome/brushed Roca actuator flush plates. Designed for silent acoustic operation, water efficiency, and leak-free reliability.',
     tag: 'Roca WCs & Cisterns',
-    image: 'https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&q=80&w=800',
-    fallback: 'https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&q=80&w=800'
+    image: './roca/roca-concealed-cistern-flush-plate.jpg',
+    fallback: './roca/roca-concealed-cistern-flush-plate.jpg'
   },
   {
     name: 'Roca Close Coupled WC',
     desc: 'Classic floor-standing Roca close-coupled water closet combining a compact footprint with powerful dual-flush engineering and stain-resistant European vitreous china.',
     tag: 'Roca WCs & Cisterns',
-    image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=800',
-    fallback: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=800'
+    image: './roca/roca-close-coupled-wc.jpg',
+    fallback: './roca/roca-close-coupled-wc.jpg'
   },
   {
     name: 'Roca Pedestal Basin',
     desc: 'Timeless full-pedestal ceramic washbasin by Roca. Conceals plumbing neatly while offering a generous bowl depth and scratch-resistant glossy glaze built for residential and commercial projects.',
     tag: 'Roca Ceramic Basins',
-    image: 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&q=80&w=800',
-    fallback: 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&q=80&w=800'
+    image: './roca/roca-pedestal-basin.jpg',
+    fallback: './roca/roca-pedestal-basin.jpg'
   },
   {
     name: 'Roca Counter Top Basin',
     desc: 'Architectural Roca countertop basin crafted for marble, granite, and timber vanity slabs. Smooth rim profile with anti-limescale ceramic glazing for effortless daily cleaning.',
     tag: 'Roca Ceramic Basins',
-    image: 'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&q=80&w=800',
-    fallback: 'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&q=80&w=800'
+    image: './roca/roca-countertop-basin.jpg',
+    fallback: './roca/roca-countertop-basin.jpg'
   },
   {
     name: 'Roca Vessel Basin',
     desc: 'Sculptural above-counter Roca vessel washbasin that serves as a luxury focal point in guest powder rooms and master suites. Pairs seamlessly with tall deck-mounted or wall-mounted mixers.',
     tag: 'Roca Ceramic Basins',
-    image: 'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&q=80&w=800',
-    fallback: 'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&q=80&w=800'
+    image: './roca/roca-vessel-basin.jpg',
+    fallback: './roca/roca-vessel-basin.jpg'
   },
   {
     name: 'Roca Inset Basin',
     desc: 'Flush-mounted inset ceramic basin designed to drop cleanly into vanity countertops. Maximizes usable counter space with a neat, watertight perimeter seal.',
     tag: 'Roca Ceramic Basins',
-    image: 'https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&q=80&w=800',
-    fallback: 'https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&q=80&w=800'
+    image: './roca/roca-inset-basin.jpg',
+    fallback: './roca/roca-inset-basin.jpg'
   },
   {
     name: 'Roca Semi Recessed Basin',
     desc: 'Space-saving semi-recessed Roca basin ideal for compact bathrooms and slim vanity cabinets, projecting gracefully forward for comfortable handwashing.',
     tag: 'Roca Ceramic Basins',
-    image: 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&q=80&w=800',
-    fallback: 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&q=80&w=800'
+    image: './roca/roca-semi-recessed-basin.jpg',
+    fallback: './roca/roca-semi-recessed-basin.jpg'
   },
   {
     name: 'Roca Taps & Mixers',
     desc: 'Precision-engineered Roca basin mixers, shower columns, rain shower heads, and concealed diverters. Built with ceramic disc cartridges and corrosion-resistant chrome finishes for Nigerian water conditions.',
     tag: 'Roca Taps & Mixers',
-    image: 'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&q=80&w=800',
-    fallback: 'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&q=80&w=800'
+    image: './roca/roca-taps-mixers.jpg',
+    fallback: './roca/roca-taps-mixers.jpg'
   },
   {
     name: 'Roca Bathroom Accessories',
     desc: 'Complete coordinated Roca bathroom accessory suites including towel rings, soap dispensers, toilet roll holders, robe hooks, and brush holders in matching polished chrome.',
     tag: 'Roca Accessories',
-    image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&q=80&w=800',
-    fallback: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&q=80&w=800'
+    image: './roca/roca-bathroom-accessories.jpg',
+    fallback: './roca/roca-bathroom-accessories.jpg'
   }
 ];
