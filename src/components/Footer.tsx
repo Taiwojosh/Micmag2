@@ -69,6 +69,12 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link to="/calculator" className="hover:text-white transition duration-200 flex items-center gap-1.5">
+                    <span>Paint &amp; Roca Estimator</span>
+                    <span className="text-[8px] font-black px-1.5 py-0.5 rounded bg-amber-400 text-black">FREE</span>
+                  </Link>
+                </li>
+                <li>
                   <Link to="/blog" className="hover:text-white transition duration-200 flex items-center gap-1.5">
                     <span>Architectural Journal &amp; Guides</span>
                     <span className="text-[8px] font-black px-1.5 py-0.5 rounded bg-emerald-500 text-white">BLOG</span>

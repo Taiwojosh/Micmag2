@@ -17,6 +17,7 @@ const ProductsPage = lazy(() => import('./pages/ProductsPage'));
 const ShowroomPage = lazy(() => import('./pages/ShowroomPage'));
 const BlogPage = lazy(() => import('./pages/BlogPage'));
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage'));
+const EstimatorPage = lazy(() => import('./pages/EstimatorPage'));
 
 interface ErrorBoundaryProps {
   children: React.ReactNode;
@@ -98,6 +99,7 @@ function AppLayout() {
               <Route path="/locations" element={<Navigate to="/#locations" replace />} />
               <Route path="/collections" element={<ProductsPage />} />
               <Route path="/showroom" element={<ShowroomPage />} />
+              <Route path="/calculator" element={<EstimatorPage />} />
               <Route path="/blog" element={<BlogPage />} />
               <Route path="/blog/:slug" element={<BlogPostPage />} />
               <Route path="/contact" element={<ContactPage />} />

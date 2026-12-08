@@ -178,6 +178,7 @@ export default function Header() {
     { name: 'Home', href: '/' },
     { name: 'Products', href: '/collections' },
     { name: 'Showroom', href: '/showroom', badge: 'NEW' },
+    { name: 'Estimator', href: '/calculator', badge: 'FREE' },
     { name: 'Blog', href: '/blog' },
     { name: 'Locations', href: '/#locations' },
   ];
@@ -393,6 +394,13 @@ export default function Header() {
                       className="flex items-center justify-between py-3 border-b border-neutral-200 text-sm font-black tracking-[0.08em] uppercase text-brand-charcoal hover:text-micmag-red transition-colors">
                       <span>Showroom</span>
                       <span className="inline-flex items-center gap-1 text-[8px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider" style={{ background: '#1a2c5b', color: '#c9a84c' }}>NEW →</span>
+                    </Link>
+
+                    {/* Estimator */}
+                    <Link to="/calculator" onClick={closeMenu}
+                      className="flex items-center justify-between py-3 border-b border-neutral-200 text-sm font-black tracking-[0.08em] uppercase text-brand-charcoal hover:text-micmag-red transition-colors">
+                      <span>Estimator</span>
+                      <span className="inline-flex items-center gap-1 text-[8px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider" style={{ background: '#b45309', color: '#ffffff' }}>FREE →</span>
                     </Link>
 
 

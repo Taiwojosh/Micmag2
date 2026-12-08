@@ -329,6 +329,13 @@ export default function ProductsPage() {
               <span>🎨 {showColorChart ? 'Hide Colour Chart' : 'View 120 Sandtex Colours'}</span>
             </button>
 
+            <Link
+              to="/calculator"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#0d1629] hover:bg-[#1a2c5b] text-amber-300 border border-amber-500/30 shadow-sm transition-all cursor-pointer shrink-0"
+            >
+              <span>🧮 Free Paint &amp; Roca Estimator</span>
+            </Link>
+
             <a
               href="/Sandtex_Colour_Chart.pdf"
               download="Sandtex_Colour_Chart_Micmag.pdf"
