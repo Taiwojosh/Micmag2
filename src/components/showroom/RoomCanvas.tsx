@@ -10,6 +10,7 @@ import {
   Minimize2,
   Undo2,
   Redo2,
+  ArrowLeftRight,
 } from 'lucide-react';
 import type { RoomTypeId, SurfaceKey, LightingMode, FinishType } from '../../data/showroomData';
 import { SURFACES } from '../../data/showroomData';
@@ -22,8 +23,9 @@ interface RoomCanvasProps {
   onSelectSurface: (surface: SurfaceKey) => void;
   lighting: LightingMode;
   onLightingChange: (lighting: LightingMode) => void;
-  finish: FinishType;
-  onFinishChange: (finish: FinishType) => void;
+  finish?: FinishType;
+  onFinishChange?: (finish: FinishType) => void;
+  onSwapWalls?: () => void;
   onReset: () => void;
   onRandomize: () => void;
   canUndo?: boolean;
@@ -39,8 +41,7 @@ export default function RoomCanvas({
   onSelectSurface,
   lighting,
   onLightingChange,
-  finish,
-  onFinishChange,
+  onSwapWalls,
   onReset,
   onRandomize,
   canUndo = false,
@@ -120,35 +121,7 @@ export default function RoomCanvas({
     },
   });
 
-  const renderFinishOverlay = (points: string, wallColor: string) => (
-    <>
-      <polygon
-        points={points}
-        fill={wallColor}
-        filter={finish === 'textured' ? 'url(#plasterTexture)' : 'url(#wallGrain)'}
-        pointerEvents="none"
-        opacity={finish === 'textured' ? 0.3 : 0.14}
-        style={{ mixBlendMode: 'overlay' }}
-      />
-      {(finish === 'silk' || finish === 'gloss') && (
-        <polygon
-          points={points}
-          fill={finish === 'gloss' ? 'url(#glossHighlight)' : 'url(#specularSheen)'}
-          pointerEvents="none"
-        />
-      )}
-    </>
-  );
-
   const currentColorFor = (surface: SurfaceKey) => colors[surface] || '#ffffff';
-
-  const roomNames: Record<RoomTypeId, string> = {
-    'living-room': 'Modern Luxury Living Room',
-    'master-bedroom': 'Master Bedroom Suite',
-    'dining-kitchen': 'Dining & Kitchen Area',
-    'exterior-facade': 'Exterior Duplex Facade',
-    'bathroom': 'Luxury Bathroom Suite',
-  };
 
   return (
     <div
@@ -156,163 +129,12 @@ export default function RoomCanvas({
         isFullscreen ? 'fixed inset-0 z-50 h-screen rounded-none' : 'h-auto rounded-2xl'
       } bg-[#0a0f1d] overflow-hidden shadow-2xl border border-white/10 select-none`}
     >
-      {/* Top Floating / Responsive Control Bar */}
-      <div className="relative md:absolute md:top-4 md:left-4 md:right-4 z-20 flex flex-wrap items-center justify-between gap-2 p-2.5 sm:p-3 md:p-0 bg-[#070b14]/95 md:bg-transparent border-b border-white/10 md:border-b-0 md:pointer-events-none">
-        {/* Instant 0ms Badge + Scene Name */}
-        <div className="flex items-center gap-2 px-3 sm:px-4 min-h-[44px] bg-[#070b14]/85 backdrop-blur-xl border border-white/15 rounded-full shadow-lg pointer-events-auto">
-          <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] shrink-0" />
-          <span className="hidden sm:inline text-xs font-bold text-white tracking-wider uppercase">
-            Instant HD Engine
-          </span>
-          <span className="hidden sm:inline text-white/65">•</span>
-          <span className="text-xs font-semibold text-amber-300 truncate max-w-[180px] sm:max-w-none">
-            {roomNames[roomType]}
-          </span>
-        </div>
-
-        {/* Action Controls */}
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pointer-events-auto">
-          {/* Lighting Mode Selector */}
-          <div className="flex items-center bg-[#070b14]/85 backdrop-blur-xl border border-white/15 rounded-full p-0.5 shadow-lg">
-            <button
-              type="button"
-              onClick={() => onLightingChange('daylight')}
-              aria-label="Daylight lighting mode"
-              aria-pressed={lighting === 'daylight'}
-              className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full transition-all cursor-pointer ${
-                lighting === 'daylight'
-                  ? 'bg-amber-400/20 text-amber-300 shadow'
-                  : 'text-white/70 hover:text-white'
-              }`}
-              title="Daylight"
-            >
-              <Sun className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onLightingChange('warm')}
-              aria-label="Warm Golden Hour lighting mode"
-              aria-pressed={lighting === 'warm'}
-              className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full transition-all cursor-pointer ${
-                lighting === 'warm'
-                  ? 'bg-orange-400/20 text-orange-300 shadow'
-                  : 'text-white/70 hover:text-white'
-              }`}
-              title="Warm Golden Hour"
-            >
-              <Sunset className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onLightingChange('cool')}
-              aria-label="Cool Evening lighting mode"
-              aria-pressed={lighting === 'cool'}
-              className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full transition-all cursor-pointer ${
-                lighting === 'cool'
-                  ? 'bg-cyan-400/20 text-cyan-300 shadow'
-                  : 'text-white/70 hover:text-white'
-              }`}
-              title="Cool Evening Light"
-            >
-              <Moon className="w-4 h-4" />
-            </button>
-          </div>
-
-          {/* Finish Switcher */}
-          <div className="flex items-center bg-[#070b14]/85 backdrop-blur-xl border border-white/15 rounded-full p-0.5 shadow-lg text-xs font-semibold text-white/80">
-            {(['matt', 'silk', 'textured', 'gloss'] as FinishType[]).map((f) => (
-              <button
-                key={f}
-                type="button"
-                onClick={() => onFinishChange(f)}
-                aria-label={`${f} paint finish`}
-                aria-pressed={finish === f}
-                className={`px-2.5 sm:px-3 min-h-[44px] rounded-full capitalize transition-all cursor-pointer ${
-                  finish === f
-                    ? 'bg-[#c9a84c] text-black shadow font-bold'
-                    : 'text-white/70 hover:text-white'
-                }`}
-              >
-                {f}
-              </button>
-            ))}
-          </div>
-
-          {/* Undo / Redo */}
-          {onUndo && (
-            <button
-              type="button"
-              onClick={onUndo}
-              disabled={!canUndo}
-              aria-label="Undo last color change"
-              className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-[#070b14]/85 backdrop-blur-xl border border-white/15 shadow-lg transition-all ${
-                canUndo
-                  ? 'text-white hover:bg-white/10 cursor-pointer'
-                  : 'text-white/35 cursor-not-allowed'
-              }`}
-              title="Undo"
-            >
-              <Undo2 className="w-4 h-4" />
-            </button>
-          )}
-          {onRedo && (
-            <button
-              type="button"
-              onClick={onRedo}
-              disabled={!canRedo}
-              aria-label="Redo color change"
-              className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-[#070b14]/85 backdrop-blur-xl border border-white/15 shadow-lg transition-all ${
-                canRedo
-                  ? 'text-white hover:bg-white/10 cursor-pointer'
-                  : 'text-white/35 cursor-not-allowed'
-              }`}
-              title="Redo"
-            >
-              <Redo2 className="w-4 h-4" />
-            </button>
-          )}
-
-          {/* Randomize */}
-          <button
-            type="button"
-            onClick={onRandomize}
-            aria-label="Randomize harmonious palette"
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-[#070b14]/85 backdrop-blur-xl border border-white/15 text-white/80 hover:text-amber-300 hover:bg-white/10 shadow-lg transition-all cursor-pointer"
-            title="Randomize Harmonious Palette"
-          >
-            <Sparkles className="w-4 h-4" />
-          </button>
-
-          {/* Reset */}
-          <button
-            type="button"
-            onClick={onReset}
-            aria-label="Reset room colors"
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-[#070b14]/85 backdrop-blur-xl border border-white/15 text-white/80 hover:text-white hover:bg-white/10 shadow-lg transition-all cursor-pointer"
-            title="Reset Colors"
-          >
-            <RotateCcw className="w-4 h-4" />
-          </button>
-
-          {/* Fullscreen */}
-          <button
-            type="button"
-            onClick={() => setIsFullscreen(!isFullscreen)}
-            aria-label={isFullscreen ? 'Exit fullscreen view' : 'Enter fullscreen view'}
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-[#070b14]/85 backdrop-blur-xl border border-white/15 text-white/80 hover:text-white hover:bg-white/10 shadow-lg transition-all cursor-pointer"
-            title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen View'}
-          >
-            {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
-          </button>
-        </div>
-      </div>
-
-      {/* SVG Canvas Area */}
+      {/* SVG Canvas Area — 100% unobstructed */}
       <div
         className={`w-full relative flex items-center justify-center ${
           isFullscreen
-            ? 'flex-1 min-h-0 h-full'
-            : 'aspect-[1000/650] sm:aspect-auto sm:h-[460px] lg:h-[620px]'
+            ? 'flex-1 min-h-0'
+            : 'aspect-[1000/650] sm:aspect-auto sm:h-[460px] lg:h-[600px]'
         }`}
         style={{ filter: activeLighting.filter }}
       >
@@ -322,19 +144,6 @@ export default function RoomCanvas({
           style={{ maxHeight: isFullscreen ? '100vh' : '650px' }}
         >
           <defs>
-            {/* Realistic Plaster Stucco Noise Texture */}
-            <filter id="wallGrain" x="0%" y="0%" width="100%" height="100%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise" />
-              <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 0.15 0" />
-              <feBlend in="SourceGraphic" in2="noise" mode="soft-light" />
-            </filter>
-
-            <filter id="plasterTexture" x="0%" y="0%" width="100%" height="100%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="4" result="noise" />
-              <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 0.22 0" />
-              <feBlend in="SourceGraphic" in2="noise" mode="multiply" />
-            </filter>
-
             {/* Wood Grain Texture */}
             <filter id="woodGrain" x="0%" y="0%" width="100%" height="100%">
               <feTurbulence type="fractalNoise" baseFrequency="0.04 0.9" numOctaves="2" result="noise" />
@@ -390,20 +199,12 @@ export default function RoomCanvas({
               <stop offset="100%" stopColor="#000000" stopOpacity="0.5" />
             </linearGradient>
 
-            {/* Per-Surface Finish Sheen Gradients */}
+            {/* Window Glass Specular Sheen */}
             <linearGradient id="specularSheen" x1="0.2" y1="0" x2="0.8" y2="1">
               <stop offset="0%" stopColor="#ffffff" stopOpacity="0.25" />
               <stop offset="30%" stopColor="#ffffff" stopOpacity="0.08" />
               <stop offset="70%" stopColor="#ffffff" stopOpacity="0.0" />
               <stop offset="100%" stopColor="#ffffff" stopOpacity="0.15" />
-            </linearGradient>
-
-            <linearGradient id="glossHighlight" x1="0.1" y1="0" x2="0.9" y2="1">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.5" />
-              <stop offset="20%" stopColor="#ffffff" stopOpacity="0.15" />
-              <stop offset="50%" stopColor="#ffffff" stopOpacity="0.0" />
-              <stop offset="80%" stopColor="#ffffff" stopOpacity="0.08" />
-              <stop offset="100%" stopColor="#ffffff" stopOpacity="0.35" />
             </linearGradient>
 
             {/* Floor Light Bounce Reflection */}
@@ -526,8 +327,6 @@ export default function RoomCanvas({
               />
               {/* Vertical AO */}
               <polygon points="150,115 850,115 850,515 150,515" fill="url(#aoWallVertical)" pointerEvents="none" opacity="0.6" />
-              {/* Plaster Texture & Finish Sheen */}
-              {renderFinishOverlay('150,115 850,115 850,515 150,515', currentColorFor('mainWall'))}
 
               {/* Floor (Hardwood Parquet) */}
               <polygon points="0,650 150,515 850,515 1000,650" fill="url(#hardwoodParquet)" />
@@ -619,7 +418,6 @@ export default function RoomCanvas({
               {/* Center Feature Wall */}
               <polygon points="150,115 850,115 850,515 150,515" fill={currentColorFor('accentWall')} {...getSurfaceProps('accentWall')} />
               <polygon points="150,115 850,115 850,515 150,515" fill="url(#aoWallVertical)" pointerEvents="none" opacity="0.7" />
-              {renderFinishOverlay('150,115 850,115 850,515 150,515', currentColorFor('accentWall'))}
 
               {/* Floor */}
               <polygon points="0,650 150,515 850,515 1000,650" fill="url(#hardwoodParquet)" />
@@ -674,7 +472,6 @@ export default function RoomCanvas({
               {/* Accent Backsplash Wall */}
               <polygon points="160,110 840,110 840,515 160,515" fill={currentColorFor('accentWall')} {...getSurfaceProps('accentWall')} />
               <polygon points="160,110 840,110 840,515 160,515" fill="url(#aoWallVertical)" pointerEvents="none" opacity="0.5" />
-              {renderFinishOverlay('160,110 840,110 840,515 160,515', currentColorFor('accentWall'))}
               
               {/* Marble Floor */}
               <polygon points="0,650 160,515 840,515 1000,650" fill="url(#polishedMarble)" />
@@ -736,7 +533,6 @@ export default function RoomCanvas({
 
               {/* Main Building Mass */}
               <rect x="120" y="135" width="760" height="430" fill={currentColorFor('mainWall')} {...getSurfaceProps('mainWall')} />
-              {renderFinishOverlay('120,135 880,135 880,565 120,565', currentColorFor('mainWall'))}
 
               {/* Stone Accent Tower */}
               <rect x="430" y="135" width="180" height="430" fill={currentColorFor('accentWall')} {...getSurfaceProps('accentWall')} filter="url(#furnitureShadow)" />
@@ -775,7 +571,6 @@ export default function RoomCanvas({
               {/* Feature Wall */}
               <polygon points="160,110 840,110 840,515 160,515" fill={currentColorFor('accentWall')} {...getSurfaceProps('accentWall')} />
               <polygon points="160,110 840,110 840,515 160,515" fill="url(#aoWallVertical)" pointerEvents="none" opacity="0.5" />
-              {renderFinishOverlay('160,110 840,110 840,515 160,515', currentColorFor('accentWall'))}
               
               {/* Floor */}
               <polygon points="0,650 160,515 840,515 1000,650" fill="url(#polishedMarble)" />
@@ -820,34 +615,167 @@ export default function RoomCanvas({
             }}
           />
         )}
+
+        {/* Unobtrusive Surface Hover Whisper HUD */}
+        <AnimatePresence>
+          {hoveredSurface && (
+            <motion.div
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 4 }}
+              className="absolute bottom-3 left-3 z-20 px-3 py-1.5 rounded-full bg-[#070b14]/90 backdrop-blur-md border border-white/15 text-white text-[11px] font-medium shadow-lg flex items-center gap-2 pointer-events-none max-w-[calc(100%-1.5rem)]"
+            >
+              <span
+                className="w-3 h-3 rounded-full border border-white/40 shrink-0"
+                style={{ backgroundColor: colors[hoveredSurface] }}
+              />
+              <span className="truncate">
+                {SURFACES.find((s) => s.key === hoveredSurface)?.label} ·{' '}
+                <span className="text-[#c9a84c] font-semibold">
+                  {findClosestSandtexColor(colors[hoveredSurface]).name}
+                </span>
+              </span>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
-      {/* Floating Surface Hover HUD chip */}
-      <AnimatePresence>
-        {hoveredSurface && (
-          <motion.div
-            initial={{ opacity: 0, y: 12, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.95 }}
-            className="absolute bottom-2.5 sm:bottom-5 left-1/2 -translate-x-1/2 z-30 px-3.5 sm:px-5 py-2 rounded-full bg-[#070b14]/95 backdrop-blur-xl border border-white/20 text-white text-[11px] sm:text-xs font-semibold shadow-2xl flex items-center gap-2.5 sm:gap-3 pointer-events-none max-w-[92%]"
+      {/* Quiet Docked Bottom Control Bar */}
+      <div className="shrink-0 bg-[#0d1629]/95 border-t border-white/10 px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+        {/* Left Cluster: Swap Walls + Lighting */}
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          {onSwapWalls && (
+            <>
+              <button
+                type="button"
+                onClick={onSwapWalls}
+                aria-label="Swap Main Wall and Accent Wall colors"
+                className="min-h-[44px] px-3 flex items-center gap-1.5 rounded-lg text-xs font-semibold text-white/80 hover:text-[#c9a84c] hover:bg-white/5 transition-colors cursor-pointer"
+                title="Swap Main Wall and Accent Wall"
+              >
+                <ArrowLeftRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Main ↔ Accent</span>
+              </button>
+              <div className="hidden sm:block h-5 w-px bg-white/10" aria-hidden="true" />
+            </>
+          )}
+
+          {/* Compact Lighting Segmented Toggle */}
+          <div className="flex items-center gap-0.5 text-xs font-semibold" role="group" aria-label="Lighting mode">
+            <button
+              type="button"
+              onClick={() => onLightingChange('daylight')}
+              aria-label="Daylight lighting mode"
+              aria-pressed={lighting === 'daylight'}
+              className={`min-h-[44px] px-2.5 sm:px-3 flex items-center gap-1.5 rounded-lg transition-colors cursor-pointer ${
+                lighting === 'daylight'
+                  ? 'bg-[#c9a84c]/15 text-[#c9a84c]'
+                  : 'text-white/60 hover:text-white hover:bg-white/5'
+              }`}
+              title="Daylight"
+            >
+              <Sun className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Day</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onLightingChange('warm')}
+              aria-label="Warm Golden Hour lighting mode"
+              aria-pressed={lighting === 'warm'}
+              className={`min-h-[44px] px-2.5 sm:px-3 flex items-center gap-1.5 rounded-lg transition-colors cursor-pointer ${
+                lighting === 'warm'
+                  ? 'bg-[#c9a84c]/15 text-[#c9a84c]'
+                  : 'text-white/60 hover:text-white hover:bg-white/5'
+              }`}
+              title="Warm Golden Hour"
+            >
+              <Sunset className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Warm</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onLightingChange('cool')}
+              aria-label="Cool Evening lighting mode"
+              aria-pressed={lighting === 'cool'}
+              className={`min-h-[44px] px-2.5 sm:px-3 flex items-center gap-1.5 rounded-lg transition-colors cursor-pointer ${
+                lighting === 'cool'
+                  ? 'bg-[#c9a84c]/15 text-[#c9a84c]'
+                  : 'text-white/60 hover:text-white hover:bg-white/5'
+              }`}
+              title="Cool Evening Light"
+            >
+              <Moon className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Cool</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Right Cluster: Undo / Redo / Next Style / Reset / Fullscreen */}
+        <div className="flex items-center gap-0.5 ml-auto">
+          {onUndo && (
+            <button
+              type="button"
+              onClick={onUndo}
+              disabled={!canUndo}
+              aria-label="Undo last color change"
+              className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg transition-colors ${
+                canUndo
+                  ? 'text-white/75 hover:text-white hover:bg-white/5 cursor-pointer'
+                  : 'text-white/30 cursor-not-allowed'
+              }`}
+              title="Undo (Ctrl+Z)"
+            >
+              <Undo2 className="w-4 h-4" />
+            </button>
+          )}
+          {onRedo && (
+            <button
+              type="button"
+              onClick={onRedo}
+              disabled={!canRedo}
+              aria-label="Redo color change"
+              className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg transition-colors ${
+                canRedo
+                  ? 'text-white/75 hover:text-white hover:bg-white/5 cursor-pointer'
+                  : 'text-white/30 cursor-not-allowed'
+              }`}
+              title="Redo (Ctrl+Y)"
+            >
+              <Redo2 className="w-4 h-4" />
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={onRandomize}
+            aria-label="Next curated room style"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-white/70 hover:text-[#c9a84c] hover:bg-white/5 transition-colors cursor-pointer"
+            title="Next Style"
           >
-            <span
-              className="w-4 h-4 rounded-full border border-white/50 shadow-inner shrink-0"
-              style={{ backgroundColor: colors[hoveredSurface] }}
-            />
-            <span className="truncate">
-              Click to paint{' '}
-              <strong className="text-white">
-                {SURFACES.find((s) => s.key === hoveredSurface)?.label}
-              </strong>{' '}
-              •{' '}
-              <span className="text-amber-300 font-bold">
-                {findClosestSandtexColor(colors[hoveredSurface]).name}
-              </span>
-            </span>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <Sparkles className="w-4 h-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={onReset}
+            aria-label="Reset room colors"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
+            title="Reset Colors"
+          >
+            <RotateCcw className="w-4 h-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setIsFullscreen(!isFullscreen)}
+            aria-label={isFullscreen ? 'Exit fullscreen view' : 'Enter fullscreen view'}
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
+            title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen View'}
+          >
+            {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
