@@ -15,7 +15,9 @@ import {
   Sparkles,
   ArrowRight,
   BookOpen,
-  Download
+  Download,
+  Palette,
+  Calculator
 } from 'lucide-react';
 import { PAINT_PRODUCTS, FITTINGS_PRODUCTS, PaintProduct, FittingProduct } from '../data/productsData';
 import { CAPLUX_PRODUCTS } from '../data/capluxProducts';
@@ -304,7 +306,7 @@ export default function ProductsPage() {
               <button
                 key={b.id}
                 onClick={() => setSelectedBrand(b.id as any)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-wider border transition-all cursor-pointer ${
+                className={`flex items-center gap-2 px-4 py-2 min-h-[40px] sm:min-h-0 rounded-full text-[10px] font-bold uppercase tracking-wider border transition-all cursor-pointer ${
                   selectedBrand === b.id
                     ? `${b.color} text-white border-transparent shadow-sm`
                     : 'bg-white text-neutral-600 border-neutral-200 hover:border-neutral-400'
@@ -320,29 +322,31 @@ export default function ProductsPage() {
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => setShowColorChart(!showColorChart)}
-              className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-wider border transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-4 py-2 min-h-[40px] sm:min-h-0 rounded-full text-[10px] font-bold uppercase tracking-wider border transition-all cursor-pointer ${
                 showColorChart
                   ? 'bg-amber-500 text-neutral-950 border-amber-500 shadow-sm'
                   : 'bg-white text-neutral-700 border-neutral-300 hover:border-neutral-400'
               }`}
             >
-              <span>🎨 {showColorChart ? 'Hide Colour Chart' : 'View 120 Sandtex Colours'}</span>
+              <Palette className="w-3.5 h-3.5 text-amber-600" aria-hidden="true" />
+              <span>{showColorChart ? 'Hide Colour Chart' : 'View 120 Sandtex Colours'}</span>
             </button>
 
             <Link
               to="/calculator"
-              className="flex items-center gap-1.5 px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#0d1629] hover:bg-[#1a2c5b] text-amber-300 border border-amber-500/30 shadow-sm transition-all cursor-pointer shrink-0"
+              className="flex items-center gap-1.5 px-4 py-2 min-h-[40px] sm:min-h-0 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#0d1629] hover:bg-[#1a2c5b] text-amber-300 border border-amber-500/30 shadow-sm transition-all cursor-pointer shrink-0"
             >
-              <span>🧮 Free Paint &amp; Roca Estimator</span>
+              <Calculator className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
+              <span>Free Paint &amp; Roca Estimator</span>
             </Link>
 
             <a
               href="/Sandtex_Colour_Chart.pdf"
               download="Sandtex_Colour_Chart_Micmag.pdf"
-              className="flex items-center gap-1.5 px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500 hover:bg-amber-400 text-neutral-950 shadow-sm transition-all cursor-pointer shrink-0"
+              className="flex items-center gap-1.5 px-4 py-2 min-h-[40px] sm:min-h-0 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500 hover:bg-amber-400 text-neutral-950 shadow-sm transition-all cursor-pointer shrink-0"
               title="Download official Sandtex Colour Chart (PDF)"
             >
-              <Download className="w-3.5 h-3.5" />
+              <Download className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Download PDF Chart</span>
             </a>
           </div>
@@ -378,9 +382,10 @@ export default function ProductsPage() {
             </div>
 
             {/* Official Sandtex Colour Chart Download Card */}
-            <div className="bg-gradient-to-br from-neutral-900 to-neutral-950 text-white border border-neutral-800 p-5 rounded-2xl space-y-3 shadow-md">
+            <div className="bg-gradient-to-br from-[#0d1629] to-[#1a2c5b] text-white border border-amber-500/25 p-5 rounded-2xl space-y-3 shadow-md">
               <div className="flex items-center gap-2 text-amber-400 text-[10px] font-mono font-bold uppercase tracking-wider">
-                <span>🎨 120 Factory Colors</span>
+                <Palette className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>120 Factory Colors</span>
               </div>
               <h4 className="font-serif text-sm font-bold text-white">
                 Official Sandtex Colour Chart
@@ -569,12 +574,16 @@ export default function ProductsPage() {
                   >
                     
                     {/* Visual Asset Section */}
-                    <div className="relative h-48 bg-neutral-50 border-b border-neutral-100 overflow-hidden flex items-center justify-center p-3">
+                    <div className={`relative h-48 bg-neutral-50 border-b border-neutral-100 overflow-hidden flex items-center justify-center ${p.brand === 'micmag' ? '' : 'p-3'}`}>
                       <SmoothImage
                         src={p.image}
                         fallbackSrc={p.fallback}
                         alt={p.name}
-                        className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
+                        className={
+                          p.brand === 'micmag'
+                            ? 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-300'
+                            : 'max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300'
+                        }
                         containerClassName="w-full h-full flex items-center justify-center"
                         skeletonClassName="bg-neutral-200/50"
                         referrerPolicy="no-referrer"
@@ -589,7 +598,7 @@ export default function ProductsPage() {
                               ? 'bg-amber-600' 
                               : 'bg-micmag-blue'
                         }`}>
-                          {p.brand === 'sandtex' ? 'Sandtex' : p.brand === 'caplux' ? 'Caplux' : 'Micmag'}
+                          {p.brand === 'sandtex' ? 'Sandtex' : p.brand === 'caplux' ? 'Caplux' : 'Roca'}
                         </span>
                       </div>
                       
@@ -617,7 +626,7 @@ export default function ProductsPage() {
                           <span className="text-[9.5px] font-mono text-neutral-400 font-bold ml-1">5.0 Trade Certified</span>
                         </div>
 
-                        <p className="text-xs text-neutral-500 leading-relaxed font-light line-clamp-3">
+                        <p className="text-xs text-neutral-600 leading-relaxed line-clamp-3">
                           {p.desc}
                         </p>
                       </div>

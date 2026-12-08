@@ -566,8 +566,16 @@ export default function EstimatorPage() {
 
   return (
     <div className="pt-24 pb-20 min-h-screen bg-brand-cream text-brand-charcoal">
+      {/* Print-only Header */}
+      <div className="hidden print:block mb-6 pb-4 border-b border-neutral-300">
+        <h1 className="font-serif text-2xl font-bold">Micmag Homes &amp; Fittings — Estimated Bill of Quantities</h1>
+        <p className="text-xs text-neutral-600 mt-1">
+          Client: {customerName || 'Project Inquiry'} | Phone: {contactNumber || 'N/A'} | Branch: {targetBranch || 'Lagos HQ'}
+        </p>
+      </div>
+
       {/* Dark Luxury Hero Banner */}
-      <section className="max-w-7xl mx-auto px-5 md:px-[5%] pt-4 pb-8">
+      <section className="no-print max-w-7xl mx-auto px-5 md:px-[5%] pt-4 pb-6">
         <div className="rounded-2xl bg-gradient-to-br from-[#0d1629] via-[#1a2c5b] to-[#0d1629] text-white p-6 sm:p-10 shadow-xl border border-amber-500/25 relative overflow-hidden">
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="max-w-2xl space-y-3 text-left">
@@ -615,6 +623,24 @@ export default function EstimatorPage() {
               })}
             </div>
           </div>
+        </div>
+
+        {/* 3-Step Flow Indicator */}
+        <div className="mt-4 flex flex-wrap items-center gap-3 text-[11px] font-mono text-neutral-600">
+          <span className="inline-flex items-center gap-1.5 font-bold text-[#0d1629]">
+            <span className="w-5 h-5 rounded-full bg-[#0d1629] text-amber-300 inline-flex items-center justify-center text-[10px]">1</span>
+            Configure Scope &amp; Area
+          </span>
+          <span aria-hidden="true" className="text-neutral-400">&rarr;</span>
+          <span className="inline-flex items-center gap-1.5 font-bold text-[#0d1629]">
+            <span className="w-5 h-5 rounded-full bg-amber-500 text-neutral-950 inline-flex items-center justify-center text-[10px]">2</span>
+            Review Live Totals
+          </span>
+          <span aria-hidden="true" className="text-neutral-400">&rarr;</span>
+          <span className={`inline-flex items-center gap-1.5 font-bold ${unlocked ? 'text-emerald-700' : 'text-neutral-600'}`}>
+            <span className={`w-5 h-5 rounded-full inline-flex items-center justify-center text-[10px] ${unlocked ? 'bg-emerald-600 text-white' : 'bg-neutral-300 text-neutral-700'}`}>3</span>
+            Unlock Itemized BOQ
+          </span>
         </div>
       </section>
 
@@ -679,10 +705,11 @@ export default function EstimatorPage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                     <div>
-                      <label className="text-[11px] font-bold text-neutral-700 block mb-1">
+                      <label htmlFor="est-int-sqm" className="text-[11px] font-bold text-neutral-700 block mb-1">
                         Interior Wall &amp; Ceiling Area (m²)
                       </label>
                       <input
+                        id="est-int-sqm"
                         type="number"
                         min={0}
                         max={50000}
@@ -691,14 +718,15 @@ export default function EstimatorPage() {
                           setPresetId('custom');
                           setInteriorSqm(Math.max(0, Number(e.target.value) || 0));
                         }}
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 text-sm font-mono font-bold text-neutral-900 focus:outline-none focus:border-amber-600"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border border-neutral-300 text-base sm:text-sm font-mono font-bold tabular-nums text-neutral-900 focus:outline-none focus:border-amber-600"
                       />
                     </div>
                     <div>
-                      <label className="text-[11px] font-bold text-neutral-700 block mb-1">
+                      <label htmlFor="est-ext-sqm" className="text-[11px] font-bold text-neutral-700 block mb-1">
                         Exterior Facade &amp; Fence Area (m²)
                       </label>
                       <input
+                        id="est-ext-sqm"
                         type="number"
                         min={0}
                         max={50000}
@@ -707,7 +735,7 @@ export default function EstimatorPage() {
                           setPresetId('custom');
                           setExteriorSqm(Math.max(0, Number(e.target.value) || 0));
                         }}
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 text-sm font-mono font-bold text-neutral-900 focus:outline-none focus:border-amber-600"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border border-neutral-300 text-base sm:text-sm font-mono font-bold tabular-nums text-neutral-900 focus:outline-none focus:border-amber-600"
                       />
                     </div>
                   </div>
@@ -776,13 +804,14 @@ export default function EstimatorPage() {
                 {/* Step 3: Finish Selection */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 block">
+                    <label htmlFor="est-int-finish" className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 block">
                       Interior Sandtex Finish
                     </label>
                     <select
+                      id="est-int-finish"
                       value={interiorFinishId}
                       onChange={(e) => setInteriorFinishId(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 bg-white text-xs font-bold text-neutral-900 focus:outline-none focus:border-amber-600"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border border-neutral-300 bg-white text-base sm:text-xs font-bold text-neutral-900 focus:outline-none focus:border-amber-600"
                     >
                       {INTERIOR_FINISHES.map((f) => (
                         <option key={f.id} value={f.id}>
@@ -793,13 +822,14 @@ export default function EstimatorPage() {
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 block">
+                    <label htmlFor="est-ext-finish" className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 block">
                       Exterior Sandtex Finish
                     </label>
                     <select
+                      id="est-ext-finish"
                       value={exteriorFinishId}
                       onChange={(e) => setExteriorFinishId(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 bg-white text-xs font-bold text-neutral-900 focus:outline-none focus:border-amber-600"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border border-neutral-300 bg-white text-base sm:text-xs font-bold text-neutral-900 focus:outline-none focus:border-amber-600"
                     >
                       {EXTERIOR_FINISHES.map((f) => (
                         <option key={f.id} value={f.id}>
@@ -926,25 +956,25 @@ export default function EstimatorPage() {
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-1.5 shrink-0">
+                        <div className="flex items-center gap-2 shrink-0">
                           <button
                             type="button"
                             onClick={() => updateRocaQty(item.name, -1)}
                             aria-label={`Decrease ${item.name}`}
-                            className="w-7 h-7 rounded-lg border border-neutral-300 bg-white flex items-center justify-center text-neutral-700 hover:bg-neutral-100 cursor-pointer"
+                            className="w-9 h-9 rounded-lg border border-neutral-300 bg-white flex items-center justify-center text-neutral-700 hover:bg-neutral-100 cursor-pointer"
                           >
-                            <Minus className="w-3 h-3" />
+                            <Minus className="w-3.5 h-3.5" aria-hidden="true" />
                           </button>
-                          <span className="w-6 text-center text-xs font-mono font-bold text-neutral-900">
+                          <span className="w-6 text-center text-xs font-mono font-bold tabular-nums text-neutral-900">
                             {qty}
                           </span>
                           <button
                             type="button"
                             onClick={() => updateRocaQty(item.name, 1)}
                             aria-label={`Increase ${item.name}`}
-                            className="w-7 h-7 rounded-lg bg-[#0d1629] text-white flex items-center justify-center hover:bg-amber-500 hover:text-neutral-950 transition-colors cursor-pointer"
+                            className="w-9 h-9 rounded-lg bg-[#0d1629] text-white flex items-center justify-center hover:bg-amber-500 hover:text-neutral-950 transition-colors cursor-pointer"
                           >
-                            <Plus className="w-3 h-3" />
+                            <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                           </button>
                         </div>
                       </div>
@@ -969,14 +999,14 @@ export default function EstimatorPage() {
               </div>
 
               {/* Headline Totals */}
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-3" aria-live="polite">
                 {includePaint && (
                   <>
                     <div className="rounded-xl bg-white/10 p-3.5 border border-white/10">
                       <span className="text-[10px] font-mono uppercase tracking-wider text-slate-300 block">
                         Sandtex 20L Drums
                       </span>
-                      <span className="font-serif text-2xl font-black text-amber-400 mt-0.5 block">
+                      <span className="font-serif text-2xl font-black tabular-nums text-amber-400 mt-0.5 block">
                         {totalSandtexDrums}
                       </span>
                     </div>
@@ -984,7 +1014,7 @@ export default function EstimatorPage() {
                       <span className="text-[10px] font-mono uppercase tracking-wider text-slate-300 block">
                         Caplux Prep Packs
                       </span>
-                      <span className="font-serif text-2xl font-black text-white mt-0.5 block">
+                      <span className="font-serif text-2xl font-black tabular-nums text-white mt-0.5 block">
                         {totalCapluxContainers}
                       </span>
                     </div>
@@ -996,7 +1026,7 @@ export default function EstimatorPage() {
                     <span className="text-[10px] font-mono uppercase tracking-wider text-slate-300 block">
                       Roca Fixtures / Sets
                     </span>
-                    <span className="font-serif text-2xl font-black text-amber-400 mt-0.5 block">
+                    <span className="font-serif text-2xl font-black tabular-nums text-amber-400 mt-0.5 block">
                       {totalRocaUnits}
                     </span>
                   </div>
@@ -1007,7 +1037,7 @@ export default function EstimatorPage() {
                     <span className="text-[10px] font-mono uppercase tracking-wider text-slate-300 block">
                       Total Wall Area
                     </span>
-                    <span className="font-serif text-2xl font-black text-white mt-0.5 block">
+                    <span className="font-serif text-2xl font-black tabular-nums text-white mt-0.5 block">
                       {totalAreaSqm} <span className="text-xs font-normal text-slate-300">m²</span>
                     </span>
                   </div>
@@ -1069,63 +1099,70 @@ export default function EstimatorPage() {
                     </p>
 
                     {formError && (
-                      <div className="text-[11px] font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                      <div role="alert" className="text-[11px] font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
                         {formError}
                       </div>
                     )}
 
                     <div>
-                      <label className="text-[10px] font-mono font-bold uppercase text-neutral-500 block mb-1">
+                      <label htmlFor="est-name" className="text-[10px] font-mono font-bold uppercase text-neutral-500 block mb-1">
                         Full Name *
                       </label>
                       <input
+                        id="est-name"
                         type="text"
                         required
+                        autoComplete="name"
                         placeholder="e.g. Engr. Tunde Adeyemi"
                         value={customerName}
                         onChange={(e) => setCustomerName(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-neutral-300 text-xs focus:outline-none focus:border-amber-600"
+                        className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-neutral-300 text-base sm:text-xs focus:outline-none focus:border-amber-600"
                       />
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="text-[10px] font-mono font-bold uppercase text-neutral-500 block mb-1">
+                        <label htmlFor="est-phone" className="text-[10px] font-mono font-bold uppercase text-neutral-500 block mb-1">
                           WhatsApp / Phone *
                         </label>
                         <input
+                          id="est-phone"
                           type="tel"
                           required
+                          autoComplete="tel"
                           placeholder="08031234567"
                           value={contactNumber}
                           onChange={(e) => setContactNumber(e.target.value)}
-                          className="w-full px-3 py-2 rounded-lg border border-neutral-300 text-xs focus:outline-none focus:border-amber-600"
+                          className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-neutral-300 text-base sm:text-xs focus:outline-none focus:border-amber-600"
                         />
                       </div>
                       <div>
-                        <label className="text-[10px] font-mono font-bold uppercase text-neutral-500 block mb-1">
+                        <label htmlFor="est-email" className="text-[10px] font-mono font-bold uppercase text-neutral-500 block mb-1">
                           Email Address *
                         </label>
                         <input
+                          id="est-email"
                           type="email"
                           required
+                          autoComplete="email"
                           placeholder="name@company.com"
                           value={customerEmail}
                           onChange={(e) => setCustomerEmail(e.target.value)}
-                          className="w-full px-3 py-2 rounded-lg border border-neutral-300 text-xs focus:outline-none focus:border-amber-600"
+                          className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-neutral-300 text-base sm:text-xs focus:outline-none focus:border-amber-600"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="text-[10px] font-mono font-bold uppercase text-neutral-500 block mb-1">
+                      <label htmlFor="est-branch" className="text-[10px] font-mono font-bold uppercase text-neutral-500 block mb-1">
                         Nearest Micmag Lagos Store *
                       </label>
                       <select
+                        id="est-branch"
                         required
                         value={targetBranch}
                         onChange={(e) => setTargetBranch(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-neutral-300 text-xs bg-white focus:outline-none focus:border-amber-600"
+                        className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-neutral-300 text-base sm:text-xs bg-white focus:outline-none focus:border-amber-600"
                       >
                         <option value="">Select branch depot...</option>
                         {BRANCHES.map((b) => (

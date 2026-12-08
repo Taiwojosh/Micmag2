@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, PhoneCall, ChevronDown, Award, ShoppingBag, Sparkles, ShieldCheck, Users, MessageSquare } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 // ─── Dropdown config ────────────────────────────────────────────────────────
 
@@ -112,6 +112,7 @@ function DropdownPanel({
 // ─── Main Header ─────────────────────────────────────────────────────────────
 
 export default function Header() {
+  const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<'about' | 'contact' | null>(null);
@@ -187,42 +188,21 @@ export default function Header() {
     <header className="fixed top-0 left-0 right-0 z-[100] flex flex-col w-full font-sans">
       <motion.nav
         id="navbar"
+        aria-label="Primary Navigation"
         className={`w-full transition-all duration-500 relative z-[110] ${
-          scrolled ? 'shadow-md border-b border-neutral-200/50' : 'shadow-sm border-b border-white/20'
+          scrolled ? 'shadow-md border border-neutral-200/80' : 'shadow-sm border border-neutral-200/60'
         }`}
         style={{
-          backgroundColor: scrolled ? 'rgba(255, 255, 255, 0.85)' : 'rgba(250, 249, 245, 0.8)',
+          backgroundColor: scrolled ? 'rgba(255, 255, 255, 0.94)' : 'rgba(250, 248, 245, 0.92)',
           borderRadius: '18px',
           margin: '5px',
           width: 'calc(100% - 10px)',
           paddingTop: '6px',
           paddingBottom: '6px',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
+          backdropFilter: 'blur(18px)',
+          WebkitBackdropFilter: 'blur(18px)',
         }}
       >
-        {/* Animated background orbs - warm brand accents */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-[0.12] z-0" style={{ borderRadius: '18px' }}>
-          <motion.div
-            animate={{ x: [-15, 30, -25, -15], y: [-10, 15, -5, -10], scale: [0.95, 1.2, 0.85, 0.95] }}
-            transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute -top-12 left-[15%] w-40 h-40 rounded-full bg-micmag-red filter blur-[40px]"
-          />
-          <motion.div
-            animate={{ x: [25, -20, 15, 25], y: [10, -15, 5, 10], scale: [1.05, 0.85, 1.15, 1.05] }}
-            transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute -bottom-16 left-1/2 w-44 h-44 rounded-full bg-amber-500 filter blur-[45px]"
-          />
-          <motion.div
-            animate={{ x: [-20, 15, -10, -20], y: [5, -12, 10, 5], scale: [0.9, 1.1, 0.95, 0.9] }}
-            transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute top-0 right-[20%] w-36 h-36 rounded-full bg-amber-600 filter blur-[35px]"
-          />
-        </div>
-
-        {/* Glassmorphism overlay */}
-        <div className="absolute inset-0 bg-white/40 z-0 pointer-events-none" style={{ borderRadius: '18px' }} />
-
         <div className="relative z-10 w-full max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8">
 
           {/* Logo */}
@@ -238,27 +218,38 @@ export default function Header() {
           <ul className="hidden lg:flex items-center gap-7 xl:gap-9 list-none m-0 p-0 h-10">
 
             {/* Flat links */}
-            {flatLinks.map((link) => (
-              <li key={link.name} className="relative h-full flex items-center">
-                <div className="relative group/link py-1 flex items-center gap-1.5">
-                  <Link
-                    to={link.href}
-                    onClick={(e) => handleLinkClick(link.href, e)}
-                    className="text-[11px] xl:text-[0.79rem] font-bold tracking-[0.12em] uppercase transition-colors duration-300 hover:text-micmag-red"
-                    style={{ color: '#1c1917' }}
-                  >
-                    {link.name}
-                  </Link>
-                  {link.badge && (
-                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[8px] font-black tracking-wider uppercase animate-pulse"
-                      style={{ background: '#1a2c5b', color: '#c9a84c' }}>
-                      {link.badge}
-                    </span>
-                  )}
-                  <span className="absolute bottom-[-4px] left-0 w-0 h-[2px] bg-gradient-to-r from-amber-600 via-orange-500 to-micmag-red transition-all duration-300 group-hover/link:w-full" />
-                </div>
-              </li>
-            ))}
+            {flatLinks.map((link) => {
+              const isActive = link.href === '/'
+                ? location.pathname === '/' && !location.hash
+                : link.href.startsWith('/#')
+                  ? location.pathname === '/' && location.hash === link.href.slice(1)
+                  : location.pathname.startsWith(link.href);
+              return (
+                <li key={link.name} className="relative h-full flex items-center">
+                  <div className="relative group/link py-1 flex items-center gap-1.5">
+                    <Link
+                      to={link.href}
+                      aria-current={isActive ? 'page' : undefined}
+                      onClick={(e) => handleLinkClick(link.href, e)}
+                      className={`text-[11px] xl:text-[0.79rem] font-bold tracking-[0.12em] uppercase transition-colors duration-200 ${
+                        isActive ? 'text-micmag-red' : 'text-[#1c1917] hover:text-micmag-red'
+                      }`}
+                    >
+                      {link.name}
+                    </Link>
+                    {link.badge && (
+                      <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[8px] font-black tracking-wider uppercase"
+                        style={{ background: '#1a2c5b', color: '#f0d898' }}>
+                        {link.badge}
+                      </span>
+                    )}
+                    <span className={`absolute bottom-[-4px] left-0 h-[2px] bg-gradient-to-r from-[#c9a84c] via-[#b45309] to-micmag-red transition-all duration-300 ${
+                      isActive ? 'w-full' : 'w-0 group-hover/link:w-full'
+                    }`} />
+                  </div>
+                </li>
+              );
+            })}
 
             {/* About dropdown */}
             <li
@@ -341,11 +332,12 @@ export default function Header() {
 
           {/* ── Mobile hamburger ── */}
           <button
-            className="lg:hidden p-2 relative z-[110] text-brand-charcoal hover:bg-neutral-100 active:bg-neutral-200 transition-colors rounded"
+            className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center p-2 relative z-[110] text-brand-charcoal hover:bg-neutral-100 active:bg-neutral-200 transition-colors rounded-lg cursor-pointer"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle Navigation"
+            aria-label={isMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
+            aria-expanded={isMenuOpen}
           >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {isMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
           </button>
 
         </div>

@@ -43,6 +43,10 @@
   --sand: #f0eae1;
   --mid: #4b5563;
   --white: #ffffff;
+  --surface-base: #faf8f5;
+  --surface-elevated: #ffffff;
+  --border-subtle: rgba(13, 22, 41, 0.1);
+  --focus-ring: #c9a84c;
 }
 
 html {
@@ -186,6 +190,41 @@ body {
 
 .bg-brand-blue {
   background-color: var(--color-brand-navy) !important;
+}
+
+/* Global accessible keyboard focus indicator */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Honor user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Clean BOQ & Spec Sheet printing */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  #main-content {
+    padding-top: 0 !important;
+  }
 }
 
 

@@ -150,7 +150,7 @@ export default function Testimonials() {
                   transition={{ duration: 0.25, ease: "easeOut" }}
                   className="space-y-6"
                 >
-                  <p className="font-serif text-lg sm:text-xl lg:text-2xl text-brand-charcoal leading-relaxed font-medium italic text-left" style={{ color: '#000082' }}>
+                  <p className="font-serif text-lg sm:text-xl lg:text-2xl text-[#0d1629] leading-relaxed font-medium italic text-left">
                     " {ALL_TESTIMONIALS[index].feedback} "
                   </p>
 

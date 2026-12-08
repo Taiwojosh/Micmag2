@@ -82,9 +82,15 @@ function AppLayout() {
       style={brandStyles} 
       className="min-h-screen bg-brand-cream text-brand-charcoal font-sans antialiased transition-colors duration-500 selection:bg-brand-red/10 selection:text-brand-red"
     >
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[#0d1629] focus:text-amber-300 focus:text-xs focus:font-bold focus:shadow-xl"
+      >
+        Skip to main content
+      </a>
       <Header />
       
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <ErrorBoundary>
           <Suspense fallback={
             <div className="min-h-screen flex items-center justify-center">

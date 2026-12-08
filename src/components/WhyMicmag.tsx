@@ -25,7 +25,7 @@ const REASONS = [
 ];
 
 const springTransition = {
-  type: "spring",
+  type: "spring" as const,
   stiffness: 70,
   damping: 17,
   mass: 0.9
@@ -49,26 +49,6 @@ export default function WhyMicmag() {
   return (
     <section id="why" className="py-24 px-5 md:px-[5%] bg-white border-b border-neutral-200 relative overflow-hidden">
 
-      {/* Dynamic background accents - subtle animated floating */}
-      <motion.div
-        animate={{
-          scale: [1, 1.15, 1],
-          x: [0, 30, 0],
-          y: [0, -15, 0]
-        }}
-        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute right-0 top-0 w-80 h-80 bg-red-100/35 rounded-full filter blur-3xl pointer-events-none"
-      />
-      <motion.div
-        animate={{
-          scale: [1, 1.1, 1],
-          x: [0, -20, 0],
-          y: [0, 20, 0]
-        }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute left-[10%] bottom-0 w-96 h-96 bg-brand-yellow/10 rounded-full filter blur-3xl pointer-events-none"
-      />
-
       <div className="max-w-7xl mx-auto relative z-10">
 
         {/* Header Block */}
@@ -80,12 +60,12 @@ export default function WhyMicmag() {
             transition={springTransition}
             className="lg:col-span-7 space-y-3"
           >
-            <span className="text-micmag-red text-xs font-bold tracking-[0.2em] uppercase flex items-center gap-1.5">
-              <Zap className="w-4 h-4 text-micmag-red animate-pulse" /> Why Elite Builders Choose Us
+            <span className="text-amber-700 text-xs font-bold tracking-[0.2em] uppercase flex items-center gap-1.5">
+              <Zap className="w-4 h-4 text-amber-600" aria-hidden="true" /> Why Elite Builders Choose Us
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-[2.6rem] leading-[1.15] font-black text-brand-charcoal">
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-[2.6rem] leading-[1.15] font-black text-[#0d1629]">
               Uncompromising Standards <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-700 via-orange-500 to-amber-500">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#96762c] via-[#c9a84c] to-[#b45309]">
                 For Uncompromising Projects
               </span>
             </h2>
@@ -97,51 +77,47 @@ export default function WhyMicmag() {
             transition={springTransition}
             className="lg:col-span-12 xl:col-span-5"
           >
-            <p className="text-xs md:text-sm leading-relaxed text-brand-mid font-light">
+            <p className="text-xs md:text-sm leading-relaxed text-neutral-600">
               We understand that material failure is not an option. Our sourcing, verification, and careful shipping ensure absolute quality of your materials.
             </p>
           </motion.div>
         </div>
 
-        {/* Dynamic Reasons Grid - neo-brutalist credibility pillars (Section 1a) */}
+        {/* Credibility pillars */}
         <motion.div
           variants={staggerContainer}
           initial="initial"
           whileInView="animate"
           viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-1 lg:grid-cols-3 gap-8"
+          className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8"
         >
           {REASONS.map((r, idx) => (
             <motion.div
               key={idx}
               variants={cardVariant}
-              whileHover={{ y: -8 }}
-              className="p-8 border-2 border-brand-charcoal rounded-2xl bg-white flex flex-col justify-between space-y-6 group text-left shadow-[4px_4px_0px_0px_var(--color-brand-red-deep)] hover:shadow-[6px_6px_0px_0px_var(--color-brand-red-deep)] transition-all duration-150"
+              className="p-8 border border-neutral-200/90 rounded-2xl bg-white flex flex-col justify-between space-y-6 group text-left shadow-sm hover:shadow-lg hover:border-amber-500/40 hover:-translate-y-1 transition-all duration-200"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <motion.div
-                    whileHover={{ scale: 1.1, rotate: 6 }}
-                    className="p-3.5 bg-neutral-50 rounded-[4px] inline-block border-2 border-brand-charcoal group-hover:bg-neutral-100 transition-colors duration-350"
-                  >
+                  <div className="p-3 bg-neutral-50 rounded-xl inline-block border border-neutral-200/80 group-hover:bg-amber-50/60 transition-colors duration-200">
                     {r.icon}
-                  </motion.div>
-                  <span className="text-[9px] font-mono font-black uppercase tracking-widest text-brand-charcoal bg-neutral-100 border-2 border-brand-charcoal px-2.5 py-1 rounded-md shadow-[2px_2px_0px_0px_rgba(0,0,0,0.12)]">
+                  </div>
+                  <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-[#1a2c5b] bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">
                     {r.badge}
                   </span>
                 </div>
 
-                <h3 className="text-lg font-black text-brand-charcoal font-display leading-tight">
+                <h3 className="text-lg font-black text-[#0d1629] font-display leading-tight">
                   {r.title}
                 </h3>
 
-                <p className="text-xs sm:text-[13px] leading-relaxed text-brand-mid font-light">
+                <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-600">
                   {r.desc}
                 </p>
               </div>
 
-              <div className="pt-3 border-t-2 border-dashed border-[#e7e5e4] flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase text-brand-charcoal">
-                <CheckCircle className="w-4 h-4 text-micmag-red flex-shrink-0" />
+              <div className="pt-3 border-t border-neutral-100 flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase text-neutral-700">
+                <CheckCircle className="w-4 h-4 text-amber-600 flex-shrink-0" aria-hidden="true" />
                 <span>Credibility Pillar {idx + 1}</span>
               </div>
 
@@ -149,45 +125,40 @@ export default function WhyMicmag() {
           ))}
         </motion.div>
 
-        {/* Trust Pills Band (Section 1e + Section 5) */}
-        <div className="flex flex-wrap justify-center items-center gap-4 mt-16">
+        {/* Trust Pills Band */}
+        <div className="flex flex-wrap justify-center items-center gap-4 mt-14">
           <TrustPill text="Official Sandtex Partner" />
           <TrustPill text="Elite Caplux Coatings Dealer" />
-          <TrustPill text="Genuine CAP Warranty" />
+          <TrustPill text="Roca Sanitary Ware Supplier" />
         </div>
 
         {/* Trust block at bottom */}
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={springTransition}
-          style={{ backgroundColor: '#000650' }}
-          className="mt-16 text-white rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8 border-2 border-brand-charcoal text-left shadow-[5px_5px_0px_0px_var(--color-micmag-red)]"
+          className="mt-14 bg-gradient-to-br from-[#0d1629] via-[#1a2c5b] to-[#0d1629] text-white rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8 border border-amber-500/25 text-left shadow-xl"
         >
           <div className="space-y-2 text-left">
-            <span className="text-[9px] font-mono tracking-widest text-micmag-red uppercase font-bold block">
+            <span className="text-[10px] font-mono tracking-widest text-amber-300 uppercase font-bold block">
               Paint Samples Provided
             </span>
-            <h4 className="font-serif text-xl sm:text-2xl font-bold">
+            <h4 className="font-serif text-xl sm:text-2xl font-bold text-white">
               Want to see paint samples directly on your wall?
             </h4>
-            <p className="text-xs text-neutral-300 font-light max-w-2xl">
+            <p className="text-xs text-slate-300 max-w-2xl leading-relaxed">
               We can deliver physically tinted color sheets or small sample tins to your building site in Lagos so you can see the color before ordering bulk volumes.
             </p>
           </div>
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.96 }}
-            className="w-full md:w-auto text-center"
-          >
+          <div className="w-full md:w-auto text-center shrink-0">
             <a
               href="/contact"
-              className="block bg-white text-brand-charcoal font-bold text-xs uppercase tracking-wider py-4 px-8 rounded hover:bg-neutral-100 transition-colors duration-300 shadow-md whitespace-nowrap"
+              className="inline-flex items-center justify-center bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs uppercase tracking-wider py-4 px-8 rounded-xl transition-colors duration-200 shadow-lg whitespace-nowrap"
             >
               Request Free Samples &rarr;
             </a>
-          </motion.div>
+          </div>
         </motion.div>
 
       </div>

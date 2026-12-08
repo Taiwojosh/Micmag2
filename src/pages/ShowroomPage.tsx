@@ -1,5 +1,6 @@
 import React, { useState, useCallback, useEffect } from 'react';
 import { motion } from 'motion/react';
+import { Link } from 'react-router-dom';
 import {
   Sparkles,
   Sofa,
@@ -189,10 +190,17 @@ export default function ShowroomPage() {
             </a>
             <button
               onClick={() => setIsSnapshotOpen(true)}
-              className="flex items-center gap-2 px-4 py-3 rounded-2xl text-xs font-bold uppercase tracking-wider bg-white/10 hover:bg-white/15 border border-white/15 text-white transition-all shadow-md"
+              aria-label="Open Room Palette Specification Card"
+              className="flex items-center gap-2 px-4 py-3 min-h-[44px] rounded-2xl text-xs font-bold uppercase tracking-wider bg-white/10 hover:bg-white/15 border border-white/15 text-white transition-all shadow-md cursor-pointer"
             >
-              <FileText size={14} /> Spec Card
+              <FileText size={14} aria-hidden="true" /> Spec Card
             </button>
+            <Link
+              to="/calculator"
+              className="flex items-center gap-2 px-4 py-3 min-h-[44px] rounded-2xl text-xs font-bold uppercase tracking-wider bg-[#1a2c5b] hover:bg-[#253d7a] border border-amber-400/30 text-amber-300 transition-all shadow-md shrink-0"
+            >
+              <Calculator size={14} aria-hidden="true" /> Full Duplex Estimator
+            </Link>
             <button
               onClick={() =>
                 openWhatsApp(
@@ -227,7 +235,7 @@ export default function ShowroomPage() {
               <button
                 key={room.id}
                 onClick={() => handleRoomChange(room.id)}
-                className={`flex items-center gap-2.5 px-4 py-2.5 rounded-2xl border text-xs font-bold tracking-wide transition-all flex-shrink-0 ${
+                className={`flex items-center gap-2.5 px-4 py-2.5 min-h-[44px] rounded-2xl border text-xs font-bold tracking-wide transition-all flex-shrink-0 cursor-pointer ${
                   isSelected
                     ? 'bg-amber-500 text-black border-amber-400 shadow-lg shadow-amber-500/20 scale-[1.02]'
                     : 'bg-white/5 text-white/70 border-white/10 hover:bg-white/10 hover:text-white'

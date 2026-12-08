@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import Skeleton from './Skeleton';
-import { Palette, X, Flame, Shield, Droplet, Timer, BookOpen, AlertCircle, MessageSquare, Lock } from 'lucide-react';
+import { Palette, X, Flame, Shield, Droplet, Droplets, Wrench, Timer, BookOpen, AlertCircle, MessageSquare, Lock } from 'lucide-react';
 import ProductCard from './ProductCard';
 import SmoothImage from './SmoothImage';
 import { CAPLUX_PRODUCTS } from '../data/capluxProducts';
@@ -257,8 +257,9 @@ export default function Collections() {
         {(catalogFilter === 'all' || catalogFilter === 'caplux') && (
           <div className="mb-20">
             <div className="flex items-center justify-between mb-8 pb-3 border-b border-neutral-200">
-              <h3 className="font-serif text-2xl font-extrabold text-brand-charcoal flex items-center gap-2">
-                🛠️ CAPLUX Surface Preparation
+              <h3 className="font-serif text-2xl font-extrabold text-brand-charcoal flex items-center gap-2.5">
+                <Wrench className="w-5 h-5 text-amber-600 shrink-0" aria-hidden="true" />
+                <span>CAPLUX Surface Preparation</span>
               </h3>
 
             </div>
@@ -297,8 +298,9 @@ export default function Collections() {
         {(catalogFilter === 'all' || catalogFilter === 'micmag') && (
           <div>
             <div className="flex items-center justify-between mb-8 pb-3 border-b border-neutral-200">
-              <h3 className="font-serif text-2xl font-extrabold text-brand-charcoal flex items-center gap-2">
-                🚿 Roca Sanitary Ware & Fittings
+              <h3 className="font-serif text-2xl font-extrabold text-brand-charcoal flex items-center gap-2.5">
+                <Droplets className="w-5 h-5 text-[#1a2c5b] shrink-0" aria-hidden="true" />
+                <span>Roca Sanitary Ware &amp; Fittings</span>
               </h3>
 
             </div>
@@ -345,8 +347,9 @@ export default function Collections() {
             {/* Coating & Color Services (Section 5 page-by-page summary + Section 1a type cards) */}
             <div className="mt-16">
               <div className="flex items-center justify-between mb-8 pb-3 border-b border-neutral-200">
-                <h3 className="font-serif text-2xl font-extrabold text-brand-charcoal flex items-center gap-2">
-                  🛠️ Coating & Color Services
+                <h3 className="font-serif text-2xl font-extrabold text-brand-charcoal flex items-center gap-2.5">
+                  <Wrench className="w-5 h-5 text-amber-600 shrink-0" aria-hidden="true" />
+                  <span>Coating &amp; Color Services</span>
                 </h3>
 
               </div>

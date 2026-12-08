@@ -1,38 +1,33 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronRight, ArrowUpRight } from 'lucide-react';
+import { ChevronRight, ArrowUpRight, Calculator, Pause, Play } from 'lucide-react';
 
 const FLAGSHIP_COLORS = [
   {
     name: "Midas Touch",
     hex: "#978F2C",
-    description: "Vibrant and authentic sandtex orange tone.",
-    themeClass: "from-[#978F2C]/20 to-neutral-950/10",
+    description: "Warm antique gold-olive with heritage architectural poise.",
   },
   {
     name: "National Green",
     hex: "#1F5139",
-    description: "Deep luxury clay-tone paint.",
-    themeClass: "from-[#1F5139]/20 to-neutral-950/10",
+    description: "Deep architectural botanical green with lasting UV depth.",
   },
   {
-    name: "Coconut",
-    hex: "#534C49",
-    description: "Pure intense premium crimson.",
-    themeClass: "from-red-700/20 to-neutral-950/10",
+    name: "Bitter Chocolate",
+    hex: "#4A3B31",
+    description: "Rich espresso-earth neutral engineered for warm facades.",
   },
   {
     name: "Lagoon Blue",
     hex: "#37809C",
-    description: "Sophisticated premium sand-stone gold.",
-    themeClass: "from-amber-600/20 to-neutral-950/10",
+    description: "Coastal Mediterranean blue crafted for serene interiors.",
   },
   {
-    name: "Classic Charcoal",
-    hex: "#1C1917",
-    description: "Sleek and modern dark neutral.",
-    themeClass: "from-neutral-800/20 to-neutral-950/10",
+    name: "Lekki Red",
+    hex: "#9A3A3A",
+    description: "Heritage terracotta-red signature finish for bold feature walls.",
   }
 ];
 
@@ -55,15 +50,15 @@ const SANDTEX_SLIDES = [
 ];
 
 const MICMAG_SLIDES = [
-  { name: "Premium Interior Walls", image: "https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&q=80&w=800" },
-  { name: "Heavy-Duty Exterior Shield", image: "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&q=80&w=800" },
-  { name: "Caplux Industrial Primers", image: "https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&q=80&w=800" },
-  { name: "Custom Color Tinting", image: "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&q=80&w=800" },
-  { name: "Architectural Texture Boards", image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=800" },
-  { name: "Anti-Corrosive Metal Coatings", image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&q=80&w=800" }
+  { name: "Roca Wall Hung Water Closet", image: "./roca/roca-wall-hung-wc.jpg" },
+  { name: "Sandtex Luxury Interiors", image: "https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&q=80&w=800" },
+  { name: "Roca Vessel Ceramic Basins", image: "./roca/roca-vessel-basin.jpg" },
+  { name: "Caplux & Sandtex Systems", image: "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&q=80&w=800" },
+  { name: "Roca Semi Recessed Basins", image: "./roca/roca-semi-recessed-basin.jpg" },
+  { name: "Custom 120-Shade Tinting", image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=800" }
 ];
 
-const springTransition = { type: "spring", stiffness: 75, damping: 18, mass: 0.8 };
+const springTransition = { type: "spring" as const, stiffness: 75, damping: 18, mass: 0.8 };
 const staggerContainer = { initial: {}, animate: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } } };
 const fadeUpVariant = { initial: { opacity: 0, y: 35 }, animate: { opacity: 1, y: 0, transition: springTransition } };
 
@@ -78,25 +73,29 @@ export default function Hero() {
   // Grid Image Slideshow State
   const [slideIndex, setSlideIndex] = useState(0);
   const [isHoveringGrid, setIsHoveringGrid] = useState(false);
+  const [isPaused, setIsPaused] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
 
-  // Auto-cycle grid images
+  // Auto-cycle grid images (respects pause toggle & reduced-motion)
   useEffect(() => {
-    if (isHoveringGrid) return;
+    if (isHoveringGrid || isPaused) return;
     const interval = setInterval(() => {
       setSlideIndex((prev) => (prev + 1) % Math.max(MICMAG_SLIDES.length, SANDTEX_SLIDES.length));
     }, 4500);
     return () => clearInterval(interval);
-  }, [isHoveringGrid]);
+  }, [isHoveringGrid, isPaused]);
 
   // Background Media Transitions (Timer for images)
   useEffect(() => {
+    if (isPaused) return;
     if (currentBg.type === 'image') {
       const timer = setTimeout(() => {
         setBgIndex((prev) => (prev + 1) % HERO_BACKGROUND_MEDIA.length);
       }, 6000);
       return () => clearTimeout(timer);
     }
-  }, [bgIndex, currentBg.type]);
+  }, [bgIndex, currentBg.type, isPaused]);
 
   // Video End Transitions
   const handleVideoEnded = () => {
@@ -214,32 +213,34 @@ export default function Hero() {
 
           {/* Description with Vertical Line Accent */}
           <motion.div variants={fadeUpVariant} className="flex gap-4 items-start max-w-xl">
-            <div className="w-1 h-full min-h-[60px] bg-amber-600 shrink-0 mt-1" />
-            <p className="text-sm sm:text-base leading-relaxed text-brand-charcoal/80 font-bold drop-shadow-sm">
-              Welcome to <strong>Micmag Homes & Fittings</strong>. We supply heavy-duty, climate-proof <strong>Sandtex paints</strong> and high-integrity <strong>Caplux primers</strong> engineered for Nigeria's tropical humidity and coastal salts.
+            <div className="w-1 h-full min-h-[60px] bg-[#c9a84c] shrink-0 mt-1" />
+            <p className="text-sm sm:text-base leading-relaxed text-brand-charcoal/85 font-medium drop-shadow-sm">
+              Welcome to <strong>Micmag Homes &amp; Fittings</strong>. We supply climate-proof{' '}
+              <strong>Sandtex paints</strong>, <strong>Caplux primers</strong>, and{' '}
+              <strong>Roca sanitary ware &amp; fittings</strong> built for Nigeria's modern homes and developments.
             </p>
           </motion.div>
 
-          {/* Elegant CTAs */}
+          {/* Primary + Secondary CTAs */}
           <motion.div
             variants={fadeUpVariant}
-            className="flex flex-col sm:flex-row gap-4 sm:gap-5 w-full sm:w-auto pt-2 sm:pt-4"
+            className="flex flex-col sm:flex-row flex-wrap gap-3.5 sm:gap-4 w-full sm:w-auto pt-2 sm:pt-3"
           >
             <Link
-              to="/contact"
-              className="group relative h-12 inline-flex items-center justify-center gap-3 rounded-none bg-micmag-red text-white px-8 font-bold tracking-[0.15em] text-[11px] uppercase overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300"
+              to="/calculator"
+              className="group relative min-h-[48px] inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#0d1629] hover:bg-[#1a2c5b] text-white px-7 font-bold tracking-[0.12em] text-[11px] uppercase shadow-lg hover:shadow-xl border border-amber-500/30 transition-all duration-300"
             >
-              <span className="relative z-10 flex items-center gap-2">
-                Book Consultation <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-              </span>
-              <div className="absolute inset-0 bg-[#a32222] scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-300 ease-out" />
+              <Calculator className="w-4 h-4 text-amber-400" aria-hidden="true" />
+              <span>Free Paint &amp; Roca Estimator</span>
+              <ArrowUpRight className="w-4 h-4 text-amber-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />
             </Link>
 
             <Link
               to="/collections"
-              className="group h-12 inline-flex items-center justify-center gap-2 px-6 font-bold tracking-[0.15em] text-[11px] uppercase text-brand-charcoal border-b-2 border-brand-charcoal hover:border-brand-charcoal transition-colors duration-300 bg-white/20 backdrop-blur-sm"
+              className="group min-h-[48px] inline-flex items-center justify-center gap-2 px-6 rounded-xl font-bold tracking-[0.12em] text-[11px] uppercase text-brand-charcoal border border-neutral-300 hover:border-[#0d1629] transition-colors duration-300 bg-white/80 backdrop-blur-sm shadow-xs"
             >
-              View Catalogue <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <span>View Catalogue</span>
+              <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
             </Link>
           </motion.div>
         </motion.div>
@@ -313,24 +314,38 @@ export default function Hero() {
         transition={{ delay: 0.6, duration: 0.8 }}
         className="absolute bottom-0 left-0 w-full bg-white/80 backdrop-blur-md border-t border-neutral-200 py-4 px-5 md:px-[5%] z-20 flex flex-col md:flex-row items-center justify-between gap-4"
       >
-        <div className="text-[10px] font-bold uppercase tracking-widest text-brand-charcoal/60 flex items-center gap-2">
-          <span>Signature Palettes</span>
-          <div className="w-8 h-px bg-brand-charcoal/20" />
+        <div className="flex items-center gap-2 w-full md:w-auto justify-between">
+          <div className="text-[10px] font-bold uppercase tracking-widest text-brand-charcoal/70 flex items-center gap-2">
+            <span>Signature Sandtex Shades</span>
+            <div className="w-8 h-px bg-brand-charcoal/20" />
+          </div>
+          <button
+            type="button"
+            onClick={() => setIsPaused((p) => !p)}
+            aria-label={isPaused ? 'Play hero showcase slideshow' : 'Pause hero showcase slideshow'}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-neutral-200 bg-white text-[10px] font-bold uppercase tracking-wider text-neutral-700 hover:border-neutral-400 cursor-pointer shrink-0"
+          >
+            {isPaused ? <Play className="w-3 h-3" aria-hidden="true" /> : <Pause className="w-3 h-3" aria-hidden="true" />}
+            <span>{isPaused ? 'Play' : 'Pause'}</span>
+          </button>
         </div>
 
-        <div className="flex gap-3 overflow-x-auto no-scrollbar max-w-full pb-2 md:pb-0">
+        <div className="flex gap-2.5 overflow-x-auto no-scrollbar max-w-full pb-1 md:pb-0">
           {FLAGSHIP_COLORS.map((color) => (
             <button
               key={color.name}
+              type="button"
               onMouseEnter={() => setActiveColor(color)}
               onMouseLeave={() => setActiveColor(null)}
-              className="group relative flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-neutral-200 shadow-sm hover:shadow-md transition-all shrink-0 cursor-pointer"
+              onClick={() => setActiveColor((prev) => (prev?.name === color.name ? null : color))}
+              title={color.description}
+              className="group relative flex items-center gap-2 px-3 py-2 min-h-[36px] rounded-full bg-white border border-neutral-200 shadow-xs hover:shadow-md hover:border-amber-500/50 transition-all shrink-0 cursor-pointer"
             >
               <span
                 className="w-4 h-4 rounded-full shadow-inner border border-black/10 transition-transform group-hover:scale-110"
                 style={{ backgroundColor: color.hex }}
               />
-              <span className="text-[10px] font-medium text-brand-charcoal group-hover:text-black transition-colors">
+              <span className="text-[11px] font-semibold text-brand-charcoal group-hover:text-black transition-colors">
                 {color.name}
               </span>
             </button>
