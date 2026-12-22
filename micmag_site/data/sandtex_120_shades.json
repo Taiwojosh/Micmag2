@@ -1,0 +1,1860 @@
+{
+  "brand": "Sandtex Paints (CAP Plc)",
+  "source": "Official Sandtex Colour Chart PDF",
+  "tintingNote": "Custom automated tinting of 120+ shades available at MicMag Oworonshoki Tinting Centre; finished screen colours vary slightly from actual painted surfaces.",
+  "families": [
+    {
+      "key": "blues",
+      "label": "Blues",
+      "prefix": "BL",
+      "count": 20
+    },
+    {
+      "key": "greens",
+      "label": "Greens",
+      "prefix": "GR",
+      "count": 20
+    },
+    {
+      "key": "neutrals",
+      "label": "Neutral",
+      "prefix": "NT",
+      "count": 20
+    },
+    {
+      "key": "oranges",
+      "label": "Oranges",
+      "prefix": "OR",
+      "count": 20
+    },
+    {
+      "key": "reds",
+      "label": "Reds",
+      "prefix": "RD",
+      "count": 20
+    },
+    {
+      "key": "yellows",
+      "label": "Yellows",
+      "prefix": "YL",
+      "count": 20
+    }
+  ],
+  "total": 120,
+  "shades": [
+    {
+      "code": "STX-BL01",
+      "name": "Bloomy Aster",
+      "family": "blues",
+      "familyLabel": "Blues",
+      "hex": "#d5e3ea",
+      "rgb": [
+        213,
+        227,
+        234
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-BL02",
+      "name": "Navy Blue",
+      "family": "blues",
+      "familyLabel": "Blues",
+      "hex": "#032b47",
+      "rgb": [
+        3,
+        43,
+        71
+      ],
+      "light": false,
+      "popular": true,
+      "aliases": []
+    },
+    {
+      "code": "STX-BL03",
+      "name": "Mountain Air",
+      "family": "blues",
+      "familyLabel": "Blues",
+      "hex": "#ecf4db",
+      "rgb": [
+        236,
+        244,
+        219
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-BL04",
+      "name": "Solent Blue",
+      "family": "blues",
+      "familyLabel": "Blues",
+      "hex": "#375865",
+      "rgb": [
+        55,
+        88,
+        101
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-BL05",
+      "name": "Nursery Blue",
+      "family": "blues",
+      "familyLabel": "Blues",
+      "hex": "#659ea3",
+      "rgb": [
+        101,
+        158,
+        163
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-BL06",
+      "name": "Brillant Blue",
+      "family": "blues",
+      "familyLabel": "Blues",
+      "hex": "#006d90",
+      "rgb": [
+        0,
+        109,
+        144
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": [
+        "Brilliant Blue"
+      ]
+    },
+    {
+      "code": "STX-BL07",
+      "name": "Lagoon Blue",
+      "family": "blues",
+      "familyLabel": "Blues",
+      "hex": "#2796ad",
+      "rgb": [
+        39,
+        150,
+        173
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-BL08",
+      "name": "Cold Morn",
+      "family": "blues",
+      "familyLabel": "Blues",
+      "hex": "#d6d7d9",
+      "rgb": [
+        214,
+        215,
+        217
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-BL09",
+      "name": "Azure Blue",
+      "family": "blues",
+      "familyLabel": "Blues",
+      "hex": "#003050",
+      "rgb": [
+        0,
+        48,
+        80
+      ],
+      "light": false,
+      "popular": true,
+      "aliases": []
+    },
+    {
+      "code": "STX-BL10",
+      "name": "Skandinavian Sky",
+      "family": "blues",
+      "familyLabel": "Blues",
+      "hex": "#96b5c6",
+      "rgb": [
+        150,
+        181,
+        198
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": [
+        "Scandinavian Sky"
+      ]
+    },
+    {
+      "code": "STX-BL11",
+      "name": "Mist Blue",
+      "family": "blues",
+      "familyLabel": "Blues",
+      "hex": "#d0dec7",
+      "rgb": [
+        208,
+        222,
+        199
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-BL12",
+      "name": "Water Front Blue",
+      "family": "blues",
+      "familyLabel": "Blues",
+      "hex": "#bbd7d7",
+      "rgb": [
+        187,
+        215,
+        215
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": [
+        "Waterfront Blue"
+      ]
+    },
+    {
+      "code": "STX-BL13",
+      "name": "Light Blue",
+      "family": "blues",
+      "familyLabel": "Blues",
+      "hex": "#aec8bb",
+      "rgb": [
+        174,
+        200,
+        187
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-BL14",
+      "name": "Flattery",
+      "family": "blues",
+      "familyLabel": "Blues",
+      "hex": "#5e8dab",
+      "rgb": [
+        94,
+        141,
+        171
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-BL15",
+      "name": "Skye Blue",
+      "family": "blues",
+      "familyLabel": "Blues",
+      "hex": "#84a699",
+      "rgb": [
+        132,
+        166,
+        153
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-BL16",
+      "name": "Opera Blue",
+      "family": "blues",
+      "familyLabel": "Blues",
+      "hex": "#bdcfcf",
+      "rgb": [
+        189,
+        207,
+        207
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-BL17",
+      "name": "Babbling Brook",
+      "family": "blues",
+      "familyLabel": "Blues",
+      "hex": "#afcfce",
+      "rgb": [
+        175,
+        207,
+        206
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-BL18",
+      "name": "Pacific Blue",
+      "family": "blues",
+      "familyLabel": "Blues",
+      "hex": "#538798",
+      "rgb": [
+        83,
+        135,
+        152
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-BL19",
+      "name": "Ocean Wave",
+      "family": "blues",
+      "familyLabel": "Blues",
+      "hex": "#a3bdc6",
+      "rgb": [
+        163,
+        189,
+        198
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-BL20",
+      "name": "Blue Blood",
+      "family": "blues",
+      "familyLabel": "Blues",
+      "hex": "#1c7aa6",
+      "rgb": [
+        28,
+        122,
+        166
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-GR01",
+      "name": "Aspen Whispers",
+      "family": "greens",
+      "familyLabel": "Greens",
+      "hex": "#edf0c4",
+      "rgb": [
+        237,
+        240,
+        196
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-GR02",
+      "name": "Casuarina Lovat",
+      "family": "greens",
+      "familyLabel": "Greens",
+      "hex": "#5f6756",
+      "rgb": [
+        95,
+        103,
+        86
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-GR03",
+      "name": "Icy Wind",
+      "family": "greens",
+      "familyLabel": "Greens",
+      "hex": "#f0f5d5",
+      "rgb": [
+        240,
+        245,
+        213
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-GR04",
+      "name": "Tropic Green",
+      "family": "greens",
+      "familyLabel": "Greens",
+      "hex": "#a2ca68",
+      "rgb": [
+        162,
+        202,
+        104
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-GR05",
+      "name": "Leaf Green",
+      "family": "greens",
+      "familyLabel": "Greens",
+      "hex": "#71865a",
+      "rgb": [
+        113,
+        134,
+        90
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-GR06",
+      "name": "Spring Leaf",
+      "family": "greens",
+      "familyLabel": "Greens",
+      "hex": "#c0da76",
+      "rgb": [
+        192,
+        218,
+        118
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-GR07",
+      "name": "Spray Green",
+      "family": "greens",
+      "familyLabel": "Greens",
+      "hex": "#b7ac91",
+      "rgb": [
+        183,
+        172,
+        145
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-GR08",
+      "name": "Placid View",
+      "family": "greens",
+      "familyLabel": "Greens",
+      "hex": "#d8e698",
+      "rgb": [
+        216,
+        230,
+        152
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-GR09",
+      "name": "Lovat Green",
+      "family": "greens",
+      "familyLabel": "Greens",
+      "hex": "#8c8f70",
+      "rgb": [
+        140,
+        143,
+        112
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-GR10",
+      "name": "Lime Spray",
+      "family": "greens",
+      "familyLabel": "Greens",
+      "hex": "#f7f7cb",
+      "rgb": [
+        247,
+        247,
+        203
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-GR11",
+      "name": "National Green",
+      "family": "greens",
+      "familyLabel": "Greens",
+      "hex": "#0d5e3c",
+      "rgb": [
+        13,
+        94,
+        60
+      ],
+      "light": false,
+      "popular": true,
+      "aliases": []
+    },
+    {
+      "code": "STX-GR12",
+      "name": "Citron",
+      "family": "greens",
+      "familyLabel": "Greens",
+      "hex": "#f5f5ba",
+      "rgb": [
+        245,
+        245,
+        186
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-GR13",
+      "name": "Peppermint",
+      "family": "greens",
+      "familyLabel": "Greens",
+      "hex": "#d4e9c9",
+      "rgb": [
+        212,
+        233,
+        201
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-GR14",
+      "name": "Water Green",
+      "family": "greens",
+      "familyLabel": "Greens",
+      "hex": "#e3eec3",
+      "rgb": [
+        227,
+        238,
+        195
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-GR15",
+      "name": "Sea Holy",
+      "family": "greens",
+      "familyLabel": "Greens",
+      "hex": "#f7f7ce",
+      "rgb": [
+        247,
+        247,
+        206
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": [
+        "Sea Holly"
+      ]
+    },
+    {
+      "code": "STX-GR16",
+      "name": "Whimsical",
+      "family": "greens",
+      "familyLabel": "Greens",
+      "hex": "#a9d382",
+      "rgb": [
+        169,
+        211,
+        130
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-GR17",
+      "name": "Olive Drab",
+      "family": "greens",
+      "familyLabel": "Greens",
+      "hex": "#404540",
+      "rgb": [
+        64,
+        69,
+        64
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-GR18",
+      "name": "Luiere",
+      "family": "greens",
+      "familyLabel": "Greens",
+      "hex": "#c1de9d",
+      "rgb": [
+        193,
+        222,
+        157
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-GR19",
+      "name": "Chartreuse",
+      "family": "greens",
+      "familyLabel": "Greens",
+      "hex": "#65b459",
+      "rgb": [
+        101,
+        180,
+        89
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-GR20",
+      "name": "Meadow Brook",
+      "family": "greens",
+      "familyLabel": "Greens",
+      "hex": "#d9e7a6",
+      "rgb": [
+        217,
+        231,
+        166
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-NT01",
+      "name": "Off White",
+      "family": "neutrals",
+      "familyLabel": "Neutral",
+      "hex": "#e2cbaa",
+      "rgb": [
+        226,
+        203,
+        170
+      ],
+      "light": true,
+      "popular": true,
+      "aliases": []
+    },
+    {
+      "code": "STX-NT02",
+      "name": "Sierra",
+      "family": "neutrals",
+      "familyLabel": "Neutral",
+      "hex": "#8b7c75",
+      "rgb": [
+        139,
+        124,
+        117
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-NT03",
+      "name": "Calabash",
+      "family": "neutrals",
+      "familyLabel": "Neutral",
+      "hex": "#d1af94",
+      "rgb": [
+        209,
+        175,
+        148
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-NT04",
+      "name": "Hazel Brown",
+      "family": "neutrals",
+      "familyLabel": "Neutral",
+      "hex": "#b08e73",
+      "rgb": [
+        176,
+        142,
+        115
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-NT05",
+      "name": "Silver Grey",
+      "family": "neutrals",
+      "familyLabel": "Neutral",
+      "hex": "#b6a79b",
+      "rgb": [
+        182,
+        167,
+        155
+      ],
+      "light": true,
+      "popular": true,
+      "aliases": []
+    },
+    {
+      "code": "STX-NT06",
+      "name": "Dark Grey",
+      "family": "neutrals",
+      "familyLabel": "Neutral",
+      "hex": "#4a5658",
+      "rgb": [
+        74,
+        86,
+        88
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-NT07",
+      "name": "Symphony",
+      "family": "neutrals",
+      "familyLabel": "Neutral",
+      "hex": "#e1c1a8",
+      "rgb": [
+        225,
+        193,
+        168
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-NT08",
+      "name": "Bone White",
+      "family": "neutrals",
+      "familyLabel": "Neutral",
+      "hex": "#fffdec",
+      "rgb": [
+        255,
+        253,
+        236
+      ],
+      "light": true,
+      "popular": true,
+      "aliases": []
+    },
+    {
+      "code": "STX-NT09",
+      "name": "Pale Mushroom",
+      "family": "neutrals",
+      "familyLabel": "Neutral",
+      "hex": "#dcb99e",
+      "rgb": [
+        220,
+        185,
+        158
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-NT10",
+      "name": "Dark Mushroom",
+      "family": "neutrals",
+      "familyLabel": "Neutral",
+      "hex": "#514a45",
+      "rgb": [
+        81,
+        74,
+        69
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-NT11",
+      "name": "Dove Grey",
+      "family": "neutrals",
+      "familyLabel": "Neutral",
+      "hex": "#9b9691",
+      "rgb": [
+        155,
+        150,
+        145
+      ],
+      "light": false,
+      "popular": true,
+      "aliases": []
+    },
+    {
+      "code": "STX-NT12",
+      "name": "Bitter Chocolate",
+      "family": "neutrals",
+      "familyLabel": "Neutral",
+      "hex": "#281d18",
+      "rgb": [
+        40,
+        29,
+        24
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-NT13",
+      "name": "Midstone",
+      "family": "neutrals",
+      "familyLabel": "Neutral",
+      "hex": "#9b886e",
+      "rgb": [
+        155,
+        136,
+        110
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-NT14",
+      "name": "Coconut",
+      "family": "neutrals",
+      "familyLabel": "Neutral",
+      "hex": "#635149",
+      "rgb": [
+        99,
+        81,
+        73
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-NT15",
+      "name": "Stone Grey",
+      "family": "neutrals",
+      "familyLabel": "Neutral",
+      "hex": "#786e63",
+      "rgb": [
+        120,
+        110,
+        99
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-NT16",
+      "name": "Silver Lining",
+      "family": "neutrals",
+      "familyLabel": "Neutral",
+      "hex": "#d0cac0",
+      "rgb": [
+        208,
+        202,
+        192
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-NT17",
+      "name": "Mid Grey",
+      "family": "neutrals",
+      "familyLabel": "Neutral",
+      "hex": "#646968",
+      "rgb": [
+        100,
+        105,
+        104
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-NT18",
+      "name": "Flake Grey",
+      "family": "neutrals",
+      "familyLabel": "Neutral",
+      "hex": "#c4b9ab",
+      "rgb": [
+        196,
+        185,
+        171
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-NT19",
+      "name": "Pale Grey",
+      "family": "neutrals",
+      "familyLabel": "Neutral",
+      "hex": "#948e8a",
+      "rgb": [
+        148,
+        142,
+        138
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-NT20",
+      "name": "Cloud Burst",
+      "family": "neutrals",
+      "familyLabel": "Neutral",
+      "hex": "#bfc3bc",
+      "rgb": [
+        191,
+        195,
+        188
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-OR01",
+      "name": "Rose Dawn",
+      "family": "oranges",
+      "familyLabel": "Oranges",
+      "hex": "#fef3d2",
+      "rgb": [
+        254,
+        243,
+        210
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-OR02",
+      "name": "Honey Locust",
+      "family": "oranges",
+      "familyLabel": "Oranges",
+      "hex": "#fbba84",
+      "rgb": [
+        251,
+        186,
+        132
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-OR03",
+      "name": "Table Linen",
+      "family": "oranges",
+      "familyLabel": "Oranges",
+      "hex": "#fee7c2",
+      "rgb": [
+        254,
+        231,
+        194
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-OR04",
+      "name": "Orange Crush",
+      "family": "oranges",
+      "familyLabel": "Oranges",
+      "hex": "#e04a27",
+      "rgb": [
+        224,
+        74,
+        39
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-OR05",
+      "name": "Beige",
+      "family": "oranges",
+      "familyLabel": "Oranges",
+      "hex": "#c6a98d",
+      "rgb": [
+        198,
+        169,
+        141
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-OR06",
+      "name": "Hot Toddy",
+      "family": "oranges",
+      "familyLabel": "Oranges",
+      "hex": "#f89e60",
+      "rgb": [
+        248,
+        158,
+        96
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-OR07",
+      "name": "Cameo",
+      "family": "oranges",
+      "familyLabel": "Oranges",
+      "hex": "#cda781",
+      "rgb": [
+        205,
+        167,
+        129
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-OR08",
+      "name": "Spiced Peach",
+      "family": "oranges",
+      "familyLabel": "Oranges",
+      "hex": "#f9af8a",
+      "rgb": [
+        249,
+        175,
+        138
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-OR09",
+      "name": "Cream 3040",
+      "family": "oranges",
+      "familyLabel": "Oranges",
+      "hex": "#fdd3a1",
+      "rgb": [
+        253,
+        211,
+        161
+      ],
+      "light": true,
+      "popular": true,
+      "aliases": []
+    },
+    {
+      "code": "STX-OR10",
+      "name": "Apple Blossom",
+      "family": "oranges",
+      "familyLabel": "Oranges",
+      "hex": "#edbba0",
+      "rgb": [
+        237,
+        187,
+        160
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-OR11",
+      "name": "Peach",
+      "family": "oranges",
+      "familyLabel": "Oranges",
+      "hex": "#f6bd93",
+      "rgb": [
+        246,
+        189,
+        147
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-OR12",
+      "name": "Lemon Chiffon",
+      "family": "oranges",
+      "familyLabel": "Oranges",
+      "hex": "#fff0b2",
+      "rgb": [
+        255,
+        240,
+        178
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-OR13",
+      "name": "Rich Cream",
+      "family": "oranges",
+      "familyLabel": "Oranges",
+      "hex": "#e4b781",
+      "rgb": [
+        228,
+        183,
+        129
+      ],
+      "light": true,
+      "popular": true,
+      "aliases": []
+    },
+    {
+      "code": "STX-OR14",
+      "name": "Sugar Cookie",
+      "family": "oranges",
+      "familyLabel": "Oranges",
+      "hex": "#fee9be",
+      "rgb": [
+        254,
+        233,
+        190
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-OR15",
+      "name": "Light Cream",
+      "family": "oranges",
+      "familyLabel": "Oranges",
+      "hex": "#d5b395",
+      "rgb": [
+        213,
+        179,
+        149
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-OR16",
+      "name": "Titian Gold",
+      "family": "oranges",
+      "familyLabel": "Oranges",
+      "hex": "#f9d58e",
+      "rgb": [
+        249,
+        213,
+        142
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-OR17",
+      "name": "Orange",
+      "family": "oranges",
+      "familyLabel": "Oranges",
+      "hex": "#f7944b",
+      "rgb": [
+        247,
+        148,
+        75
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-OR18",
+      "name": "Butterfly",
+      "family": "oranges",
+      "familyLabel": "Oranges",
+      "hex": "#e4b847",
+      "rgb": [
+        228,
+        184,
+        71
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-OR19",
+      "name": "Fruit Basket",
+      "family": "oranges",
+      "familyLabel": "Oranges",
+      "hex": "#f89b6a",
+      "rgb": [
+        248,
+        155,
+        106
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-OR20",
+      "name": "Shiloh",
+      "family": "oranges",
+      "familyLabel": "Oranges",
+      "hex": "#f5994a",
+      "rgb": [
+        245,
+        153,
+        74
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-RD01",
+      "name": "Dusky Pink",
+      "family": "reds",
+      "familyLabel": "Reds",
+      "hex": "#c79689",
+      "rgb": [
+        199,
+        150,
+        137
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-RD02",
+      "name": "Rich Brown",
+      "family": "reds",
+      "familyLabel": "Reds",
+      "hex": "#93593d",
+      "rgb": [
+        147,
+        89,
+        61
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-RD03",
+      "name": "Magnolia",
+      "family": "reds",
+      "familyLabel": "Reds",
+      "hex": "#fdd5af",
+      "rgb": [
+        253,
+        213,
+        175
+      ],
+      "light": true,
+      "popular": true,
+      "aliases": []
+    },
+    {
+      "code": "STX-RD04",
+      "name": "Minium",
+      "family": "reds",
+      "familyLabel": "Reds",
+      "hex": "#d16a48",
+      "rgb": [
+        209,
+        106,
+        72
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-RD05",
+      "name": "Lilac",
+      "family": "reds",
+      "familyLabel": "Reds",
+      "hex": "#c8bfbe",
+      "rgb": [
+        200,
+        191,
+        190
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-RD06",
+      "name": "Estrucan Red",
+      "family": "reds",
+      "familyLabel": "Reds",
+      "hex": "#7a4034",
+      "rgb": [
+        122,
+        64,
+        52
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": [
+        "Etruscan Red"
+      ]
+    },
+    {
+      "code": "STX-RD07",
+      "name": "Cinnabar",
+      "family": "reds",
+      "familyLabel": "Reds",
+      "hex": "#a94743",
+      "rgb": [
+        169,
+        71,
+        67
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-RD08",
+      "name": "Coke Red",
+      "family": "reds",
+      "familyLabel": "Reds",
+      "hex": "#490000",
+      "rgb": [
+        73,
+        0,
+        0
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-RD09",
+      "name": "Pale Vermillion",
+      "family": "reds",
+      "familyLabel": "Reds",
+      "hex": "#cb796e",
+      "rgb": [
+        203,
+        121,
+        110
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": [
+        "Pale Vermilion"
+      ]
+    },
+    {
+      "code": "STX-RD10",
+      "name": "Rose",
+      "family": "reds",
+      "familyLabel": "Reds",
+      "hex": "#dc977b",
+      "rgb": [
+        220,
+        151,
+        123
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-RD11",
+      "name": "Russet",
+      "family": "reds",
+      "familyLabel": "Reds",
+      "hex": "#a16b58",
+      "rgb": [
+        161,
+        107,
+        88
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-RD12",
+      "name": "Isabella",
+      "family": "reds",
+      "familyLabel": "Reds",
+      "hex": "#f0d9ce",
+      "rgb": [
+        240,
+        217,
+        206
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-RD13",
+      "name": "Sienna",
+      "family": "reds",
+      "familyLabel": "Reds",
+      "hex": "#a37753",
+      "rgb": [
+        163,
+        119,
+        83
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-RD14",
+      "name": "Cinnamon Spice",
+      "family": "reds",
+      "familyLabel": "Reds",
+      "hex": "#a55038",
+      "rgb": [
+        165,
+        80,
+        56
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-RD15",
+      "name": "Opriment",
+      "family": "reds",
+      "familyLabel": "Reds",
+      "hex": "#bb8b4b",
+      "rgb": [
+        187,
+        139,
+        75
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": [
+        "Orpiment"
+      ]
+    },
+    {
+      "code": "STX-RD16",
+      "name": "Strawberry",
+      "family": "reds",
+      "familyLabel": "Reds",
+      "hex": "#f7a498",
+      "rgb": [
+        247,
+        164,
+        152
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-RD17",
+      "name": "Bamboo",
+      "family": "reds",
+      "familyLabel": "Reds",
+      "hex": "#c28d65",
+      "rgb": [
+        194,
+        141,
+        101
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-RD18",
+      "name": "Reef Red",
+      "family": "reds",
+      "familyLabel": "Reds",
+      "hex": "#7d342f",
+      "rgb": [
+        125,
+        52,
+        47
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-RD19",
+      "name": "Lekki Red",
+      "family": "reds",
+      "familyLabel": "Reds",
+      "hex": "#c62a32",
+      "rgb": [
+        198,
+        42,
+        50
+      ],
+      "light": false,
+      "popular": true,
+      "aliases": []
+    },
+    {
+      "code": "STX-RD20",
+      "name": "Coral",
+      "family": "reds",
+      "familyLabel": "Reds",
+      "hex": "#da6a59",
+      "rgb": [
+        218,
+        106,
+        89
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-YL01",
+      "name": "Apple White",
+      "family": "yellows",
+      "familyLabel": "Yellows",
+      "hex": "#fef2c2",
+      "rgb": [
+        254,
+        242,
+        194
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-YL02",
+      "name": "Trade Yellow",
+      "family": "yellows",
+      "familyLabel": "Yellows",
+      "hex": "#ffd23c",
+      "rgb": [
+        255,
+        210,
+        60
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-YL03",
+      "name": "Jasmine White",
+      "family": "yellows",
+      "familyLabel": "Yellows",
+      "hex": "#fef1d3",
+      "rgb": [
+        254,
+        241,
+        211
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-YL04",
+      "name": "Soft Yellow",
+      "family": "yellows",
+      "familyLabel": "Yellows",
+      "hex": "#ffeeb9",
+      "rgb": [
+        255,
+        238,
+        185
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-YL05",
+      "name": "Warm Sun",
+      "family": "yellows",
+      "familyLabel": "Yellows",
+      "hex": "#fee6b5",
+      "rgb": [
+        254,
+        230,
+        181
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-YL06",
+      "name": "Primrose",
+      "family": "yellows",
+      "familyLabel": "Yellows",
+      "hex": "#ffe497",
+      "rgb": [
+        255,
+        228,
+        151
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-YL07",
+      "name": "Yellow Rose",
+      "family": "yellows",
+      "familyLabel": "Yellows",
+      "hex": "#ffd841",
+      "rgb": [
+        255,
+        216,
+        65
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-YL08",
+      "name": "Espana",
+      "family": "yellows",
+      "familyLabel": "Yellows",
+      "hex": "#fed28d",
+      "rgb": [
+        254,
+        210,
+        141
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-YL09",
+      "name": "Barley",
+      "family": "yellows",
+      "familyLabel": "Yellows",
+      "hex": "#f8c281",
+      "rgb": [
+        248,
+        194,
+        129
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-YL10",
+      "name": "Pale Daffodil",
+      "family": "yellows",
+      "familyLabel": "Yellows",
+      "hex": "#fed587",
+      "rgb": [
+        254,
+        213,
+        135
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-YL11",
+      "name": "Sun Yellow",
+      "family": "yellows",
+      "familyLabel": "Yellows",
+      "hex": "#eabb7b",
+      "rgb": [
+        234,
+        187,
+        123
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-YL12",
+      "name": "Lantern Glow",
+      "family": "yellows",
+      "familyLabel": "Yellows",
+      "hex": "#fad46c",
+      "rgb": [
+        250,
+        212,
+        108
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-YL13",
+      "name": "Mustard Maize",
+      "family": "yellows",
+      "familyLabel": "Yellows",
+      "hex": "#847557",
+      "rgb": [
+        132,
+        117,
+        87
+      ],
+      "light": false,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-YL14",
+      "name": "Candle Light",
+      "family": "yellows",
+      "familyLabel": "Yellows",
+      "hex": "#fec752",
+      "rgb": [
+        254,
+        199,
+        82
+      ],
+      "light": true,
+      "popular": true,
+      "aliases": []
+    },
+    {
+      "code": "STX-YL15",
+      "name": "Golden Yellow",
+      "family": "yellows",
+      "familyLabel": "Yellows",
+      "hex": "#fbb12e",
+      "rgb": [
+        251,
+        177,
+        46
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-YL16",
+      "name": "Heirloom",
+      "family": "yellows",
+      "familyLabel": "Yellows",
+      "hex": "#f1d090",
+      "rgb": [
+        241,
+        208,
+        144
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-YL17",
+      "name": "Gentle Yellow",
+      "family": "yellows",
+      "familyLabel": "Yellows",
+      "hex": "#feeec4",
+      "rgb": [
+        254,
+        238,
+        196
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-YL18",
+      "name": "Midas Touch",
+      "family": "yellows",
+      "familyLabel": "Yellows",
+      "hex": "#e2bf4d",
+      "rgb": [
+        226,
+        191,
+        77
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-YL19",
+      "name": "Butter Milk",
+      "family": "yellows",
+      "familyLabel": "Yellows",
+      "hex": "#fee6b5",
+      "rgb": [
+        254,
+        230,
+        181
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    },
+    {
+      "code": "STX-YL20",
+      "name": "Constant",
+      "family": "yellows",
+      "familyLabel": "Yellows",
+      "hex": "#ecda9a",
+      "rgb": [
+        236,
+        218,
+        154
+      ],
+      "light": true,
+      "popular": false,
+      "aliases": []
+    }
+  ]
+}

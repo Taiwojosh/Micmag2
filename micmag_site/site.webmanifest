@@ -1,0 +1,22 @@
+{
+  "name": "MicMag Homes & Fittings",
+  "short_name": "MicMag",
+  "description": "Official CAP Plc Dealer • Roca Sanitary Ware • 7 Lagos Showrooms",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#08142b",
+  "background_color": "#070b14",
+  "icons": [
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

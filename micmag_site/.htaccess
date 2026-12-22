@@ -1,0 +1,37 @@
+# MicMag Homes & Fittings — Production Apache / cPanel Rules
+RewriteEngine On
+DirectorySlash On
+
+# Force HTTPS and www.micmaghomes.com canonical host in production
+RewriteCond %{HTTP_HOST} ^(?:www\.)?micmaghomes\.com$ [NC]
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^micmaghomes\.com$ [NC]
+RewriteRule ^ https://www.micmaghomes.com%{REQUEST_URI} [R=301,L]
+
+# Legacy blog & article redirects
+RewriteRule ^blog/?$ https://www.micmaghomes.com/sandtex/guides/ [R=301,L]
+RewriteRule ^blog/(.+)$ https://www.micmaghomes.com/sandtex/guides/ [R=301,L]
+RewriteRule ^products/?$ https://www.micmaghomes.com/#catalog [R=301,L]
+RewriteRule ^collections/?$ https://www.micmaghomes.com/#catalog [R=301,L]
+RewriteRule ^showroom/?$ https://www.micmaghomes.com/sandtex/colours/ [R=301,L]
+RewriteRule ^calculator/?$ https://www.micmaghomes.com/sandtex/calculator/ [R=301,L]
+RewriteRule ^specifications/?$ https://www.micmaghomes.com/sandtex/ [R=301,L]
+RewriteRule ^contact/?$ https://www.micmaghomes.com/#contact [R=301,L]
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(css|js|webp|png|jpg|jpeg|mp4|woff2)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml application/xml
+</IfModule>
