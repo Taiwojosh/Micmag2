@@ -71,7 +71,7 @@
       "sub2": "Inspected live across our showrooms.",
       "img": "assets/hero/slide2_roca.webp",
       "beforeImg": "assets/hero/slide2_before.webp",
-      "alt": "Roca wall-hung water closet, countertop basin and brass mixer studio plate",
+      "alt": "Roca wall-hung water closet, countertop basin and basin mixer studio plate",
       "quoteSku": "roca-wall-hung-wc",
       "exploreHref": "roca/",
       "video": "assets/hero/slide2.mp4",
@@ -581,6 +581,7 @@
     },
     {
       "id": "roca-wall-hung-wc",
+      "slug": "wall-hung-wc",
       "name": "Wall Hung Water Closet",
       "category": "roca",
       "catLabel": "Roca Sanitary Ware",
@@ -601,6 +602,7 @@
     },
     {
       "id": "roca-concealed-cistern",
+      "slug": "concealed-cistern",
       "name": "Concealed Cistern & Flush Plate",
       "category": "roca",
       "catLabel": "Roca Sanitary Ware",
@@ -621,6 +623,7 @@
     },
     {
       "id": "roca-close-coupled-wc",
+      "slug": "close-coupled-wc",
       "name": "Close Coupled WC",
       "category": "roca",
       "catLabel": "Roca Sanitary Ware",
@@ -641,6 +644,7 @@
     },
     {
       "id": "roca-pedestal-basin",
+      "slug": "pedestal-basin",
       "name": "Pedestal Basin",
       "category": "roca",
       "catLabel": "Roca Washbasins",
@@ -661,6 +665,7 @@
     },
     {
       "id": "roca-countertop-basin",
+      "slug": "countertop-basin",
       "name": "Counter Top Basin",
       "category": "roca",
       "catLabel": "Roca Washbasins",
@@ -681,6 +686,7 @@
     },
     {
       "id": "roca-vessel-basin",
+      "slug": "vessel-basin",
       "name": "Vessel Basin",
       "category": "roca",
       "catLabel": "Roca Washbasins",
@@ -700,6 +706,7 @@
     },
     {
       "id": "roca-inset-basin",
+      "slug": "inset-basin",
       "name": "Inset Basin",
       "category": "roca",
       "catLabel": "Roca Washbasins",
@@ -719,6 +726,7 @@
     },
     {
       "id": "roca-semi-recessed-basin",
+      "slug": "semi-recessed-basin",
       "name": "Semi Recessed Basin",
       "category": "roca",
       "catLabel": "Roca Washbasins",
@@ -738,10 +746,11 @@
     },
     {
       "id": "roca-taps-mixers",
+      "slug": "taps-mixers",
       "name": "Taps & Mixers",
       "category": "roca",
-      "catLabel": "Roca Brassware",
-      "role": "Roca Brassware • Smooth Control",
+      "catLabel": "Roca Taps & Mixers",
+      "role": "Roca Taps & Mixers • Smooth Control",
       "img": "assets/products/roca-09-taps-mixers.webp",
       "fitMode": "contain",
       "lightBg": true,
@@ -750,13 +759,14 @@
       "summary": "Precision single-lever basin mixers, shower columns, and wall mixers built for smooth daily control.",
       "chips": ["Basin Mixers", "Shower Columns"],
       "tds": {
-        "Category": "Roca Brassware (Curated Lagos Showroom Supply)",
+        "Category": "Roca Taps & Mixers (Curated Lagos Showroom Supply)",
         "Verified Features": "Single-lever basin mixers, shower columns, and wall mixers engineered for smooth daily operation.",
         "Availability": "Confirm available mixer finishes via WhatsApp (+234 705 294 0445)."
       }
     },
     {
       "id": "roca-accessories",
+      "slug": "accessories",
       "name": "Accessories",
       "category": "roca",
       "catLabel": "Roca Hardware",

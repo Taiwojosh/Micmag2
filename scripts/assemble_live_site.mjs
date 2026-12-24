@@ -60,6 +60,8 @@ const requiredOutputs = [
   'sandtex/index.html',
   'sandtex/colours/index.html',
   'roca/index.html',
+  'roca/wall-hung-wc/index.html',
+  'assets/fonts/archivo.woff2',
   'privacy/index.html',
   '404.html',
   'company-profile.html',

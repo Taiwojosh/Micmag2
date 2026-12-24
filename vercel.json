@@ -11,6 +11,11 @@
       "permanent": true
     },
     {
+      "source": "/blog/",
+      "destination": "/sandtex/guides/",
+      "permanent": true
+    },
+    {
       "source": "/blog/:path*",
       "destination": "/sandtex/guides/",
       "permanent": true
@@ -21,7 +26,17 @@
       "permanent": true
     },
     {
+      "source": "/products/",
+      "destination": "/#catalog",
+      "permanent": true
+    },
+    {
       "source": "/collections",
+      "destination": "/#catalog",
+      "permanent": true
+    },
+    {
+      "source": "/collections/",
       "destination": "/#catalog",
       "permanent": true
     },
@@ -31,7 +46,17 @@
       "permanent": true
     },
     {
+      "source": "/showroom/",
+      "destination": "/sandtex/colours/",
+      "permanent": true
+    },
+    {
       "source": "/calculator",
+      "destination": "/sandtex/calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/calculator/",
       "destination": "/sandtex/calculator/",
       "permanent": true
     },
@@ -41,7 +66,17 @@
       "permanent": true
     },
     {
+      "source": "/specifications/",
+      "destination": "/sandtex/",
+      "permanent": true
+    },
+    {
       "source": "/contact",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
       "destination": "/#contact",
       "permanent": true
     }

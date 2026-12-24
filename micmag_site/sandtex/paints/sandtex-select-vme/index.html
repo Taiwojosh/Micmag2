@@ -120,7 +120,7 @@
       <div class="container">
         <div class="pdp-grid">
           <div class="pdp-media-card">
-            <img src="../../../assets/products/sandtex-vme.webp" alt="Sandtex Select VME studio product photograph" />
+            <img src="../../../assets/products/sandtex-vme.webp" alt="Sandtex Select VME studio product photograph" width="640" height="480" decoding="async" />
           </div>
           <div class="pdp-panel" id="pdp-inline-config" data-sku="sandtex-select-vme">
             <p class="eyebrow">Configure Pack &amp; Tint Shade</p>
@@ -142,7 +142,10 @@
                 <button type="button" class="btn-outline-gold" id="pdp-pick-shade-btn" style="padding:8px 14px;font-size:12.5px">Pick from 120 Official Shades</button>
               </div>
             </div>
-            <button type="button" class="btn-add-quote" id="pdp-add-quote-btn" style="width:100%;padding:14px;font-size:14.5px">+ Add Sandtex Select VME to Quote BOQ</button>
+            <div style="display:grid;grid-template-columns:1fr;gap:8px">
+              <button type="button" class="btn-add-quote" id="pdp-add-quote-btn" style="width:100%;padding:14px;font-size:14.5px">+ Add Sandtex Select VME to Quote BOQ</button>
+              <button type="button" class="btn-fill-gold" id="pdp-wa-direct-btn" style="width:100%;padding:13px;font-size:14px">Send Straight to WhatsApp</button>
+            </div>
             <div id="pdp-qty-feedback" role="status" style="font-size:13px;color:#fca5a5;margin-top:8px" hidden></div>
 
             <h3 style="margin:26px 0 8px;font-size:18px;font-weight:800">Official Technical Data Sheet</h3>
@@ -344,9 +347,10 @@
         <div class="cfg-swatch-grid" id="cfg-swatch-grid"></div>
       </div>
     </div>
-    <div class="modal-footer">
+    <div class="modal-footer" style="flex-wrap:wrap">
       <button type="button" class="btn-tds" id="cfg-cancel-btn">Cancel</button>
       <button type="button" class="btn-add-quote" id="cfg-confirm-btn">+ Add to Quote BOQ</button>
+      <button type="button" class="btn-fill-gold" id="cfg-wa-direct-btn">Send Straight to WhatsApp</button>
     </div>
   </dialog>
 
