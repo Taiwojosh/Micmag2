@@ -11,6 +11,7 @@ RewriteRule ^ https://www.micmaghomes.com%{REQUEST_URI} [R=301,L]
 # Legacy blog & article redirects
 RewriteRule ^blog/?$ https://www.micmaghomes.com/sandtex/guides/ [R=301,L]
 RewriteRule ^blog/(.+)$ https://www.micmaghomes.com/sandtex/guides/ [R=301,L]
+RewriteRule ^sandtex/paints/sandtex-select-vme/?$ https://www.micmaghomes.com/sandtex/paints/sandtex-vme/ [R=301,L]
 RewriteRule ^products/?$ https://www.micmaghomes.com/#catalog [R=301,L]
 RewriteRule ^collections/?$ https://www.micmaghomes.com/#catalog [R=301,L]
 RewriteRule ^showroom/?$ https://www.micmaghomes.com/sandtex/colours/ [R=301,L]

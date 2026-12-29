@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "auditedAt": "2026-12-24",
+  "note": "Build-time provenance manifest for verify_claims.mjs. Not bundled into assets/data_bundle.js.",
+  "guides": {
+    "lekki-coastal-primer-guide": {
+      "hub": "sandtex",
+      "auditedAt": "2026-12-24",
+      "tdsBackedSkus": [
+        "caplux-biocidal-wash",
+        "caplux-stabilizing",
+        "caplux-dampshield",
+        "caplux-alkali-primer",
+        "sandtex-matt",
+        "sandtex-trade-smooth"
+      ],
+      "officialSources": [
+        "Caplux Product details.pdf (pp. 1, 3, 6, 11, 12)",
+        "CAP Plc TDS 304 (Caplux Biocidal Wash)",
+        "https://www.capplc.com (Sandtex Matt & Trade Smooth)"
+      ],
+      "verifiedNumericClaims": [
+        { "token": "80%", "source": "Caplux Product details.pdf p.1: up to 80% of paint failures linked to inadequate surface preparation" },
+        { "token": "4L", "source": "site_data.json packs" },
+        { "token": "20L", "source": "site_data.json packs" },
+        { "token": "30 min", "source": "Caplux Product details.pdf p.12 (Caplux Stabilizing Solution)" },
+        { "token": "5 m²/L", "source": "Caplux Product details.pdf p.3 (Caplux Dampshield)" },
+        { "token": "10%", "source": "Caplux Product details.pdf p.3 (thin 1st coat 10%)" },
+        { "token": "1 sqm", "source": "Caplux Product details.pdf p.3 (apply in 1 sqm blocks)" },
+        { "token": "4 hrs", "source": "Caplux Product details.pdf p.3 (recoat 4 hrs)" },
+        { "token": "10 m²/L", "source": "Caplux Product details.pdf p.6 (Caplux Alkali Resisting Primer)" },
+        { "token": "4–16 hrs", "source": "Caplux Product details.pdf p.6 (recoat 4–16 hrs)" },
+        { "token": "2.5–3.5 m²/L", "source": "capplc.com (Sandtex Matt)" },
+        { "token": "2–3 hrs", "source": "capplc.com (Sandtex Matt between coats)" },
+        { "token": "14–16 m²/L", "source": "capplc.com (Sandtex Trade Smooth)" },
+        { "token": "1–2 hrs", "source": "capplc.com (Sandtex Trade Smooth between coats)" }
+      ]
+    },
+    "sandtex-satin-vs-vme": {
+      "hub": "sandtex",
+      "auditedAt": "2026-12-24",
+      "tdsBackedSkus": [
+        "sandtex-satin",
+        "sandtex-vme",
+        "caplux-red-oxide",
+        "caplux-undercoat",
+        "sandtex-gloss"
+      ],
+      "officialSources": [
+        "https://www.capplc.com (Sandtex Satin, VME & Gloss)",
+        "Caplux Product details.pdf (pp. 7, 9)",
+        "CAP Plc TDS 311 (Caplux Undercoat)"
+      ],
+      "verifiedNumericClaims": [
+        { "token": "4L", "source": "site_data.json packs" },
+        { "token": "20L", "source": "site_data.json packs" },
+        { "token": "16–18 m²/L", "source": "capplc.com (Sandtex Satin & Sandtex Gloss)" },
+        { "token": "8–10 m²/L", "source": "capplc.com (Sandtex VME)" },
+        { "token": "1–2 hrs", "source": "capplc.com (Sandtex VME between coats)" },
+        { "token": "10 m²/L", "source": "Caplux Product details.pdf p.9 (Caplux Red Oxide Primer)" },
+        { "token": "15 m²/L", "source": "Caplux Product details.pdf p.7 / TDS 311 (Caplux Undercoat)" },
+        { "token": "4–16 hrs", "source": "Caplux Product details.pdf pp. 7, 9 (recoat)" },
+        { "token": "4–5 hrs", "source": "capplc.com (Sandtex Gloss between coats)" }
+      ]
+    },
+    "oworonshoki-tinting-guide": {
+      "hub": "sandtex",
+      "auditedAt": "2026-12-24",
+      "tdsBackedSkus": [
+        "sandtex-satin",
+        "sandtex-vme",
+        "sandtex-matt",
+        "caplux-plaster-primer"
+      ],
+      "officialSources": [
+        "Sandtex_Colour_Chart.pdf (120 official named shades across 6 families)",
+        "https://www.capplc.com (Sandtex Satin, VME, Matt)",
+        "Caplux Product details.pdf p.4 (Caplux Plaster Primer)"
+      ],
+      "verifiedNumericClaims": [
+        { "token": "120", "source": "Sandtex_Colour_Chart.pdf" },
+        { "token": "4L", "source": "site_data.json packs" },
+        { "token": "20L", "source": "site_data.json packs" },
+        { "token": "16–18 m²/L", "source": "capplc.com (Sandtex Satin)" },
+        { "token": "8–10 m²/L", "source": "capplc.com (Sandtex VME)" },
+        { "token": "2.5–3.5 m²/L", "source": "capplc.com (Sandtex Matt)" },
+        { "token": "11 m²/L", "source": "Caplux Product details.pdf p.4 (Caplux Plaster Primer)" }
+      ]
+    },
+    "lagos-rising-damp-dampshield-guide": {
+      "hub": "sandtex",
+      "auditedAt": "2026-12-24",
+      "tdsBackedSkus": [
+        "caplux-dampshield",
+        "caplux-biocidal-wash",
+        "caplux-stabilizing",
+        "sandtex-matt"
+      ],
+      "officialSources": [
+        "Caplux Product details.pdf (pp. 1, 3, 11, 12)",
+        "CAP Plc TDS 304 (Caplux Biocidal Wash)",
+        "https://www.capplc.com (Sandtex Matt)"
+      ],
+      "verifiedNumericClaims": [
+        { "token": "80%", "source": "Caplux Product details.pdf p.1" },
+        { "token": "4L", "source": "site_data.json packs" },
+        { "token": "20L", "source": "site_data.json packs" },
+        { "token": "30 min", "source": "Caplux Product details.pdf pp. 3, 12" },
+        { "token": "1 hr", "source": "Caplux Product details.pdf p.3" },
+        { "token": "4 hrs", "source": "Caplux Product details.pdf p.3" },
+        { "token": "5 m²/L", "source": "Caplux Product details.pdf p.3" },
+        { "token": "10%", "source": "Caplux Product details.pdf p.3" },
+        { "token": "1 sqm", "source": "Caplux Product details.pdf p.3" },
+        { "token": "2.5–3.5 m²/L", "source": "capplc.com (Sandtex Matt)" }
+      ]
+    },
+    "pop-screeding-wall-putty-primer-guide": {
+      "hub": "sandtex",
+      "auditedAt": "2026-12-24",
+      "tdsBackedSkus": [
+        "caplux-screeding-filler",
+        "caplux-plaster-primer",
+        "caplux-alkali-primer",
+        "sandtex-satin",
+        "sandtex-vme"
+      ],
+      "officialSources": [
+        "Caplux Product details.pdf (pp. 2, 4, 6)",
+        "https://www.capplc.com (Sandtex Satin & VME)"
+      ],
+      "verifiedNumericClaims": [
+        { "token": "4L", "source": "site_data.json packs" },
+        { "token": "20L", "source": "site_data.json packs" },
+        { "token": "1.5 m²/L", "source": "Caplux Product details.pdf p.2 (Caplux Screeding Filler)" },
+        { "token": "30 min", "source": "Caplux Product details.pdf pp. 2, 4" },
+        { "token": "1 hr", "source": "Caplux Product details.pdf pp. 2, 4" },
+        { "token": "16–24 hrs", "source": "Caplux Product details.pdf p.2 (Caplux Screeding Filler)" },
+        { "token": "11 m²/L", "source": "Caplux Product details.pdf p.4 (Caplux Plaster Primer)" },
+        { "token": "1–2 hrs", "source": "Caplux Product details.pdf p.4 & capplc.com (Sandtex VME)" },
+        { "token": "10 m²/L", "source": "Caplux Product details.pdf p.6 (Caplux Alkali Resisting Primer)" },
+        { "token": "2–3 hrs", "source": "Caplux Product details.pdf p.6 (Caplux Alkali Resisting Primer)" },
+        { "token": "4–16 hrs", "source": "Caplux Product details.pdf p.6 (Caplux Alkali Resisting Primer)" },
+        { "token": "16–18 m²/L", "source": "capplc.com (Sandtex Satin)" },
+        { "token": "8–10 m²/L", "source": "capplc.com (Sandtex VME)" }
+      ]
+    },
+    "metal-gate-red-oxide-gloss-guide": {
+      "hub": "sandtex",
+      "auditedAt": "2026-12-24",
+      "tdsBackedSkus": [
+        "caplux-red-oxide",
+        "caplux-undercoat",
+        "sandtex-gloss"
+      ],
+      "officialSources": [
+        "Caplux Product details.pdf (pp. 7, 9)",
+        "CAP Plc TDS 311 (Caplux Undercoat)",
+        "https://www.capplc.com (Sandtex Gloss)"
+      ],
+      "verifiedNumericClaims": [
+        { "token": "4L", "source": "site_data.json packs" },
+        { "token": "10 m²/L", "source": "Caplux Product details.pdf p.9 (Caplux Red Oxide Primer)" },
+        { "token": "15 m²/L", "source": "Caplux Product details.pdf p.7 / TDS 311 (Caplux Undercoat)" },
+        { "token": "2–4 hrs", "source": "Caplux Product details.pdf pp. 7, 9" },
+        { "token": "4–16 hrs", "source": "Caplux Product details.pdf pp. 7, 9" },
+        { "token": "16–18 m²/L", "source": "capplc.com (Sandtex Gloss)" },
+        { "token": "4–5 hrs", "source": "capplc.com (Sandtex Gloss between coats)" }
+      ]
+    },
+    "exterior-masonry-comparison-guide": {
+      "hub": "sandtex",
+      "auditedAt": "2026-12-24",
+      "tdsBackedSkus": [
+        "sandtex-matt",
+        "sandtex-trade-smooth",
+        "sandtex-finebuild",
+        "caplux-alkali-primer"
+      ],
+      "officialSources": [
+        "https://www.capplc.com (Sandtex Matt, Trade Smooth, Finebuild)",
+        "Caplux Product details.pdf p.6 (Caplux Alkali Resisting Primer)"
+      ],
+      "verifiedNumericClaims": [
+        { "token": "20L", "source": "site_data.json packs" },
+        { "token": "4L", "source": "site_data.json packs" },
+        { "token": "2.5–3.5 m²/L", "source": "capplc.com (Sandtex Matt)" },
+        { "token": "2–3 hrs", "source": "capplc.com (Sandtex Matt & Finebuild)" },
+        { "token": "14–16 m²/L", "source": "capplc.com (Sandtex Trade Smooth)" },
+        { "token": "1–2 hrs", "source": "capplc.com (Sandtex Trade Smooth)" },
+        { "token": "1–1.5 m²/L", "source": "capplc.com (Sandtex Finebuild)" },
+        { "token": "10 m²/L", "source": "Caplux Product details.pdf p.6 (Caplux Alkali Resisting Primer)" },
+        { "token": "4–16 hrs", "source": "Caplux Product details.pdf p.6 (Caplux Alkali Resisting Primer)" },
+        { "token": "10%", "source": "Standard MicMag calculator wastage buffer (site_data.json FAQ)" }
+      ]
+    },
+    "roca-concealed-cistern-pre-tiling-guide": {
+      "hub": "roca",
+      "auditedAt": "2026-12-24",
+      "tdsBackedSkus": [
+        "roca-wall-hung-wc",
+        "roca-concealed-cistern",
+        "roca-close-coupled-wc",
+        "roca-accessories"
+      ],
+      "officialSources": [
+        "https://www.roca.co.uk/inspiration/how-to-choose-a-toilet-everything-you-need-to-know",
+        "https://www.uk.roca.com/products/installation-systems",
+        "https://spareparts.roca.com"
+      ],
+      "verifiedNumericClaims": []
+    },
+    "roca-washbasin-vanity-buying-guide": {
+      "hub": "roca",
+      "auditedAt": "2026-12-24",
+      "tdsBackedSkus": [
+        "roca-pedestal-basin",
+        "roca-countertop-basin",
+        "roca-vessel-basin",
+        "roca-inset-basin",
+        "roca-semi-recessed-basin",
+        "roca-taps-mixers",
+        "caplux-dampshield",
+        "sandtex-satin"
+      ],
+      "officialSources": [
+        "https://www.roca.co.uk/inspiration/discover-7-ways-of-placing-the-basin-in-your-bathroom",
+        "https://www.roca.co.uk/inspirations/how-to-choose-the-right-basin-taps-for-your-bathroom",
+        "Caplux Product details.pdf p.3 (Caplux Dampshield)",
+        "https://www.capplc.com (Sandtex Satin)"
+      ],
+      "verifiedNumericClaims": [
+        { "token": "5 m²/L", "source": "Caplux Product details.pdf p.3 (Caplux Dampshield)" },
+        { "token": "16–18 m²/L", "source": "capplc.com (Sandtex Satin)" },
+        { "token": "120", "source": "Sandtex_Colour_Chart.pdf" }
+      ]
+    }
+  }
+}

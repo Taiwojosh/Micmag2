@@ -76,6 +76,16 @@
       "source": "/contact/",
       "destination": "/#contact",
       "permanent": true
+    },
+    {
+      "source": "/sandtex/paints/sandtex-select-vme",
+      "destination": "/sandtex/paints/sandtex-vme/",
+      "permanent": true
+    },
+    {
+      "source": "/sandtex/paints/sandtex-select-vme/",
+      "destination": "/sandtex/paints/sandtex-vme/",
+      "permanent": true
     }
   ],
   "headers": [
